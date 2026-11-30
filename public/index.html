@@ -156,47 +156,23 @@ header p { margin: 0; color: var(--muted); max-width: 64ch; }
 .lead.celebrate .eyebrow { color: var(--accent); }
 .finish-copy { margin: -6px 0 0; font-size: 16px; line-height: 1.4; color: var(--ink); }
 .finish-copy b { font-weight: 600; }
-.track { position: relative; height: 92px; margin: 4px 30px 2px 10px; }
-.tr-line { position: absolute; left: 0; right: 0; top: 35px; height: 3px; }
-.tr-fill { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, var(--accent) 0 9px, transparent 9px 15px); transform-origin: left center; }
-.tr-m { position: absolute; top: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; text-align: center; white-space: nowrap; }
-.tr-m .dot { margin-top: 29px; width: 14px; height: 14px; border-radius: 50%; background: var(--surface); border: 3px solid var(--accent); }
-.tr-m.start .dot { background: var(--accent); }
-.tr-m .lab { margin-top: 8px; font-size: 12px; line-height: 1.25; color: var(--muted); }
-.tr-m .lab b { display: block; font-size: 13px; color: var(--ink); font-weight: 600; }
-.tr-m.start { transform: none; align-items: flex-start; text-align: left; left: 0; }
-.tr-m.start .dot { margin-left: -7px; }
-.tr-m.finish { transform: none; right: 0; left: auto; align-items: flex-end; text-align: right; }
-.tr-m.finish .lab b { color: var(--accent); }
-.flag { position: relative; display: block; width: 36px; height: 48px; margin-top: -2px; margin-right: -32px; }
-.flag .pole { position: absolute; left: 0; top: 0; width: 4px; height: 48px; border-radius: 2px; background: var(--ink); }
-.flag .cloth { position: absolute; left: 4px; top: 2px; display: flex; filter: drop-shadow(0 1px 1px rgba(0,0,0,.18)); }
-.flag .cloth i { display: block; width: 6px; height: 18px; background: repeating-linear-gradient(180deg, #1e1c1a 0 6px, #fff 6px 12px);
-  animation: fl-wave 1.6s ease-in-out infinite; animation-delay: calc(var(--i) * -0.18s); transform-origin: left center; }
-.flag .cloth i:nth-child(even) { background: repeating-linear-gradient(180deg, #fff 0 6px, #1e1c1a 6px 12px); }
-.flag .cloth i:first-child { border-radius: 1px 0 0 1px; }
-.flag .cloth i:last-child { border-radius: 0 1px 1px 0; }
-@keyframes fl-wave {
-  0%, 100% { transform: translateY(0) skewY(0deg); filter: brightness(1); }
-  25% { transform: translateY(-2px) skewY(-6deg); filter: brightness(1.06); }
-  50% { transform: translateY(0) skewY(0deg); filter: brightness(.92); }
-  75% { transform: translateY(2px) skewY(6deg); filter: brightness(1); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .flag .cloth i { animation: none; }
-  .flag .cloth i:nth-child(2), .flag .cloth i:nth-child(4) { transform: translateY(-1px); }
-  .flag .cloth i:nth-child(3) { transform: translateY(1px); }
-}
-.tr-m.finish .lab { margin-top: 2px; }
-/* one-time reveal */
-.track.anim .tr-fill { animation: tr-draw 1.3s cubic-bezier(.4,0,.2,1) .25s both; }
-.track.anim .tr-m:not(.start) { animation: tr-pop .35s ease-out both; animation-delay: calc(.25s + var(--at) * 1.3s); }
-@keyframes tr-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes tr-pop { from { opacity: 0; transform: translate(-50%, 6px); } to { opacity: 1; transform: translate(-50%, 0); } }
-.tr-m.finish { --x: 0; }
-.track.anim .tr-m.finish { animation-name: tr-pop-f; }
-@keyframes tr-pop-f { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .track.anim .tr-fill, .track.anim .tr-m { animation: none !important; } }
+.track { margin: 6px 0 0; max-width: 440px; }
+/* Finish line: the logo's tick, drawn from today down and up to the goal */
+.tp { display: block; width: 100%; height: auto; overflow: visible; }
+.tp path { fill: none; stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
+.tp-bg { stroke: var(--start-ico, #eef5df); }
+.tp-line { stroke: var(--lost); }
+.tp-start { fill: var(--accent); }
+.tp-end { fill: var(--accent); stroke: var(--start-card, #fff); stroke-width: 3; transform-box: fill-box; transform-origin: center; }
+.tp-labs { display: flex; justify-content: space-between; gap: 12px; margin-top: 4px; font-size: 12.5px; line-height: 1.3; color: var(--muted); }
+.tp-labs b { display: block; font-size: 13.5px; color: var(--ink); font-weight: 600; }
+.tp-b { text-align: right; } .tp-b b { color: var(--accent); }
+.track.anim .tp-line { stroke-dasharray: 420; animation: tpDraw 1.3s cubic-bezier(.3,.7,.2,1) .25s both; }
+.track.anim .tp-end { animation: tpPop .45s cubic-bezier(.3,1.6,.5,1) 1.4s both; }
+.track.anim .tp-b { animation: fmUp .4s ease-out 1.55s both; }
+@keyframes tpDraw { from { stroke-dashoffset: 420; } to { stroke-dashoffset: 0; } }
+@keyframes tpPop { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .track.anim .tp-line, .track.anim .tp-end, .track.anim .tp-b { animation: none !important; } }
 .lead-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
 .eyebrow { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
 .big {
@@ -623,6 +599,57 @@ thead th { background: var(--start-card); }
 .wrap > .step:not(.welcome) > :nth-child(2) { animation-delay: .05s; }
 .wrap > .step:not(.welcome) > :nth-child(n+3) { animation-delay: .1s; }
 @media (prefers-reduced-motion: reduce) { .wrap > .step:not(.welcome) > * { animation: none !important; } }
+/* ---- Question steps: one thing at a time ---- */
+.qbar { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+.qbar[hidden] { display: none; }
+.qbar-track { width: 110px; height: 6px; border-radius: 6px; background: var(--start-card-line); overflow: hidden; }
+.qbar-fill { display: block; height: 100%; width: 25%; border-radius: 6px; background: var(--accent); transition: width .4s cubic-bezier(.2,.8,.2,1); }
+.qbar-txt { font-size: 13px; font-weight: 600; color: var(--start-muted); white-space: nowrap; }
+.step.q { gap: 20px; }
+.q-head { display: flex; flex-direction: column; gap: 8px; padding-top: 12px; }
+.step.q .step-title { font-size: clamp(28px, 5vw, 32px); line-height: 1.12; }
+.step.q .step-intro { margin: 0; font-size: 16px; }
+.choices { display: flex; flex-direction: column; gap: 12px; }
+.choice { font: inherit; text-align: left; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; padding: 12px 20px; border-radius: 16px; border: 1px solid var(--start-card-line); background: var(--start-card); color: var(--ink); box-shadow: 0 10px 30px -22px rgba(23,32,27,.35); transition: transform .16s, background .25s, border-color .25s, color .25s; }
+.choice:active { transform: scale(.97); }
+@media (hover: hover) { .choice:hover { border-color: var(--accent); } }
+.choice:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.c-txt { display: flex; flex-direction: column; gap: 2px; }
+.c-t { font-size: 17px; font-weight: 600; }
+.c-s { font-size: 14px; color: var(--start-muted); }
+.c-tick { flex: none; width: 22px; height: 22px; fill: none; stroke: var(--lost); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.choice[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); transform: scale(.97); }
+.choice[aria-pressed="true"] .c-s { color: inherit; opacity: .85; }
+.choice[aria-pressed="true"] .c-tick { opacity: 1; }
+.choice[aria-pressed="true"] .c-tick path, .box.valid .ok path, .building li.ok .tick path { stroke-dasharray: 24; animation: tkDraw .32s ease-out both; }
+@keyframes tkDraw { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+.q-fields { display: flex; flex-direction: column; gap: 16px; }
+.wrap > .step.q .box { background: var(--start-card); min-height: 54px; }
+.wrap > .step.q .box input { font-size: 17px; }
+.wrap > .step.q .box input { -moz-appearance: textfield; appearance: textfield; }
+.wrap > .step.q .box input::-webkit-inner-spin-button, .wrap > .step.q .box input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.box .ok { flex: none; width: 18px; height: 18px; margin-left: 8px; fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity .15s; }
+.box.valid .ok { opacity: 1; }
+.goal-est { margin: 0; padding: 12px 16px; border-radius: 14px; background: var(--start-ico); font-size: 15.5px; line-height: 1.45; animation: fmUp .3s ease-out both; }
+.goal-est[hidden] { display: none; }
+/* Continue stays quiet until the step is complete, then wakes up with the start button's pulse */
+.step-nav .btn.primary:disabled { background: var(--start-card-line); color: var(--start-muted); box-shadow: none; filter: none; cursor: default; transform: none; }
+.step-nav .btn.primary.ready { animation: fmPulse 2.6s ease-in-out .3s infinite; }
+.step.q .step-nav { margin-top: auto; }
+.step.q .step-nav .btn.ghost:only-child { margin-right: auto; }
+/* Steps slide in: forward from the right, back from the left */
+.wrap > .step.q:not([hidden]) > * { animation: qIn .3s cubic-bezier(.2,.8,.2,1) backwards; }
+.wrap.back > .step.q:not([hidden]) > * { animation-name: qInBack; }
+.wrap > .step.q > :nth-child(2) { animation-delay: .04s; }
+.wrap > .step.q > :nth-child(n+3) { animation-delay: .08s; }
+@keyframes qIn { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+@keyframes qInBack { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+/* Building screen: each tick draws itself */
+.building .tick svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.building li:not(.ok) .tick svg { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .wrap > .step.q > *, .choice, .step-nav .btn.primary.ready, .goal-est, .choice[aria-pressed="true"] .c-tick path, .box.valid .ok path, .building li.ok .tick path { animation: none !important; transition: none !important; }
+}
 </style>
 </head>
 <body>
@@ -637,6 +664,7 @@ thead th { background: var(--start-card); }
 <div class="wrap">
   <header class="topbar">
     <a class="brand" href="#start" aria-label="FitMe home"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="var(--accent)"/><path d="M13 19 C22 19 24 41 33 41 L51 21" fill="none" stroke="var(--mark-line)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13" cy="19" r="3.5" fill="#f0eee9"/></svg><span class="wordmark">Fit<span>Me</span></span></a>
+    <div class="qbar" id="qbar" hidden><span class="qbar-track" aria-hidden="true"><span class="qbar-fill" id="qbar-fill"></span></span><span class="qbar-txt" id="qbar-txt"></span></div>
     <nav class="progress" id="progress" aria-label="Steps" hidden>
       <ol>
         <li><a href="#about" data-step="about"><span class="num">1</span><span class="lab">About you</span></a></li>
@@ -663,99 +691,81 @@ thead th { background: var(--start-card); }
     <p class="site-links"><a href="/recipes/" data-href-en="/recipes/" data-href-pt="/pt/receitas/" data-href-br="/br/receitas/">High protein recipes</a><span aria-hidden="true"> · </span><a href="/guides/calorie-deficit/" data-href-en="/guides/calorie-deficit/" data-href-pt="/pt/guias/defice-calorico/" data-href-br="/br/guias/deficit-calorico/">Calorie deficit guide</a><span aria-hidden="true"> · </span><a href="/privacy.html" data-href-en="/privacy.html" data-href-pt="/pt/privacy.html" data-href-br="/br/privacy.html">Privacy</a><span aria-hidden="true"> · </span><a href="/login/" data-href-en="/login/" data-href-pt="/pt/login/" data-href-br="/br/login/">Log in</a></p>
   </section>
 
-  <!-- Step 1: About you -->
-  <section class="step narrow" id="step-about" data-step="about" aria-labelledby="h-you" hidden>
-    <div class="panel step-panel">
-      <div class="rail-head">
-        <h2 class="step-title" id="h-you" tabindex="-1">About you</h2>
-        <div class="seg sm" role="group" aria-label="Units">
-          <button type="button" id="u-met" aria-pressed="true">Metric</button>
-          <button type="button" id="u-imp" aria-pressed="false">Imperial</button>
-        </div>
-      </div>
-      <p class="step-intro">Let's get to know you. These few details help us work out the right calories for you.</p>
-      <div class="fields">
-        <label class="field"><span class="lbl">Sex</span>
-          <span class="box"><select id="sex">
-            <option value="f">Female</option>
-            <option value="m">Male</option>
-          </select></span>
-        </label>
-        <label class="field"><span class="lbl">Age</span>
-          <span class="box"><input id="age" type="number" inputmode="numeric" min="18" max="90" step="1"><span class="unit">yrs</span></span>
-        </label>
-        <div class="field wide">
-          <span class="lbl" id="l-height">Height</span>
-          <span class="box" id="h-met"><input id="hcm" type="number" inputmode="decimal" min="120" max="230" step="1" aria-labelledby="l-height"><span class="unit">cm</span></span>
-          <span class="pair" id="h-imp" hidden>
-            <span class="box"><input id="hft" type="number" inputmode="numeric" min="3" max="7" step="1" aria-label="Height, feet"><span class="unit">ft</span></span>
-            <span class="box"><input id="hin" type="number" inputmode="decimal" min="0" max="11.9" step="1" aria-label="Height, inches"><span class="unit">in</span></span>
-          </span>
-        </div>
-        <label class="field wide"><span class="lbl">Current weight</span>
-          <span class="box"><input id="w0" type="number" inputmode="decimal" step="0.1"><span class="unit" data-wu>kg</span></span>
-        </label>
-        <div class="field wide has-pop"><div class="lbl-row"><label class="lbl" for="act">Activity level</label><button type="button" class="info-btn" id="act-info" aria-expanded="false" aria-controls="act-pop" aria-label="What do the activity levels mean?">i</button></div>
-            <div class="pop" id="act-pop" role="dialog" aria-label="Activity levels explained" hidden>
-              <button type="button" class="pop-close" id="act-pop-close" aria-label="Close">×</button>
-              <h4>Choosing your activity level</h4>
-              <ul class="lv" id="act-levels">
-                <li data-v="1.2"><b>Sedentary:</b> desk job, mostly driving, little or no exercise. Under ~5,000 steps a day.</li>
-                <li data-v="1.375"><b>Light:</b> 1–3 sessions a week, e.g. gym twice and a weekend walk. ~5,000–7,500 steps.</li>
-                <li data-v="1.55"><b>Moderate:</b> 3–5 sessions a week, e.g. gym 3× plus a run or class. ~7,500–10,000 steps.</li>
-                <li data-v="1.725"><b>Very active:</b> 6–7 hard sessions a week, or daily training plus an on-your-feet job.</li>
-                <li data-v="1.9"><b>Athlete:</b> physical job plus training, or training twice a day.</li>
-              </ul>
-              <div>A <b>session</b> is 30–60 min that gets your heart rate up (you can talk, but not sing): gym, running, cycling, swimming, sports, classes or a brisk 45–60 min walk. A stroll or a 15-minute workout doesn't count.</div>
-              <div class="pop-tip"><b>Unsure? Pick the lower level.</b> If you sit most of the day, go one step lower, and move up if you lose weight faster than predicted.</div>
-            </div>
-            <span class="box"><select id="act">
-              <option value="1.2">Sedentary (desk job)</option>
-              <option value="1.375">Light (1–3 workouts/wk)</option>
-              <option value="1.55">Moderate (3–5 workouts/wk)</option>
-              <option value="1.725">Very active (6–7 workouts/wk)</option>
-              <option value="1.9">Athlete (physical job + training)</option>
-            </select></span>
-          </div>
-      </div>
+  <!-- Step 1: About you (one tap moves on) -->
+  <section class="step narrow q" id="step-about" data-step="about" aria-labelledby="h-you" hidden>
+    <div class="q-head">
+      <h2 class="step-title" id="h-you" tabindex="-1">First, a little about you</h2>
+      <p class="step-intro">This helps us work out your calories accurately.</p>
     </div>
+    <div class="choices" id="sex-cards" role="group" aria-labelledby="h-you">
+      <button type="button" class="choice" data-sex="f" aria-pressed="false"><span class="c-txt"><span class="c-t">Woman</span></span><svg class="c-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></button>
+      <button type="button" class="choice" data-sex="m" aria-pressed="false"><span class="c-txt"><span class="c-t">Man</span></span><svg class="c-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></button>
+    </div>
+    <select id="sex" hidden aria-hidden="true" tabindex="-1"><option value="f">Female</option><option value="m">Male</option></select>
     <div class="step-nav">
       <button type="button" class="btn ghost" data-go="start">Back</button>
-      <button type="button" class="btn primary" data-go="goal">Next</button>
     </div>
   </section>
 
-  <!-- Step 2: Your goal -->
-  <section class="step narrow" id="step-goal" data-step="goal" aria-labelledby="h-goal" hidden>
-    <div class="panel step-panel">
-      <h2 class="step-title" id="h-goal" tabindex="-1">Your goal</h2>
-      <p class="step-intro">Pick your goal weight and how fast you want to get there.</p>
-      <div class="fields">
-        <label class="field wide"><span class="lbl">Goal weight</span>
-          <span class="box"><input id="goal-w" type="number" inputmode="decimal" step="0.1"><span class="unit" data-wu>kg</span></span>
-        </label>
-        <div class="field-err" id="goal-err" role="alert" hidden>Your goal weight needs to be below your current weight.</div>
-        <div class="field wide sugg">
-          <div class="sugg-head"><span class="lbl">Choose your pace</span><span id="sug-def-note"></span></div>
-          <div class="chips big" id="sug-def" role="group" aria-label="Pace"></div>
-        </div>
-      </div>
-      <details class="advanced">
-        <summary>Advanced settings</summary>
-        <div class="fields adv-fields">
-          <label class="field"><span class="lbl">Daily deficit</span>
-            <span class="box"><input id="deficit" type="number" inputmode="numeric" min="0" max="1500" step="25"><span class="unit">kcal</span></span>
-          </label>
-          <label class="field wide"><span class="lbl">Start date</span>
-            <span class="box"><input id="start-date" type="date"></span>
-          </label>
-        </div>
-        <p class="note">The pace sets your daily calorie deficit: how far below maintenance you eat. Paces ease with age to protect muscle, and never go above 30% of maintenance or below the minimum intake. The plan assumes you stick to it every day.</p>
-      </details>
+  <!-- Step 2: Your body -->
+  <section class="step narrow q" id="step-body" data-step="body" aria-labelledby="h-body" hidden>
+    <div class="q-head">
+      <h2 class="step-title" id="h-body" tabindex="-1">Your body today</h2>
+      <p class="step-intro">No judgement, just numbers to plan with.</p>
+    </div>
+    <div class="q-fields">
+      <label class="field"><span class="lbl">Age</span>
+        <span class="box"><input id="age" type="number" inputmode="numeric" min="18" max="90" step="1" placeholder="e.g. 34"><span class="unit">yrs</span><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
+      </label>
+      <label class="field"><span class="lbl">Height</span>
+        <span class="box"><input id="hcm" type="number" inputmode="numeric" min="120" max="230" step="1" placeholder="e.g. 175"><span class="unit">cm</span><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
+      </label>
+      <label class="field"><span class="lbl">Current weight</span>
+        <span class="box"><input id="w0" type="number" inputmode="decimal" step="0.1" placeholder="e.g. 88"><span class="unit" data-wu>kg</span><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
+      </label>
     </div>
     <div class="step-nav">
       <button type="button" class="btn ghost" data-go="about">Back</button>
-      <button type="button" class="btn primary" data-go="plan" id="to-plan">See my plan</button>
+      <button type="button" class="btn primary" data-go="goal" id="to-goal">Continue</button>
+    </div>
+  </section>
+
+  <!-- Step 3: Your goal -->
+  <section class="step narrow q" id="step-goal" data-step="goal" aria-labelledby="h-goal" hidden>
+    <div class="q-head">
+      <h2 class="step-title" id="h-goal" tabindex="-1">Where do you want to get to?</h2>
+      <p class="step-intro">Pick a goal that feels realistic. You can change it later.</p>
+    </div>
+    <div class="q-fields">
+      <label class="field"><span class="lbl">Goal weight</span>
+        <span class="box"><input id="goal-w" type="number" inputmode="decimal" step="0.1" placeholder="e.g. 78"><span class="unit" data-wu>kg</span><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
+      </label>
+      <div class="field-err" id="goal-err" role="alert" hidden>Your goal weight needs to be below your current weight.</div>
+      <p class="goal-est" id="goal-est" aria-live="polite" hidden></p>
+    </div>
+    <!-- Kept for the model: the deficit follows the recommended pace, the plan starts today. -->
+    <div hidden><input id="deficit" type="number" tabindex="-1" aria-hidden="true"><input id="start-date" type="date" tabindex="-1" aria-hidden="true"></div>
+    <div class="step-nav">
+      <button type="button" class="btn ghost" data-go="body">Back</button>
+      <button type="button" class="btn primary" data-go="day" id="to-day">Continue</button>
+    </div>
+  </section>
+
+  <!-- Step 4: Your day (one tap builds the plan) -->
+  <section class="step narrow q" id="step-day" data-step="day" aria-labelledby="h-day" hidden>
+    <div class="q-head">
+      <h2 class="step-title" id="h-day" tabindex="-1">What's a normal day like?</h2>
+      <p class="step-intro">Be honest, most of us sit more than we think.</p>
+    </div>
+    <div class="choices" id="act-cards" role="group" aria-labelledby="h-day">
+      <button type="button" class="choice" data-act="1.2" aria-pressed="false"><span class="c-txt"><span class="c-t">Mostly sitting</span><span class="c-s">Desk job, little exercise</span></span><svg class="c-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></button>
+      <button type="button" class="choice" data-act="1.375" aria-pressed="false"><span class="c-txt"><span class="c-t">Lightly active</span><span class="c-s">On my feet some of the day, or 1–3 workouts a week</span></span><svg class="c-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></button>
+      <button type="button" class="choice" data-act="1.55" aria-pressed="false"><span class="c-txt"><span class="c-t">Active most days</span><span class="c-s">Workouts 3–5 times a week</span></span><svg class="c-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></button>
+      <button type="button" class="choice" data-act="1.725" aria-pressed="false"><span class="c-txt"><span class="c-t">Very active</span><span class="c-s">Physical job or training almost every day</span></span><svg class="c-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></button>
+    </div>
+    <select id="act" hidden aria-hidden="true" tabindex="-1"><option value="1.2">Sedentary</option><option value="1.375">Light</option><option value="1.55">Moderate</option><option value="1.725">Very active</option><option value="1.9">Athlete</option></select>
+    <div class="step-nav">
+      <button type="button" class="btn ghost" data-go="goal">Back</button>
     </div>
   </section>
 
@@ -809,7 +819,7 @@ thead th { background: var(--start-card); }
         </details>
     </div>
     <div class="step-nav">
-      <button type="button" class="btn ghost" data-go="goal">Back</button>
+      <button type="button" class="btn ghost" data-go="day">Back</button>
       <button type="button" class="btn primary" data-go="proteins">Choose my proteins</button>
     </div>
     <p class="foot">This is an estimate built from the figures you entered, not medical advice. It assumes about 7,700 kcal per kg of body weight (3,500 per lb) and recalculates maintenance every day as your weight falls. Real loss is rarely a straight line: water, glycogen and metabolic adaptation make weekly numbers bounce around, and long-term loss is usually a little slower than this model shows. Once the goal is reached the projection switches to maintenance. For very low intakes or medical conditions, plan with a doctor or registered dietitian.</p>
@@ -958,7 +968,7 @@ thead th { background: var(--start-card); }
   var MAX_WEEKS = 104;
 
   // Internal state is always metric.
-  var DEFAULTS = { units: 'metric', sex: 'f', age: 35, h: 168, w0: 82, goal: 72, act: '1.55', diet: 'all', prots: null, deficit: 500, pace: 1, mode: 'intake', day: 0, done: false };
+  var DEFAULTS = { units: 'metric', sex: 'f', age: 35, h: 168, w0: 82, goal: 72, act: '1.55', diet: 'all', prots: null, deficit: 500, pace: 1, mode: 'intake', day: 0, done: false, answered: false };
   // pace: 0 slow, 1 recommended, 2 faster, -1 a deficit typed in Advanced settings. New visitors start on recommended.
   var LIMITS = { age: [18, 90], h: [120, 230], w0: [35, 300], goal: [35, 300], deficit: [0, 1500] };
   var state = Object.assign({}, DEFAULTS);
@@ -972,6 +982,7 @@ thead th { background: var(--start-card); }
   } catch (e) {}
 
   state.mode = 'intake';
+  state.units = 'metric'; // imperial was removed from the steps
 
   function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
   function num(id, fallback) { var v = parseFloat($(id).value); return Number.isFinite(v) ? v : fallback; }
@@ -988,19 +999,13 @@ thead th { background: var(--start-card); }
     $('age').value = state.age;
     $('act').value = state.act;
     $('deficit').value = state.deficit;
-    if (imp()) {
-      var totalIn = state.h / 2.54;
-      var ft = Math.floor(totalIn / 12);
-      var inch = Math.round(totalIn - ft * 12);
-      if (inch === 12) { ft += 1; inch = 0; }
-      $('hft').value = ft; $('hin').value = inch;
-      $('w0').value = +(state.w0 / LB).toFixed(1);
-      $('goal-w').value = +(state.goal / LB).toFixed(1);
-    } else {
-      $('hcm').value = Math.round(state.h);
-      $('w0').value = +state.w0.toFixed(1);
-      $('goal-w').value = +state.goal.toFixed(1);
-    }
+    // New visitors start with empty fields (each fills in and gets its tick); returning visitors see their numbers.
+    var known = state.done || state.answered;
+    $('age').value = known ? state.age : '';
+    $('hcm').value = known ? Math.round(state.h) : '';
+    $('w0').value = known ? +state.w0.toFixed(1) : '';
+    $('goal-w').value = known ? +state.goal.toFixed(1) : '';
+    markChoices();
   }
 
   function readInputs() {
@@ -1009,7 +1014,7 @@ thead th { background: var(--start-card); }
     state.age = Math.round(clamp(num('age', DEFAULTS.age), LIMITS.age[0], LIMITS.age[1]));
     state.deficit = clamp(num('deficit', DEFAULTS.deficit), LIMITS.deficit[0], LIMITS.deficit[1]);
     var f = imp() ? LB : 1;
-    var h = imp() ? (num('hft', 5) * 12 + num('hin', 0)) * 2.54 : num('hcm', DEFAULTS.h);
+    var h = num('hcm', DEFAULTS.h);
     state.h = clamp(h, LIMITS.h[0], LIMITS.h[1]);
     state.w0 = clamp(num('w0', DEFAULTS.w0 / f) * f, LIMITS.w0[0], LIMITS.w0[1]);
     state.goal = clamp(num('goal-w', DEFAULTS.goal / f) * f, LIMITS.goal[0], LIMITS.goal[1]);
@@ -1022,25 +1027,19 @@ thead th { background: var(--start-card); }
   // Day-by-day simulation. "intake" mode eats the same calories every day (the deficit shrinks as
   // maintenance drops); "deficit" mode lowers intake to keep the deficit constant. Holds at goal once reached.
   // The finish line: a line of copy plus the route from today to the goal, with up to two milestones.
-  var trackPlayed = false;
+  var trackPlayed = false, countPending = false;
+  var TICK_PATH = 'M14 30 C88 30 105 118 179 118 L328 38';
   function renderFinish(s, base, sd) {
-    var toLose = s.w0 - s.goal, reach = base.reach, ms = [];
-    var unitStep = imp() ? 10 * LB : 5;               // first milestone: -5 kg / -10 lb
-    function dayFor(target) { for (var i = 1; i < base.weeks.length; i++) if (base.weeks[i].w <= target + 1e-9) return Math.min(i * 7, reach); return reach; }
-    if (toLose >= unitStep * 1.6) ms.push({ at: dayFor(s.w0 - unitStep) / reach, top: '−' + wtShort(unitStep) + ' ' + wu(), d: dayFor(s.w0 - unitStep) });
-    ms.push({ at: dayFor(s.w0 - toLose / 2) / reach, top: L.halfway, d: dayFor(s.w0 - toLose / 2) });
-    // keep labels apart: at least 24% from each other and from both ends; halfway wins a clash
-    ms = ms.filter(function (m) { return m.at >= 0.24 && m.at <= 0.76; });
-    if (ms.length === 2 && ms[1].at - ms[0].at < 0.24) ms = [ms[1]];
+    var reach = base.reach;
     $('finish-copy').innerHTML = L.finishLine(wtShort(s.goal) + ' ' + wu(), weeksText(reach));
-    var html = '<div class="tr-line"><span class="tr-fill"></span></div>' +
-      '<div class="tr-m start"><span class="dot"></span><span class="lab"><b>' + L.today + '</b>' + wtShort(s.w0) + ' ' + wu() + '</span></div>' +
-      ms.map(function (m) { return '<div class="tr-m" style="left:' + (m.at * 100).toFixed(1) + '%;--at:' + m.at.toFixed(3) + '"><span class="dot"></span><span class="lab"><b>' + m.top + '</b>' + dfShort.format(addDays(sd, m.d)) + '</span></div>'; }).join('') +
-      '<div class="tr-m finish" style="--at:1"><span class="flag"><span class="pole"></span><span class="cloth">' + [0, 1, 2, 3, 4].map(function (i) { return '<i style="--i:' + i + '"></i>'; }).join('') + '</span></span><span class="lab"><b>' + wtShort(s.goal) + ' ' + wu() + '</b>' + dfShort.format(addDays(sd, reach)) + '</span></div>';
+    var html = '<svg class="tp" viewBox="0 0 342 136" aria-hidden="true"><path class="tp-bg" d="' + TICK_PATH + '"/><path class="tp-line" d="' + TICK_PATH + '"/>' +
+      '<circle class="tp-start" cx="14" cy="30" r="7"/><circle class="tp-end" cx="328" cy="38" r="10"/></svg>' +
+      '<div class="tp-labs"><span class="tp-a"><b>' + L.today + '</b>' + wtShort(s.w0) + ' ' + wu() + '</span>' +
+      '<span class="tp-b"><b>' + wtShort(s.goal) + ' ' + wu() + '</b>' + dfShort.format(addDays(sd, reach)) + '</span></div>';
     var t = $('track'); t.innerHTML = html;
     t.setAttribute('role', 'img');
     t.setAttribute('aria-label', L.trackAria(wtShort(s.w0) + ' ' + wu(), wtShort(s.goal) + ' ' + wu(), dfLong.format(addDays(sd, reach))));
-    if (!trackPlayed && current === 'plan') { trackPlayed = true; t.classList.remove('anim'); void t.offsetWidth; t.classList.add('anim'); }
+    if (!trackPlayed && current === 'plan') { trackPlayed = true; countPending = true; t.classList.remove('anim'); void t.offsetWidth; t.classList.add('anim'); }
   }
   function simulate(s, deficit) {
     var w = s.w0, fixedIntake = tdee(s, s.w0) - deficit;
@@ -1110,15 +1109,10 @@ thead th { background: var(--start-card); }
     var s = Object.assign({}, state);
     var sd = startDate();
 
-    $('u-met').setAttribute('aria-pressed', String(!imp()));
-    $('u-imp').setAttribute('aria-pressed', String(imp()));
-    $('h-met').hidden = imp();
-    $('h-imp').hidden = !imp();
     document.querySelectorAll('[data-wu]').forEach(function (el) { el.textContent = wu(); });
 
-    renderSuggestions(s);
     renderSummary(s);
-    $('goal-err').hidden = s.goal < s.w0;
+    renderQuestions(s);
     var maint0 = tdee(s, s.w0);
     var bmr0 = bmr(s, s.w0);
     var ACT_NAMES = L.actNames;
@@ -1167,6 +1161,11 @@ thead th { background: var(--start-card); }
     var floorK = s.sex === 'm' ? 1500 : 1200;
     $('plan-kcal').textContent = kcal(Math.max(base.startIntake, floorK)) + L.aDay;
     $('plan-prot').textContent = M.proteinTarget(s.goal) + ' g' + L.aDay;
+    if (countPending) {
+      countPending = false;
+      countUp([[$('plan-kcal'), Math.max(base.startIntake, floorK), function (v) { return kcal(v) + L.aDay; }],
+        [$('plan-prot'), M.proteinTarget(s.goal), function (v) { return Math.round(v) + ' g' + L.aDay; }]]);
+    }
     var toLose = s.w0 - s.goal;
     $('s-lose').textContent = wt(toLose);
     $('s-rate').textContent = base.reach ? wt(toLose / (base.reach / 7)) : wt((s.w0 - base.weeks[MAX_WEEKS].w) / MAX_WEEKS);
@@ -1236,15 +1235,6 @@ thead th { background: var(--start-card); }
         '<span class="t">' + c.t + '</span><span class="n">' + prefix + nf0.format(c.v) + '</span><span class="p">' + c.p + '</span></button>';
     }).join('');
   }
-  function renderSuggestions(s) {
-    var sg = suggestions(s);
-    $('sug-def').innerHTML = sg.def.map(function (c, i) {
-      return '<button type="button" class="chip' + (c.rec ? ' rec' : '') + '" data-v="' + c.v + '" data-i="' + i + '" aria-pressed="' + (s.pace === i) + '">' +
-        '<span class="t">' + c.t + '</span><span class="n">' + c.p.replace('≈ ', '') + '</span><span class="p">−' + nf0.format(c.v) + L.kcalADay + '</span></button>';
-    }).join('');
-    $('sug-def-note').textContent = L.balancedNote;
-  }
-
   // ---- Meal plan ----
   var subState = null;
   var M = globalThis.FITME_MEALS;
@@ -1320,12 +1310,9 @@ thead th { background: var(--start-card); }
   // ---- Wire up ----
   $('start-date').value = todayISO();
   writeInputs();
-  ['age', 'hcm', 'hft', 'hin', 'w0', 'goal-w', 'start-date'].forEach(function (id) { $(id).addEventListener('input', render); });
+  ['age', 'hcm', 'w0', 'goal-w', 'start-date'].forEach(function (id) { $(id).addEventListener('input', render); });
   $('deficit').addEventListener('input', function () { state.pace = -1; render(); });
   ['sex', 'act'].forEach(function (id) { $(id).addEventListener('change', render); });
-  function setUnits(u) { if (state.units === u) return; readInputs(); state.units = u; writeInputs(); render(); }
-  $('u-met').addEventListener('click', function () { setUnits('metric'); });
-  $('u-imp').addEventListener('click', function () { setUnits('imperial'); });
   // Protein picks: at least 2. Older saved states only have diet ('all' | 'veg'), which maps to a default set.
   function prefs() { return Array.isArray(state.prots) && state.prots.length ? state.prots : (state.diet === 'veg' ? ['eggs', 'tofu', 'beans'] : ['chicken', 'beef', 'eggs']); }
   document.querySelector('.prot-chips').addEventListener('click', function (e) {
@@ -1340,7 +1327,6 @@ thead th { background: var(--start-card); }
     save(); render();
   });
 
-  $('sug-def').addEventListener('click', function (e) { var b = e.target.closest('.chip'); if (b) { state.pace = +b.dataset.i; render(); } });
 
   // ---- Daily email sign-up ----
   var MSG = L.msg;
@@ -1430,9 +1416,68 @@ thead th { background: var(--start-card); }
         .then(function () { q('.sub-btn').disabled = false; });
     });
   });
+  // ---- Question steps (about, body, goal, day) ----
+  function reduced() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  function rawNum(id) { var v = parseFloat($(id).value); return Number.isFinite(v) ? v : NaN; }
+  function ageOk() { var a = rawNum('age'); return a >= LIMITS.age[0] && a <= LIMITS.age[1]; }
+  function heightOk() { var h = rawNum('hcm'); return h >= LIMITS.h[0] && h <= LIMITS.h[1]; }
+  function weightOk() { var w = rawNum('w0'); return w >= LIMITS.w0[0] && w <= LIMITS.w0[1]; }
+  function bodyOk() { return ageOk() && heightOk() && weightOk(); }
+  function goalOk() { var g = rawNum('goal-w'); return weightOk() && g >= LIMITS.goal[0] && g < rawNum('w0'); }
+  function setValid(id, ok) { $(id).closest('.box').classList.toggle('valid', ok); }
+  function setReady(btn, ok) { btn.disabled = !ok; btn.classList.toggle('ready', ok); }
+  // A card shows as picked once the questions have been answered (returning visitors), or right after the tap.
+  function markChoices() {
+    var known = state.done || state.answered;
+    document.querySelectorAll('#sex-cards .choice').forEach(function (b) { b.setAttribute('aria-pressed', String(known && b.dataset.sex === state.sex)); });
+    document.querySelectorAll('#act-cards .choice').forEach(function (b) { b.setAttribute('aria-pressed', String(known && b.dataset.act === state.act)); });
+  }
+  function renderQuestions(s) {
+    setValid('age', ageOk()); setValid('hcm', heightOk()); setValid('w0', weightOk()); setValid('goal-w', goalOk());
+    setReady($('to-goal'), bodyOk()); setReady($('to-day'), goalOk());
+    $('goal-err').hidden = !($('goal-w').value !== '' && weightOk() && rawNum('goal-w') >= rawNum('w0'));
+    var est = $('goal-est'), sim = goalOk() ? simulate(s, s.deficit) : null;
+    if (sim && sim.reach) {
+      var lose = s.w0 - s.goal, l = Math.abs(lose - Math.round(lose)) < 0.05 ? nf0.format(lose) : nf1.format(lose);
+      est.innerHTML = L.goalEst(l + ' ' + wu(), weeksText(sim.reach));
+      est.hidden = false;
+    } else est.hidden = true;
+  }
+  // One tap on a card picks it and moves on, after a short beat so the press and tick are seen.
+  var picking = false;
+  function pickCard(group, b, key, val, next) {
+    if (picking) return;
+    picking = true;
+    $(key).value = val;
+    document.querySelectorAll('#' + group + ' .choice').forEach(function (c) { c.setAttribute('aria-pressed', String(c === b)); });
+    render();
+    setTimeout(function () { picking = false; go(next); }, reduced() ? 0 : 340);
+  }
+  $('sex-cards').addEventListener('click', function (e) { var b = e.target.closest('.choice'); if (b) pickCard('sex-cards', b, 'sex', b.dataset.sex, 'body'); });
+  $('act-cards').addEventListener('click', function (e) { var b = e.target.closest('.choice'); if (b) pickCard('act-cards', b, 'act', b.dataset.act, 'plan'); });
+  // The cursor moves on by itself once age (2 digits) and height (3 digits) are complete (at once, so fast typing never lands in the old field); Enter moves to the next step.
+  $('age').addEventListener('input', function () { if (this.value.length === 2 && ageOk()) $('hcm').focus(); });
+  $('hcm').addEventListener('input', function () { if (this.value.length === 3 && heightOk()) $('w0').focus(); });
+  ['age', 'hcm', 'w0'].forEach(function (id) { $(id).addEventListener('keydown', function (e) { if (e.key === 'Enter' && bodyOk()) { e.preventDefault(); go('goal'); } }); });
+  $('goal-w').addEventListener('keydown', function (e) { if (e.key === 'Enter' && goalOk()) { e.preventDefault(); go('day'); } });
+  // Plan numbers count up the first time the plan is shown.
+  var countRaf = 0;
+  function countUp(items) {
+    if (reduced()) return;
+    cancelAnimationFrame(countRaf);
+    var t0 = performance.now();
+    function frame(t) {
+      var p = clamp((t - t0 - 450) / 1100, 0, 1), e = 1 - Math.pow(1 - p, 3);
+      items.forEach(function (it) { it[0].textContent = it[2](it[1] * e); });
+      if (p < 1) countRaf = requestAnimationFrame(frame);
+    }
+    countRaf = requestAnimationFrame(frame);
+  }
+
   // ---- Steps / router ----
-  var STEPS = ['start', 'about', 'goal', 'plan', 'proteins', 'meals'];
-  var ORDER = { about: 1, goal: 2, plan: 3, proteins: 4, meals: 5 };
+  var STEPS = ['start', 'about', 'body', 'goal', 'day', 'plan', 'proteins', 'meals'];
+  var ORDER = { about: 1, body: 1, goal: 2, day: 2, plan: 3, proteins: 4, meals: 5 };
+  var QNUM = { about: 1, body: 2, goal: 3, day: 4 };
   var current = null;
   function showStep(name, opts) {
     opts = opts || {};
@@ -1440,9 +1485,16 @@ thead th { background: var(--start-card); }
     var deep = name === 'plan' || name === 'proteins' || name === 'meals';
     if (deep && !state.done) name = 'about';
     if (deep) { readInputs(); if (state.goal >= state.w0) { name = 'goal'; } }
-    current = name;
+    if (name === 'day' && !goalOk()) name = 'goal';
+    if (name === 'goal' && !bodyOk()) name = 'body';
+    // Steps slide in from the right going forward, from the left going back.
+    document.querySelector('.wrap').classList.toggle('back', current !== null && STEPS.indexOf(name) < STEPS.indexOf(current));
+    current = name; picking = false;
     document.querySelectorAll('.step').forEach(function (el) { el.hidden = el.dataset.step !== name; });
-    $('progress').hidden = name === 'start';
+    var qn = QNUM[name];
+    $('qbar').hidden = !qn;
+    if (qn) { $('qbar-fill').style.width = (qn * 25) + '%'; $('qbar-txt').textContent = L.stepOf(qn, 4); }
+    $('progress').hidden = name === 'start' || !!qn;
     document.querySelectorAll('#progress a').forEach(function (a) {
       var n = ORDER[a.dataset.step], cur = ORDER[name] || 0;
       a.classList.toggle('current', a.dataset.step === name);
@@ -1459,7 +1511,7 @@ thead th { background: var(--start-card); }
     trackStep(name);
   }
   // One Meta event per step (once per session); the plan also counts as the standard ViewContent.
-  var STEP_EVENTS = { about: [1, 'Step1_About', 'About you'], goal: [2, 'Step2_Goal', 'Your goal'], plan: [3, 'Step3_Plan', 'Your plan'], proteins: [4, 'Step4_Proteins', 'Proteins'], meals: [5, 'Step4_Meals', 'Your meals'] };
+  var STEP_EVENTS = { about: [1, 'Step1_About', 'About you'], body: [1, 'Step1b_Body', 'Your body'], goal: [2, 'Step2_Goal', 'Your goal'], day: [2, 'Step2b_Day', 'Your day'], plan: [3, 'Step3_Plan', 'Your plan'], proteins: [4, 'Step4_Proteins', 'Proteins'], meals: [5, 'Step4_Meals', 'Your meals'] };
   function trackStep(name) {
     var e = STEP_EVENTS[name];
     if (!e || !window.FITME_TRACK) return;
@@ -1467,6 +1519,9 @@ thead th { background: var(--start-card); }
     if (name === 'plan') FITME_TRACK.trackOnce('ViewContent', { content_name: 'Weight loss plan', content_category: 'plan' });
   }
   function go(name) {
+    if (name === 'goal' && !bodyOk()) { var bad = !ageOk() ? 'age' : !heightOk() ? 'hcm' : 'w0'; $(bad).focus(); return; }
+    if (name === 'goal' && !state.answered) { state.answered = true; save(); }
+    if (name === 'day' && !goalOk()) { $('goal-w').focus(); return; }
     if (name === 'plan') {
       readInputs(); if (state.goal >= state.w0) { $('goal-err').hidden = false; $('goal-w').focus(); return; }
       var first = !state.done; state.done = true; save();
@@ -1487,7 +1542,7 @@ thead th { background: var(--start-card); }
       done();
     }
     $('building-title').textContent = L.building.title;
-    $('building-list').innerHTML = lines.map(function (t) { return '<li><span class="tick" aria-hidden="true">✓</span><span>' + t + '</span></li>'; }).join('');
+    $('building-list').innerHTML = lines.map(function (t) { return '<li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span>' + t + '</span></li>'; }).join('');
     var items = el.querySelectorAll('li');
     el.hidden = false; requestAnimationFrame(function () { el.classList.add('show'); });
     var STEP = 750;
@@ -1523,18 +1578,6 @@ thead th { background: var(--start-card); }
   }
   $('days').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) showDay(+b.dataset.d); });
   $('next-day').addEventListener('click', function () { showDay(((state.day | 0) + 1) % 7); });
-
-  // Activity info popover
-  function setPop(open) {
-    $('act-pop').hidden = !open; $('act-info').setAttribute('aria-expanded', String(open));
-    if (open) document.querySelectorAll('#act-levels li').forEach(function (li) { li.classList.toggle('on', li.dataset.v === $('act').value); });
-  }
-  $('act-info').addEventListener('click', function (e) { e.stopPropagation(); setPop($('act-pop').hidden); });
-  $('act-pop-close').addEventListener('click', function () { setPop(false); $('act-info').focus(); });
-  $('act-pop').addEventListener('click', function (e) { e.stopPropagation(); });
-  document.addEventListener('click', function () { if (!$('act-pop').hidden) setPop(false); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('act-pop').hidden) { setPop(false); $('act-info').focus(); } });
-  $('act').addEventListener('change', function () { if (!$('act-pop').hidden) setPop(true); });
 
   if (window.FITME_TRACK) FITME_TRACK.init({ onGranted: function () { trackStep(current); } });
   route();

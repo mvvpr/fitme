@@ -7,6 +7,8 @@
   var LANG = /^\/br(\/|$)/.test(PATH) ? 'br' : /^\/pt(\/|$)/.test(PATH) ? 'pt' : 'en';
 
   var STATIC_PT = {
+    // New 4-step questions
+    'First, a little about you': 'Primeiro, um pouco sobre ti', 'This helps us work out your calories accurately.': 'Isto ajuda-nos a calcular as tuas calorias com precisão.', 'Woman': 'Mulher', 'Man': 'Homem', 'Your body today': 'O teu corpo hoje', 'No judgement, just numbers to plan with.': 'Sem julgamentos, só números para planear.', 'Continue': 'Continuar', 'Where do you want to get to?': 'Onde queres chegar?', 'Pick a goal that feels realistic. You can change it later.': 'Escolhe um objetivo realista. Podes mudá-lo mais tarde.', "What's a normal day like?": 'Como é um dia normal teu?', 'Be honest, most of us sit more than we think.': 'Sê honesto: a maioria de nós passa mais tempo sentado do que pensa.', 'Mostly sitting': 'Quase sempre sentado', 'Desk job, little exercise': 'Trabalho de secretária, pouco exercício', 'Lightly active': 'Pouco ativo', 'On my feet some of the day, or 1–3 workouts a week': 'De pé parte do dia, ou 1–3 treinos por semana', 'Active most days': 'Ativo quase todos os dias', 'Workouts 3–5 times a week': 'Treinos 3–5 vezes por semana', 'Very active': 'Muito ativo', 'Physical job or training almost every day': 'Trabalho físico ou treino quase todos os dias', 'e.g. 34': 'p. ex. 34', 'e.g. 175': 'p. ex. 175', 'e.g. 88': 'p. ex. 88', 'e.g. 78': 'p. ex. 78',
     'About you': 'Sobre ti', 'Your goal': 'O teu objetivo', 'Your plan': 'O teu plano', 'Your meals': 'As tuas refeições',
     'Know exactly what to eat to lose weight.': 'Descobre exatamente o que comer para perder peso.',
     'Tell us your weight and your goal. We do the maths and plan your meals.': 'Diz-nos o teu peso e o teu objetivo. Nós fazemos as contas e planeamos as tuas refeições.',
@@ -76,6 +78,8 @@
 
   // Brazilian Portuguese (pt-BR), used on /br/. Same keys as STATIC_PT.
   var STATIC_BR = {
+    // New 4-step questions
+    'First, a little about you': 'Primeiro, um pouco sobre você', 'This helps us work out your calories accurately.': 'Isso nos ajuda a calcular suas calorias com precisão.', 'Woman': 'Mulher', 'Man': 'Homem', 'Your body today': 'Seu corpo hoje', 'No judgement, just numbers to plan with.': 'Sem julgamentos, só números para planejar.', 'Continue': 'Continuar', 'Where do you want to get to?': 'Aonde você quer chegar?', 'Pick a goal that feels realistic. You can change it later.': 'Escolha uma meta realista. Você pode mudar depois.', "What's a normal day like?": 'Como é um dia normal seu?', 'Be honest, most of us sit more than we think.': 'Seja sincero: a maioria de nós fica sentada mais do que imagina.', 'Mostly sitting': 'Quase sempre sentado', 'Desk job, little exercise': 'Trabalho de escritório, pouco exercício', 'Lightly active': 'Pouco ativo', 'On my feet some of the day, or 1–3 workouts a week': 'Em pé parte do dia, ou 1–3 treinos por semana', 'Active most days': 'Ativo quase todos os dias', 'Workouts 3–5 times a week': 'Treinos 3–5 vezes por semana', 'Very active': 'Muito ativo', 'Physical job or training almost every day': 'Trabalho físico ou treino quase todos os dias', 'e.g. 34': 'ex.: 34', 'e.g. 175': 'ex.: 175', 'e.g. 88': 'ex.: 88', 'e.g. 78': 'ex.: 78',
     'About you': 'Sobre você', 'Your goal': 'Seu objetivo', 'Your plan': 'Seu plano', 'Your meals': 'Suas refeições',
     'Know exactly what to eat to lose weight.': 'Saiba exatamente o que comer para emagrecer.',
     'Tell us your weight and your goal. We do the maths and plan your meals.': 'Conte seu peso e seu objetivo. A gente faz as contas e monta suas refeições.',
@@ -184,7 +188,8 @@
       dayTotal: function (d) { return d + ' total'; }, carbs: 'Carbs', fat: 'Fat', protein: 'Protein', macro: ['P', 'C', 'F'],
       ingredients: 'Ingredients · 1 serving', method: 'Method',
       nextDay: function (d) { return 'Next: ' + d + ' →'; },
-      building: { title: 'Building your plan…', steps: ['Working out your maintenance calories', 'Setting your daily deficit', 'Plotting your timeline', 'Sizing your meals'] },
+      building: { title: 'Building your plan…', steps: ['Working out your calories', 'Setting a safe weekly pace', 'Picking your recipes'] },
+      stepOf: function (n, t) { return n + ' of ' + t; }, goalEst: function (l, wk) { return 'That’s <b>' + l + '</b> to lose, about <b>' + wk + '</b> at a steady, healthy pace.'; },
       ingMethod: 'Ingredients & method', weekStrip: 'This week’s meals, sized to your calories',
       slice: ['slice', 'slices'], clove: ['clove', 'cloves'], tsp: 'tsp', tbsp: 'tbsp',
       extrasHead: 'Herbs, spices & extras', shopNote: '· 1 person, 7 days',
@@ -230,7 +235,8 @@
       dayTotal: function (d) { return 'Total de ' + d.toLowerCase(); }, carbs: 'Hidratos', fat: 'Gordura', protein: 'Proteína', macro: ['P', 'H', 'G'],
       ingredients: 'Ingredientes · 1 dose', method: 'Preparação',
       nextDay: function (d) { return 'Seguinte: ' + d + ' →'; },
-      building: { title: 'A preparar o teu plano…', steps: ['A calcular as tuas calorias de manutenção', 'A definir o teu défice diário', 'A traçar o teu percurso', 'A ajustar as tuas refeições'] },
+      building: { title: 'A preparar o teu plano…', steps: ['A calcular as tuas calorias', 'A definir um ritmo semanal seguro', 'A escolher as tuas receitas'] },
+      stepOf: function (n, t) { return n + ' de ' + t; }, goalEst: function (l, wk) { return 'São <b>' + l + '</b> a perder, cerca de <b>' + wk + '</b> a um ritmo saudável e constante.'; },
       ingMethod: 'Ingredientes e preparação', weekStrip: 'As refeições desta semana, à medida das tuas calorias',
       slice: ['fatia', 'fatias'], clove: ['dente', 'dentes'], tsp: 'c. chá', tbsp: 'c. sopa',
       extrasHead: 'Ervas, especiarias e extras', shopNote: '· 1 pessoa, 7 dias',
@@ -276,7 +282,8 @@
       dayTotal: function (d) { return 'Total de ' + d.toLowerCase(); }, carbs: 'Carboidratos', fat: 'Gordura', protein: 'Proteína', macro: ['P', 'C', 'G'],
       ingredients: 'Ingredientes · 1 porção', method: 'Modo de preparo',
       nextDay: function (d) { return 'Próximo: ' + d + ' →'; },
-      building: { title: 'Montando seu plano…', steps: ['Calculando suas calorias de manutenção', 'Definindo seu déficit diário', 'Traçando seu caminho', 'Ajustando suas refeições'] },
+      building: { title: 'Montando seu plano…', steps: ['Calculando suas calorias', 'Definindo um ritmo semanal seguro', 'Escolhendo suas receitas'] },
+      stepOf: function (n, t) { return n + ' de ' + t; }, goalEst: function (l, wk) { return 'São <b>' + l + '</b> para perder, cerca de <b>' + wk + '</b> em um ritmo saudável e constante.'; },
       ingMethod: 'Ingredientes e modo de preparo', weekStrip: 'As refeições desta semana, na medida das suas calorias',
       slice: ['fatia', 'fatias'], clove: ['dente', 'dentes'], tsp: 'c. chá', tbsp: 'c. sopa',
       extrasHead: 'Ervas, temperos e extras', shopNote: '· 1 pessoa, 7 dias',
