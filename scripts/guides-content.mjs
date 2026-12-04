@@ -5,6 +5,8 @@
 // a "### " heading whose text is in faqHeading are also emitted as FAQPage structured data.
 // Approved draft: https://claude.ai/artifact/6TToMuYnbHzMHtSwyR3jMp. Slugs are permanent once live.
 
+import { MORE_GUIDES } from './guides-content-2.mjs';
+
 export const GUIDE_HUB = {
   en: { path: '/guides/', label: 'Guides' },
   pt: { path: '/pt/guias/', label: 'Guias' },
@@ -155,7 +157,7 @@ Weighing my food for the first few weeks was what fixed it. You don't need to do
 - **Similar lunches and dinners.** A few meals I liked, repeated, like a [chicken and egg fried rice](/recipes/high-protein-chicken-fried-rice/) or a [pesto chicken traybake](/recipes/pesto-chicken-traybake-couscous/).
 - **Cooking ahead.** Mostly at the weekend, with a top-up mid-week.
 - **Avoiding eating out at the start.** Once I understood portions, I ate out again with confidence.
-- **Better snacks.** Snacks were a problem until I changed what I chose. Greek yogurt and whey protein saved me there. A [chocolate protein yogurt](/recipes/chocolate-protein-yogurt/) is about 140 kcal. More ideas in the [high protein foods list](/guides/high-protein-foods/).
+- **Better snacks.** Snacks were a problem until I changed what I chose. Greek yogurt and whey protein saved me there. A [chocolate protein yogurt](/recipes/chocolate-protein-yogurt/) is about 140 kcal. More ideas in the [low calorie snacks list](/guides/low-calorie-snacks/).
 
 ### When the scale stops moving
 
@@ -239,7 +241,7 @@ Pesar a comida nas primeiras semanas foi o que resolveu isto para mim. Não prec
 - **Almoços e jantares parecidos.** Algumas refeições de que gostava, repetidas, como um [arroz chau-chau com frango](/pt/receitas/arroz-chau-chau-com-frango/) ou um [frango com pesto no forno](/pt/receitas/frango-com-pesto-no-forno/).
 - **Cozinhar com antecedência.** Sobretudo ao fim de semana, com um reforço a meio da semana.
 - **Evitar comer fora no início.** Quando percebi as porções, voltei a comer fora com confiança.
-- **Melhores lanches.** Os lanches eram um problema até mudar o que escolhia. O iogurte grego e o whey salvaram-me aí. Um [iogurte proteico de chocolate](/pt/receitas/iogurte-proteico-de-chocolate/) tem cerca de 140 kcal. Mais ideias na [lista de alimentos ricos em proteína](/pt/guias/alimentos-ricos-em-proteina/).
+- **Melhores lanches.** Os lanches eram um problema até mudar o que escolhia. O iogurte grego e o whey salvaram-me aí. Um [iogurte proteico de chocolate](/pt/receitas/iogurte-proteico-de-chocolate/) tem cerca de 140 kcal. Mais ideias nos [snacks saudáveis para emagrecer](/pt/guias/snacks-saudaveis-para-emagrecer/).
 
 ### Quando a balança pára
 
@@ -323,7 +325,7 @@ Pesar a comida nas primeiras semanas foi o que resolveu isso para mim. Você nã
 - **Almoços e jantares parecidos.** Algumas refeições de que eu gostava, repetidas, como um [arroz frito com frango](/br/receitas/arroz-frito-com-frango-fit/) ou um [frango ao pesto com legumes assados](/br/receitas/frango-ao-pesto-com-legumes-assados/).
 - **Marmitas prontas.** Principalmente no fim de semana, com uma leva extra no meio da semana.
 - **Evitar comer fora no começo.** Quando entendi as porções, voltei a comer fora com confiança.
-- **Lanches melhores.** Os lanches eram um problema até eu mudar o que escolhia. Iogurte grego e whey me salvaram nessa. Um [iogurte proteico de chocolate](/br/receitas/iogurte-proteico-de-chocolate/) tem cerca de 140 kcal. Mais ideias na [lista de alimentos ricos em proteína](/br/guias/alimentos-ricos-em-proteina/).
+- **Lanches melhores.** Os lanches eram um problema até eu mudar o que escolhia. Iogurte grego e whey me salvaram nessa. Um [iogurte proteico de chocolate](/br/receitas/iogurte-proteico-de-chocolate/) tem cerca de 140 kcal. Mais ideias nos [lanches para emagrecer](/br/guias/lanches-para-emagrecer/).
 
 ### Quando a balança para
 
@@ -727,7 +729,7 @@ Snacks were my weak spot until I changed what I picked. These are the snacks in 
 | [Rice cakes with cottage cheese](/recipes/rice-cakes-cottage-cheese-hummus/) | 210 | 14 g |
 | [Apple slices with peanut butter yogurt dip](/recipes/apple-slices-peanut-butter-yogurt-dip/) | 240 | 14 g |
 
-Greek yogurt and whey were the two things that fixed snacking for me. More ideas are in the [high protein foods list](/guides/high-protein-foods/).
+Greek yogurt and whey were the two things that fixed snacking for me. For 12 snacks with calories and protein, see [low calorie snacks that keep you full](/guides/low-calorie-snacks/). More ideas are in the [high protein foods list](/guides/high-protein-foods/).
 
 ### Same breakfast every day, or variety?
 
@@ -816,7 +818,7 @@ Os lanches eram o meu ponto fraco até mudar o que escolhia. Estes são os lanch
 | [Bolachas de arroz com queijo cottage](/pt/receitas/bolachas-de-arroz-com-queijo-cottage-e-humus/) | 210 | 14 g |
 | [Maçã com dip de iogurte e manteiga de amendoim](/pt/receitas/maca-com-dip-de-iogurte-e-manteiga-de-amendoim/) | 240 | 14 g |
 
-O iogurte grego e o whey foram o que resolveu os lanches para mim. Há mais ideias na [lista de alimentos ricos em proteína](/pt/guias/alimentos-ricos-em-proteina/).
+O iogurte grego e o whey foram o que resolveu os lanches para mim. Para 12 snacks com calorias e proteína, vê os [snacks saudáveis para emagrecer](/pt/guias/snacks-saudaveis-para-emagrecer/). Há mais ideias na [lista de alimentos ricos em proteína](/pt/guias/alimentos-ricos-em-proteina/).
 
 ### O mesmo pequeno-almoço todos os dias, ou variar?
 
@@ -905,7 +907,7 @@ Os lanches eram o meu ponto fraco até eu mudar o que escolhia. Estes são os la
 | [Biscoito de arroz com cottage](/br/receitas/biscoito-de-arroz-com-cottage-e-homus/) | 210 | 14 g |
 | [Maçã com pastinha de iogurte e amendoim](/br/receitas/maca-com-pastinha-de-iogurte-e-amendoim/) | 240 | 14 g |
 
-O iogurte grego e o whey foram o que resolveu os lanches para mim. Tem mais ideias na [lista de alimentos ricos em proteína](/br/guias/alimentos-ricos-em-proteina/).
+O iogurte grego e o whey foram o que resolveu os lanches para mim. Para 12 lanches com calorias e proteína, veja os [lanches para emagrecer](/br/guias/lanches-para-emagrecer/). Tem mais ideias na [lista de alimentos ricos em proteína](/br/guias/alimentos-ricos-em-proteina/).
 
 ### O mesmo café da manhã todo dia, ou variar?
 
@@ -933,3 +935,4 @@ As 1.600 calorias são um exemplo. O seu número depende de idade, altura, peso,
     },
   },
 ];
+GUIDES.push(...MORE_GUIDES);
