@@ -298,7 +298,8 @@ function guidePage(g, lang) {
   const alternates = LANGS.map((l) => [l, guideUrl(l, g[l].slug)]);
   const { html, faq } = renderMd(c.body, lang, c.faqHeading);
   const crumbs = `<nav class="crumbs" aria-label="breadcrumb"><a href="${HOME[lang]}">${t.home}</a> › <a href="${GUIDE_HUB[lang].path}">${GUIDE_HUB[lang].label}</a></nav>`;
-  const sources = g.sources.length ? `<h2>${esc(c.sourcesLabel)}</h2>\n<ul class="sources">${g.sources.map(([n, u]) => `<li><a href="${u}" rel="noopener">${esc(n)}</a></li>`).join('')}</ul>` : '';
+  const src = c.sources || g.sources;
+  const sources = src.length ? `<h2>${esc(c.sourcesLabel)}</h2>\n<ul class="sources">${src.map(([n, u]) => `<li><a href="${u}" rel="noopener">${esc(n)}</a></li>`).join('')}</ul>` : '';
   const body = `<main>
 ${crumbs}
 <article class="guide">
