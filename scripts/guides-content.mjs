@@ -664,7 +664,7 @@ Pasta de amendoim, amêndoas e parmesão têm bastante proteína, mas trazem mui
   },
   {
     key: 'weight-loss-meal-plan',
-    published: '2026-11-27', updated: '2026-11-27',
+    published: '2026-11-27', updated: '2026-12-04',
     sources: [],
     en: {
       slug: 'weight-loss-meal-plan',
@@ -757,11 +757,11 @@ At the start, I avoided eating out. Once I'd weighed my food for a few weeks and
     },
     pt: {
       slug: 'plano-alimentar-para-emagrecer',
-      title: 'Plano alimentar semanal para emagrecer (grátis) | FitMe',
-      description: 'Um plano alimentar semanal grátis para emagrecer, com 1600 kcal e 110–135 g de proteína por dia, lista de compras, lanches e dicas de preparação.',
-      h1: 'Plano alimentar semanal para emagrecer (grátis)',
+      title: 'Plano de dieta semanal para emagrecer grátis: 7 dias | FitMe',
+      description: 'Plano de dieta para emagrecer semanal e grátis: 7 dias de refeições ricas em proteína (1600 kcal), com lista de compras. O plano alimentar que me fez perder 12 kg.',
+      h1: 'Plano de dieta semanal para emagrecer (grátis)',
       faqHeading: 'Perguntas frequentes', sourcesLabel: 'Fontes',
-      body: `Este é um plano alimentar semanal grátis para emagrecer, com cerca de 1600 calorias e 110 a 135 g de proteína por dia. É a mesma semana que um subscritor do FitMe recebe, com a lista de compras e as dicas que resultaram comigo quando perdi 12 kg.
+      body: `Este é um plano de dieta para emagrecer semanal e grátis, com cerca de 1600 calorias e 110 a 135 g de proteína por dia. É o mesmo plano alimentar que um subscritor do FitMe recebe, com a lista de compras e as dicas que resultaram comigo quando perdi 12 kg. Se só experimentares duas receitas, começa pelas minhas preferidas: as [panquecas proteicas de banana](/pt/receitas/panquecas-proteicas-de-banana/) e a [aveia de véspera com frutos vermelhos](/pt/receitas/aveia-de-vespera-com-frutos-vermelhos/).
 
 [[cta:Receber este plano ajustado às minhas calorias]]
 
@@ -822,7 +822,7 @@ O iogurte grego e o whey foram o que resolveu os lanches para mim. Para 12 snack
 
 ### O mesmo pequeno-almoço todos os dias, ou variar?
 
-Depende de ti. Eu comia o mesmo pequeno-almoço todos os dias, e isso facilitou: menos uma decisão todas as manhãs. Há quem precise de variedade para não desistir. O plano roda três pequenos-almoços, mas se um resultar contigo, repete-o.
+Nas primeiras seis semanas comi o mesmo pequeno-almoço todos os dias, e ajudou imenso: menos uma decisão todas as manhãs e zero surpresas nas calorias. O truque é escolher um de que gostes mesmo, senão não aguentas. Há quem precise de variedade para não desistir. O plano roda três pequenos-almoços, mas se um resultar contigo, repete-o.
 
 ### Comer fora com um plano alimentar
 
@@ -846,11 +846,11 @@ As 1600 calorias são um exemplo. O teu número depende da idade, altura, peso, 
     },
     br: {
       slug: 'cardapio-para-emagrecer',
-      title: 'Cardápio semanal para emagrecer (grátis) | FitMe',
-      description: 'Cardápio semanal grátis para emagrecer, com 1.600 kcal e 110–135 g de proteína por dia, lista de compras, lanches e dicas de marmita.',
+      title: 'Cardápio semanal para emagrecer grátis: 7 dias | FitMe',
+      description: 'Cardápio semanal para emagrecer grátis: 7 dias de refeições ricas em proteína (1.600 kcal), lista de compras e marmitas. O cardápio que me fez perder 12 kg.',
       h1: 'Cardápio semanal para emagrecer (grátis)',
       faqHeading: 'Perguntas frequentes', sourcesLabel: 'Fontes',
-      body: `Este é um cardápio semanal grátis para emagrecer, com cerca de 1.600 calorias e 110 a 135 g de proteína por dia. É a mesma semana que um assinante do FitMe recebe, com a lista de compras e as dicas que funcionaram comigo quando perdi 12 kg.
+      body: `Este é um cardápio semanal para emagrecer, grátis, com cerca de 1.600 calorias e 110 a 135 g de proteína por dia. É a mesma semana que um assinante do FitMe recebe, com a lista de compras e as dicas que funcionaram comigo quando perdi 12 kg. Se for testar só duas receitas, comece pelas minhas favoritas: a [panqueca de banana proteica](/br/receitas/panqueca-de-banana-proteica/) e o [overnight oats proteico](/br/receitas/overnight-oats-proteico/).
 
 [[cta:Receber este cardápio ajustado às minhas calorias]]
 
@@ -911,7 +911,7 @@ O iogurte grego e o whey foram o que resolveu os lanches para mim. Para 12 lanch
 
 ### O mesmo café da manhã todo dia, ou variar?
 
-Depende de você. Eu comia o mesmo café da manhã todo dia, e isso ajudou: uma decisão a menos toda manhã. Tem gente que precisa de variedade para não desistir. O cardápio alterna três cafés da manhã, mas se um funcionar para você, repita.
+Nas primeiras seis semanas eu comi o mesmo café da manhã todo dia, e isso ajudou muito: uma decisão a menos toda manhã e nenhuma surpresa nas calorias. O segredo é escolher um de que você goste de verdade, senão não dá para manter. Tem gente que precisa de variedade para não desistir. O cardápio alterna três cafés da manhã, mas se um funcionar para você, repita.
 
 ### Comer fora seguindo um cardápio
 
