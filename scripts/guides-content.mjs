@@ -714,9 +714,7 @@ FitMe subscribers get this list every Saturday as a tick-off checklist on their 
 
 ### Meal prep for weight loss
 
-I cooked mostly at the weekend, with a top-up mid-week. On Sunday, make two mains and boil a batch of eggs. On Wednesday, make the other two. Overnight oats take five minutes the evening before.
-
-With the cook-once, eat-twice pattern, that's about four cooking sessions a week for 28 meals.
+With the cook-once, eat-twice pattern, about four cooking sessions cover the week's 28 meals. Cook your usual dinner in a bigger batch, split it into containers you know the size of, and the next two or three days are sorted. For how to scale recipes, portion them and how long cooked food keeps, see [meal prep for weight loss](/guides/meal-prep-for-weight-loss/).
 
 ### Low calorie snacks that keep you going
 
@@ -803,9 +801,7 @@ Os subscritores do FitMe recebem esta lista todos os sábados, como uma checklis
 
 ### Preparar as refeições da semana (meal prep)
 
-Eu cozinhava sobretudo ao fim de semana, com um reforço a meio da semana. Ao domingo, faz dois pratos principais e coze uma dose de ovos. À quarta, faz os outros dois. A aveia de véspera leva cinco minutos na noite anterior.
-
-Com o padrão de cozinhar uma vez e comer duas, são cerca de quatro sessões na cozinha por semana para 28 refeições.
+Com o padrão de cozinhar uma vez e comer duas, cerca de quatro sessões na cozinha chegam para as 28 refeições da semana. Faz o jantar de sempre em maior quantidade, divide-o por caixas que já sabes quanto levam e tens os próximos dois ou três dias resolvidos. Para saber como multiplicar receitas, dividir as doses e quanto tempo dura a comida cozinhada, vê as [marmitas para emagrecer](/pt/guias/marmitas-para-emagrecer/).
 
 ### Lanches saudáveis e com poucas calorias
 
@@ -892,9 +888,7 @@ Os assinantes do FitMe recebem essa lista todo sábado, como checklist no celula
 
 ### Marmitas para emagrecer: como preparar a semana
 
-Eu cozinhava principalmente no fim de semana, com um reforço no meio da semana. No domingo, faça dois pratos principais e cozinhe os ovos. Na quarta, faça os outros dois. O overnight oats leva cinco minutos na noite anterior.
-
-Com o padrão de cozinhar uma vez e comer duas, são cerca de quatro idas para a cozinha por semana para 28 refeições.
+Com o padrão de cozinhar uma vez e comer duas, cerca de quatro idas para a cozinha dão conta das 28 refeições da semana. Faça a comida de sempre em quantidade maior, divida em potes que você já sabe quanto cabem e os próximos dois ou três dias estão resolvidos. Para ver como dobrar a receita, porcionar e quanto tempo a comida dura, veja a [marmita fit para emagrecer](/br/guias/marmita-fit-para-emagrecer/).
 
 ### Lanches saudáveis e com poucas calorias
 
