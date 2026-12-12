@@ -10,6 +10,14 @@ const SNACK_SOURCES = [
   ['USDA FoodData Central', 'https://fdc.nal.usda.gov/'],
 ];
 
+const MEAL_PREP_SOURCES = [
+  ['Ducrot et al. (2017), Meal planning is associated with food variety, diet quality and body weight status in a large sample of French adults, International Journal of Behavioral Nutrition and Physical Activity', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5288891/'],
+  ['Zlatevska, Dubelaar & Holden (2014), Sizing up the effect of portion size on consumption: a meta-analytic review, Journal of Marketing', 'https://researchers.mq.edu.au/en/publications/sizing-up-the-effect-of-portion-size-on-consumption-a-meta-analyt/'],
+  ['Food Standards Agency, Student guide to food safety and hygiene', 'https://www.food.gov.uk/safety-hygiene/student-guide-to-food-safety-and-hygiene'],
+  ['Food Standards Agency, Christmas food safety tips (rice dishes)', 'https://www.food.gov.uk/print/pdf/node/3381'],
+  ['USDA Food Safety and Inspection Service, Leftovers and food safety', 'https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety'],
+];
+
 export const MORE_GUIDES = [
   {
     key: 'low-calorie-snacks',
@@ -286,6 +294,282 @@ Tem gente que se dá melhor com um lanche só, ou nenhum. Se você não sente fo
 Para mais alimentos para montar seus lanches, veja a [lista de alimentos ricos em proteína](/br/guias/alimentos-ricos-em-proteina/). Para ver os lanches dentro de uma semana completa, abra o [cardápio semanal para emagrecer](/br/guias/cardapio-para-emagrecer/).
 
 [[cta:Quero um cardápio grátis com lanches na medida]]
+
+*Este guia é informação geral e não substitui orientação médica. Se você tem alguma doença, está grávida ou tem menos de 18 anos, fale com um médico antes de mudar a alimentação.*`,
+    },
+  },
+  {
+    key: 'meal-prep-for-weight-loss',
+    published: '2026-12-12', updated: '2026-12-12',
+    sources: MEAL_PREP_SOURCES,
+    en: {
+      slug: 'meal-prep-for-weight-loss',
+      title: 'Meal prep for weight loss: cook once, eat for 2–3 days | FitMe',
+      description: 'Batch cook for 2–3 days without a Sunday marathon: how to scale recipes, portion into containers you know, and how long cooked food keeps.',
+      h1: 'Meal prep for weight loss: cook once, eat for 2–3 days',
+      faqHeading: 'Questions people ask', sourcesLabel: 'Sources',
+      body: `You don't need a Sunday meal prep marathon to lose weight. Cook your usual dinner in a bigger batch, split it into containers you know the size of, and you've got lunch and dinner sorted for the next two or three days, with every portion already measured.
+
+I never followed a prep routine. I work from home and I like to cook, so most days I just cooked. Towards the end of my calorie deficit, when I was getting close to my goal, I started making bigger batches that lasted two or three days. It didn't take longer than cooking normally. It was mostly the same recipe with bigger quantities, and it saved me a lot of time.
+
+### Why batch cooking helps when you're losing weight
+
+- **Fewer decisions.** When the next meal is already in the fridge, there's nothing to negotiate at 8pm.
+- **Portions are set before you're hungry.** You decide how much to eat when you're calm, not when you're starving.
+- **It goes with planning.** In a [study of over 40,000 French adults](https://pmc.ncbi.nlm.nih.gov/articles/PMC5288891/), people who planned their meals a few days ahead had a healthier diet and were less likely to have obesity. It shows a link, not proof that planning causes it, but it matches what worked for me.
+
+The FitMe plan is built the same way: tonight's dinner is tomorrow's lunch, so you cook once and eat twice.
+
+### Cook bigger, not longer
+
+Batch cooking doesn't have to mean a new routine. Pick a dish you'd cook anyway and double or triple the ingredients. A chilli for one and a chilli for three take the same time on the hob; only the pan is bigger.
+
+- **Scale everything evenly.** Double the chicken, double the chickpeas, double the spices.
+- **Pick dishes that reheat well.** Curries, chillies, traybakes and pasta bakes hold up better than anything crispy.
+- **Cook rice fresh, or keep it to the next day only.** More on that below.
+
+### The mistake I made: not measuring the containers
+
+My early mistake was filling containers by eye. Some days the portion was generous, some days small, and the calories drifted without me noticing.
+
+The fix is simple: use the same containers every time, and know how much food each one holds. Weigh a full portion once, see how high it fills the box, and from then on the container does the measuring for you. It also makes the plan much easier to follow.
+
+It matters more than it sounds. A [meta-analysis of portion size studies](https://researchers.mq.edu.au/en/publications/sizing-up-the-effect-of-portion-size-on-consumption-a-meta-analyt/) found that when the portion served doubles, people eat about 35% more on average. A container you trust stops that from happening.
+
+### How long batch-cooked food keeps
+
+Check each ingredient's use-by date and storage instructions first: your batch can't last longer than its shortest-lived ingredient. After that, guidance differs by country:
+
+| Guidance | Cooked leftovers in the fridge |
+| --- | --- |
+| [Food Standards Agency (UK)](https://www.food.gov.uk/safety-hygiene/student-guide-to-food-safety-and-hygiene) | Eat within 48 hours |
+| [USDA Food Safety and Inspection Service (US)](https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety) | 3 to 4 days |
+| [Food Standards Agency, rice dishes](https://www.food.gov.uk/print/pdf/node/3381) | Within 1 day, or freeze |
+
+That's why two to three days works so well: the first portions stay well within the limits, and anything for day three can go in the freezer the day you cook it.
+
+- **Cool it fast.** The FSA advises getting leftovers into the fridge within one to two hours. Splitting the batch into containers straight away helps it cool quicker.
+- **Reheat until steaming hot** all the way through.
+- **Freeze what you won't eat in time.** The USDA gives 3 to 4 months in the freezer for best quality.
+
+### FitMe recipes that batch well
+
+| Recipe | kcal | Protein | Batch tip |
+| --- | --- | --- | --- |
+| [Chicken, chickpea and spinach curry](/recipes/high-protein-chicken-curry/) | 605 | 51 g | Tastes better on day two |
+| [Lean beef and black bean chilli](/recipes/high-protein-beef-chilli/) | 595 | 44 g | Freezes well |
+| [Lemon-garlic chicken with potatoes and broccoli](/recipes/lemon-garlic-chicken-traybake/) | 465 | 42 g | Use two trays, not one crowded one |
+| [Turkey meatballs with wholewheat spaghetti](/recipes/turkey-meatballs-wholewheat-spaghetti/) | 545 | 45 g | Store sauce and pasta together |
+| [Black bean and lentil chilli](/recipes/black-bean-lentil-chilli/) | 595 | 31 g | Vegetarian, freezes well |
+| [Chicken and egg fried rice](/recipes/high-protein-chicken-fried-rice/) | 595 | 46 g | Rice dish: eat by the next day |
+
+Numbers are per portion, from the recipe pages. In the FitMe plan, each portion is sized to your calories.
+
+### A simple 2–3 day batch
+
+- **Day 1, evening:** cook the curry for three. Eat one portion, put one in the fridge and one in the freezer.
+- **Day 2:** curry for lunch. In the evening, cook the chilli for three the same way.
+- **Day 3:** chilli for lunch, and take the frozen curry out for later in the week.
+
+You've cooked twice and covered five meals, with every portion the same size.
+
+### Questions people ask
+
+**How long does meal prep last in the fridge?** The UK Food Standards Agency says to eat cooked leftovers within 48 hours, and the USDA gives 3 to 4 days. Rice dishes are best eaten by the next day. Freeze anything you won't get to in time.
+
+**Do I need to meal prep to lose weight?** No. I never had a fixed routine. What helps is knowing your portions, and batch cooking for a couple of days is just an easy way to do that.
+
+**What containers should I use?** The same ones every time, with lids that seal and a size you've measured once. Glass ones go from the fridge to the microwave.
+
+**Can I freeze batch-cooked meals?** Yes. Curries, chillies and meatballs freeze well. Defrost in the fridge and reheat until steaming hot.
+
+To see how the batches fit a full week, open the [7-day meal plan for weight loss](/guides/weight-loss-meal-plan/). For what to eat between meals, see the [low calorie snacks](/guides/low-calorie-snacks/).
+
+[[cta:Get a free plan with portions sized to me]]
+
+*This guide is general information, not medical advice. If you have a health condition, are pregnant or are under 18, talk to a doctor before changing how you eat.*`,
+    },
+    pt: {
+      slug: 'marmitas-para-emagrecer',
+      title: 'Marmitas para emagrecer: cozinha uma vez, come 2 a 3 dias | FitMe',
+      description: 'Como fazer marmitas para 2 a 3 dias sem perder o domingo: multiplicar receitas, dividir em caixas que conheces e quanto tempo dura a comida cozinhada.',
+      h1: 'Marmitas para emagrecer: cozinha uma vez, come 2 a 3 dias',
+      faqHeading: 'Perguntas frequentes', sourcesLabel: 'Fontes',
+      sources: [
+        ...MEAL_PREP_SOURCES.slice(0, 3),
+        ['Food Standards Agency, Christmas food safety tips (pratos de arroz)', 'https://www.food.gov.uk/print/pdf/node/3381'],
+        MEAL_PREP_SOURCES[4],
+      ],
+      body: `Não precisas de passar o domingo na cozinha para emagrecer. Faz o jantar de sempre em maior quantidade, divide-o por caixas que já sabes quanto levam e tens almoço e jantar resolvidos para os próximos dois ou três dias, com cada dose já medida.
+
+Nunca segui uma rotina de marmitas. Trabalho a partir de casa e gosto de cozinhar, por isso na maioria dos dias cozinhava e pronto. Já perto do fim do meu défice calórico, quando estava quase no objetivo, comecei a fazer quantidades maiores que davam para dois ou três dias. Não demorava mais do que cozinhar normalmente. Era sobretudo a mesma receita com mais quantidade, e poupava-me imenso tempo.
+
+### Porque é que cozinhar em quantidade ajuda a emagrecer
+
+- **Menos decisões.** Quando a próxima refeição já está no frigorífico, não há nada para negociar às 20h.
+- **A dose fica decidida antes da fome.** Decides quanto comer com calma, não quando estás esfomeado.
+- **Anda de mãos dadas com o planeamento.** Num [estudo com mais de 40 000 adultos franceses](https://pmc.ncbi.nlm.nih.gov/articles/PMC5288891/), quem planeava as refeições com alguns dias de antecedência tinha uma alimentação mais saudável e menos obesidade. Mostra uma associação, não prova que seja o planeamento a causar isso, mas bate certo com o que resultou comigo.
+
+O plano FitMe funciona da mesma forma: o jantar de hoje é o almoço de amanhã, por isso cozinhas uma vez e comes duas.
+
+### Cozinha mais quantidade, não mais tempo
+
+Fazer marmitas não tem de ser uma rotina nova. Escolhe um prato que farias de qualquer forma e duplica ou triplica os ingredientes. Um chili para um e um chili para três demoram o mesmo no fogão; só a panela é maior.
+
+- **Multiplica tudo por igual.** O dobro do frango, o dobro do grão, o dobro das especiarias.
+- **Escolhe pratos que aquecem bem.** Caris, chilis, assados no forno e massas aguentam melhor do que qualquer coisa estaladiça.
+- **Arroz, faz na hora ou guarda só para o dia seguinte.** Explico mais abaixo.
+
+### O erro que cometi: não medir as caixas
+
+No início enchia as caixas a olho. Nuns dias a dose era generosa, noutros pequena, e as calorias iam variando sem eu dar por isso.
+
+A solução é simples: usa sempre as mesmas caixas e sabe quanta comida leva cada uma. Pesa uma dose completa uma vez, vê até onde enche a caixa e, a partir daí, é a caixa que mede por ti. Também torna o plano muito mais fácil de seguir.
+
+Isto pesa mais do que parece. Uma [meta-análise de estudos sobre o tamanho das doses](https://researchers.mq.edu.au/en/publications/sizing-up-the-effect-of-portion-size-on-consumption-a-meta-analyt/) concluiu que, quando a dose servida duplica, as pessoas comem em média cerca de 35% mais. Uma caixa em que confias evita isso.
+
+### Quanto tempo duram as marmitas
+
+Primeiro, vê a data limite e as instruções de conservação de cada ingrediente: a marmita não dura mais do que o ingrediente que dura menos. Depois disso, as recomendações variam de país para país:
+
+| Recomendação | Sobras cozinhadas no frigorífico |
+| --- | --- |
+| [Food Standards Agency (Reino Unido)](https://www.food.gov.uk/safety-hygiene/student-guide-to-food-safety-and-hygiene) | Comer em 48 horas |
+| [USDA Food Safety and Inspection Service (EUA)](https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety) | 3 a 4 dias |
+| [Food Standards Agency, pratos de arroz](https://www.food.gov.uk/print/pdf/node/3381) | Até 1 dia, ou congelar |
+
+É por isso que dois a três dias resulta tão bem: as primeiras doses ficam bem dentro dos limites e o que for para o terceiro dia pode ir para o congelador no próprio dia em que cozinhas.
+
+- **Arrefece depressa.** A FSA recomenda pôr as sobras no frigorífico no prazo de uma a duas horas. Dividir logo pelas caixas ajuda a arrefecer mais rápido.
+- **Aquece até estar bem quente** por dentro e por fora.
+- **Congela o que não vais comer a tempo.** O USDA indica 3 a 4 meses no congelador para manter a qualidade.
+
+### Receitas FitMe que aguentam bem
+
+| Receita | kcal | Proteína | Dica |
+| --- | --- | --- | --- |
+| [Caril de frango proteico com grão e espinafres](/pt/receitas/caril-de-frango-proteico/) | 605 | 51 g | Fica melhor no segundo dia |
+| [Chili de carne de vaca magra com feijão preto](/pt/receitas/chili-de-carne-com-feijao-preto/) | 595 | 44 g | Congela muito bem |
+| [Frango com limão e alho no forno, com batatas e brócolos](/pt/receitas/frango-com-limao-e-alho-no-forno/) | 465 | 42 g | Usa dois tabuleiros, não um a abarrotar |
+| [Almôndegas de peru com esparguete integral](/pt/receitas/almondegas-de-peru-com-esparguete/) | 545 | 45 g | Guarda o molho junto com a massa |
+| [Chili vegetariano de feijão preto e lentilhas](/pt/receitas/chili-de-feijao-preto-e-lentilhas/) | 595 | 31 g | Vegetariano, congela bem |
+| [Arroz chau-chau com frango e ovo](/pt/receitas/arroz-chau-chau-com-frango/) | 595 | 46 g | Prato de arroz: comer até ao dia seguinte |
+
+Valores por dose, das páginas das receitas. No plano FitMe, cada dose é ajustada às tuas calorias.
+
+### Um exemplo simples para 2 a 3 dias
+
+- **Dia 1, ao jantar:** faz o caril para três. Comes uma dose, uma vai para o frigorífico e outra para o congelador.
+- **Dia 2:** caril ao almoço. Ao jantar, faz o chili para três da mesma forma.
+- **Dia 3:** chili ao almoço e tira o caril do congelador para mais tarde na semana.
+
+Cozinhaste duas vezes e resolveste cinco refeições, todas com a mesma dose.
+
+### Perguntas frequentes
+
+**Quanto tempo duram as marmitas no frigorífico?** A Food Standards Agency do Reino Unido diz para comer as sobras cozinhadas em 48 horas e o USDA indica 3 a 4 dias. Os pratos de arroz são para comer até ao dia seguinte. Congela o que não conseguires comer a tempo.
+
+**Preciso de fazer marmitas para emagrecer?** Não. Eu nunca tive uma rotina fixa. O que ajuda é conhecer as tuas doses, e cozinhar para dois ou três dias é só uma forma fácil de o fazer.
+
+**Que caixas devo usar?** Sempre as mesmas, com tampas que vedam bem e um tamanho que mediste uma vez. As de vidro passam do frigorífico para o micro-ondas.
+
+**Posso congelar as marmitas?** Podes. Caris, chilis e almôndegas congelam bem. Descongela no frigorífico e aquece até estar bem quente.
+
+Para ver como as marmitas encaixam numa semana completa, abre o [plano alimentar semanal para emagrecer](/pt/guias/plano-alimentar-para-emagrecer/). Para o que comer entre refeições, vê os [snacks saudáveis para emagrecer](/pt/guias/snacks-saudaveis-para-emagrecer/).
+
+[[cta:Quero um plano grátis com doses à minha medida]]
+
+*Este guia é informação geral e não substitui aconselhamento médico. Se tens alguma doença, estás grávida ou tens menos de 18 anos, fala com um médico antes de mudares a alimentação.*`,
+    },
+    br: {
+      slug: 'marmita-fit-para-emagrecer',
+      title: 'Marmita fit para emagrecer: cozinhe uma vez, coma por 2 a 3 dias | FitMe',
+      description: 'Como fazer marmita fit para 2 ou 3 dias sem perder o domingo: dobrar a receita, porcionar em potes que você conhece e quanto tempo a comida dura.',
+      h1: 'Marmita fit para emagrecer: cozinhe uma vez e coma por 2 a 3 dias',
+      faqHeading: 'Perguntas frequentes', sourcesLabel: 'Fontes',
+      sources: [
+        ...MEAL_PREP_SOURCES.slice(0, 3),
+        ['Food Standards Agency, Christmas food safety tips (pratos com arroz)', 'https://www.food.gov.uk/print/pdf/node/3381'],
+        MEAL_PREP_SOURCES[4],
+      ],
+      body: `Para emagrecer, você não precisa passar o domingo inteiro montando marmita. Faça a comida de sempre em quantidade maior, divida em potes que você já sabe quanto cabem e pronto: almoço e jantar dos próximos dois ou três dias resolvidos, com cada porção já medida.
+
+Eu nunca segui uma rotina de marmita. Trabalho de casa e gosto de cozinhar, então na maior parte dos dias eu simplesmente cozinhava. Lá pelo fim do meu déficit calórico, quando já estava perto da meta, comecei a fazer panelas maiores que rendiam dois ou três dias. Não levava mais tempo do que cozinhar normalmente: era a mesma receita, só que com mais quantidade, e isso me economizava muito tempo.
+
+### Por que cozinhar em quantidade ajuda a emagrecer
+
+- **Menos decisões.** Se a próxima refeição já está na geladeira, não tem o que negociar às oito da noite.
+- **A porção é decidida antes da fome.** Você define quanto vai comer com calma, e não morrendo de fome.
+- **Combina com planejamento.** Num [estudo com mais de 40 mil adultos franceses](https://pmc.ncbi.nlm.nih.gov/articles/PMC5288891/), quem planejava as refeições com alguns dias de antecedência tinha uma alimentação mais saudável e menos obesidade. O estudo mostra uma associação, não prova que o planejamento cause isso, mas bate com o que funcionou para mim.
+
+O cardápio FitMe segue a mesma lógica: o jantar de hoje é o almoço de amanhã. Você cozinha uma vez e come duas.
+
+### Cozinhe mais quantidade, não mais tempo
+
+Marmita não precisa virar uma rotina nova. Escolha um prato que você faria de qualquer jeito e dobre ou triplique os ingredientes. Um chili para uma pessoa e um chili para três levam o mesmo tempo no fogão; só muda o tamanho da panela.
+
+- **Aumente tudo na mesma proporção.** O dobro do frango, o dobro do grão-de-bico, o dobro dos temperos.
+- **Prefira pratos que esquentam bem.** Curry, chili, assados no forno e macarrão com molho aguentam melhor que qualquer coisa crocante.
+- **Arroz: faça na hora ou deixe só para o dia seguinte.** Explico abaixo.
+
+### O erro que eu cometi: não medir os potes
+
+No começo eu enchia os potes no olho. Tinha dia que a porção vinha generosa, tinha dia que vinha pequena, e as calorias iam mudando sem eu perceber.
+
+A solução é simples: use sempre os mesmos potes e saiba quanta comida cabe em cada um. Pese uma porção completa uma vez, veja até onde ela enche o pote e, dali em diante, o próprio pote faz a medição por você. Isso também deixa o cardápio muito mais fácil de seguir.
+
+Parece detalhe, mas faz diferença. Uma [meta-análise de estudos sobre tamanho de porção](https://researchers.mq.edu.au/en/publications/sizing-up-the-effect-of-portion-size-on-consumption-a-meta-analyt/) mostrou que, quando a porção servida dobra, as pessoas comem em média cerca de 35% a mais. Um pote em que você confia evita isso.
+
+### Quanto tempo dura a marmita na geladeira
+
+Antes de tudo, confira a validade e as instruções de conservação de cada ingrediente: a marmita não dura mais que o ingrediente que vence primeiro. Fora isso, as recomendações mudam de país para país:
+
+| Recomendação | Sobras cozidas na geladeira |
+| --- | --- |
+| [Food Standards Agency (Reino Unido)](https://www.food.gov.uk/safety-hygiene/student-guide-to-food-safety-and-hygiene) | Consumir em até 48 horas |
+| [USDA Food Safety and Inspection Service (EUA)](https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety) | 3 a 4 dias |
+| [Food Standards Agency, pratos com arroz](https://www.food.gov.uk/print/pdf/node/3381) | Até 1 dia, ou congelar |
+
+Por isso dois a três dias funciona tão bem: as primeiras porções ficam folgadas dentro do prazo, e a do terceiro dia pode ir para o freezer no mesmo dia em que você cozinha.
+
+- **Esfrie rápido.** A FSA recomenda levar as sobras à geladeira em até uma ou duas horas. Porcionar logo nos potes ajuda a esfriar mais depressa.
+- **Esquente até ficar bem quente** por inteiro.
+- **Congele o que não vai dar tempo de comer.** O USDA indica 3 a 4 meses no freezer para manter a qualidade.
+
+### Receitas FitMe que rendem boas marmitas
+
+| Receita | kcal | Proteína | Dica |
+| --- | --- | --- | --- |
+| [Curry de frango fit com grão-de-bico e espinafre](/br/receitas/curry-de-frango-fit/) | 605 | 51 g | Fica ainda melhor no segundo dia |
+| [Chili de carne magra com feijão preto](/br/receitas/chili-de-carne-com-feijao-preto/) | 595 | 44 g | Congela muito bem |
+| [Frango com limão e alho, batata e brócolis](/br/receitas/frango-com-limao-e-alho-fit/) | 465 | 42 g | Use duas assadeiras, não uma lotada |
+| [Almôndegas de peru com espaguete integral](/br/receitas/almondegas-de-peru-com-espaguete-integral/) | 545 | 45 g | Guarde o molho junto com o macarrão |
+| [Chili vegetariano de feijão preto e lentilha](/br/receitas/chili-de-feijao-preto-e-lentilha/) | 595 | 31 g | Vegetariano, congela bem |
+| [Arroz frito com frango e ovo](/br/receitas/arroz-frito-com-frango-fit/) | 595 | 46 g | Prato com arroz: coma até o dia seguinte |
+
+Valores por porção, tirados das páginas das receitas. No cardápio FitMe, cada porção é ajustada às suas calorias.
+
+### Um exemplo simples para 2 a 3 dias
+
+- **Dia 1, no jantar:** faça o curry para três. Coma uma porção, guarde uma na geladeira e uma no freezer.
+- **Dia 2:** curry no almoço. À noite, faça o chili para três do mesmo jeito.
+- **Dia 3:** chili no almoço, e tire o curry do freezer para mais para o fim da semana.
+
+Você cozinhou duas vezes e garantiu cinco refeições, todas com a mesma porção.
+
+### Perguntas frequentes
+
+**Quanto tempo dura a marmita na geladeira?** A Food Standards Agency do Reino Unido orienta consumir sobras cozidas em até 48 horas, e o USDA fala em 3 a 4 dias. Pratos com arroz são para comer até o dia seguinte. Congele o que não der tempo.
+
+**Preciso fazer marmita para emagrecer?** Não. Eu nunca tive uma rotina fixa. O que ajuda é conhecer suas porções, e cozinhar para dois ou três dias é só um jeito fácil de fazer isso.
+
+**Qual pote usar para marmita fit?** Sempre os mesmos, com tampa que veda bem e um tamanho que você mediu uma vez. Os de vidro vão da geladeira direto para o micro-ondas.
+
+**Dá para congelar marmita?** Dá. Curry, chili e almôndegas congelam bem. Descongele na geladeira e esquente até ficar bem quente.
+
+Para ver como as marmitas entram numa semana inteira, abra o [cardápio semanal para emagrecer](/br/guias/cardapio-para-emagrecer/). Para o que comer entre as refeições, veja os [lanches para emagrecer](/br/guias/lanches-para-emagrecer/).
+
+[[cta:Quero um cardápio grátis com porções na minha medida]]
 
 *Este guia é informação geral e não substitui orientação médica. Se você tem alguma doença, está grávida ou tem menos de 18 anos, fale com um médico antes de mudar a alimentação.*`,
     },
