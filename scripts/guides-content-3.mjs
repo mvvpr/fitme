@@ -16,6 +16,16 @@ const TEN_KG_SOURCES = [
   ['Heymsfield et al. (2012), Energy content of weight loss: kinetic features during voluntary caloric restriction, Metabolism', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3810417/'],
 ];
 
+const NLW_SOURCES = [
+  ['Lichtman et al. (1992), Discrepancy between self-reported and actual caloric intake and exercise in obese subjects, New England Journal of Medicine', 'https://pubmed.ncbi.nlm.nih.gov/1454084/'],
+  ['Racette et al. (2008), Influence of weekend lifestyle patterns on body weight, Obesity', 'https://pubmed.ncbi.nlm.nih.gov/18551108/'],
+  ['Orsama et al. (2014), Weight rhythms: weight increases during weekends and decreases during weekdays, Obesity Facts', 'https://pubmed.ncbi.nlm.nih.gov/24504358/'],
+  ['NHS: Lose weight', 'https://www.nhs.uk/better-health/lose-weight/'],
+  ['NHS: Tips to help you lose weight', 'https://www.nhs.uk/live-well/healthy-weight/managing-your-weight/tips-to-help-you-lose-weight/'],
+  ['NHS: Obesity', 'https://www.nhs.uk/conditions/overweight-and-obesity/'],
+  ['USDA FoodData Central (rice and olive oil values)', 'https://fdc.nal.usda.gov/'],
+];
+
 export const SPRINT_GUIDES = [
   {
     key: 'high-protein-breakfast',
@@ -308,7 +318,7 @@ I didn't have a target number. I kept going until I liked what I saw in the mirr
 
 **Do I need to exercise to lose 10 kg?** The deficit is what matters. For me, walking 10,000 steps a day helped a lot, without making me hungrier.
 
-For the basics behind all this, read the [calorie deficit guide](/guides/calorie-deficit/).
+For the basics behind all this, read the [calorie deficit guide](/guides/calorie-deficit/). If the scale has stopped, see [why you're not losing weight in a deficit](/guides/not-losing-weight-calorie-deficit/).
 
 [[cta:Get my free plan]]
 
@@ -371,7 +381,7 @@ Não tinha um número final. Continuei até gostar do que via ao espelho. Uma da
 
 **Preciso de fazer exercício para perder 10 kg?** O que manda é o défice. A mim, andar 10 000 passos por dia ajudou muito, sem aumentar a fome.
 
-Para perceber a base de tudo, lê o guia do [défice calórico](/pt/guias/defice-calorico/).
+Para perceber a base de tudo, lê o guia do [défice calórico](/pt/guias/defice-calorico/). Se a balança parou, vê [porque não estás a emagrecer](/pt/guias/nao-consigo-emagrecer/).
 
 [[cta:Quero o meu plano grátis]]
 
@@ -434,9 +444,248 @@ Eu não tinha um número final. Segui até gostar do que via no espelho. Uma dat
 
 **Preciso fazer exercício para perder 10 kg?** O que manda é o déficit. Para mim, andar 10 mil passos por dia ajudou muito, sem aumentar a fome.
 
-Para entender a base de tudo, leia o guia do [déficit calórico](/br/guias/deficit-calorico/).
+Para entender a base de tudo, leia o guia do [déficit calórico](/br/guias/deficit-calorico/). Se a balança parou, veja [por que você não está emagrecendo](/br/guias/nao-consigo-emagrecer/).
 
 [[cta:Quero o meu plano grátis]]
+
+*Este guia é informação geral, não é orientação médica. Se você tem algum problema de saúde, está grávida ou tem menos de 18 anos, fale com um médico antes de mudar a sua alimentação.*`,
+    },
+  },
+  {
+    key: 'not-losing-weight-calorie-deficit',
+    published: '2026-12-13', updated: '2026-12-13',
+    sources: NLW_SOURCES,
+    en: {
+      slug: 'not-losing-weight-calorie-deficit',
+      title: 'Not losing weight in a calorie deficit? 7 reasons | FitMe',
+      description: 'Eating less but the scale won\'t move? The 7 most common reasons, from portions you don\'t weigh to weekends, and what finally moved it for me.',
+      h1: 'Not losing weight in a calorie deficit? 7 reasons',
+      faqHeading: 'Questions people ask', sourcesLabel: 'Sources',
+      body: `If you're in a calorie deficit and the scale isn't moving, you're almost always eating more than you think, moving less than you think, or judging too soon. The good news is that all three can be fixed without eating less food than you already are.
+
+The first two weeks of my deficit were mostly hunger. Around week two I noticed my trousers fitting better, and from week four the results were obvious enough to get me excited. I stayed in a deficit for about 12 weeks. What made the difference wasn't a new diet. It was weighing what I ate and walking 10,000 steps a day.
+
+### 1. You're eating more than you think
+
+This is the most common reason, and it isn't about willpower. In a [classic study](https://pubmed.ncbi.nlm.nih.gov/1454084/) of people who said they couldn't lose weight on under 1,200 kcal a day, their metabolism turned out to be normal. They were eating far more than they reported: on average, 47% more food than they wrote down, while overestimating their exercise by 51%.
+
+Nobody in that study was lying. Estimating by eye is simply very hard. That's why weighing your food for a few weeks is the single most useful thing you can do.
+
+### 2. Your carb portions are bigger than they look
+
+For me it was carbs. When I started weighing them, I finally understood why I'd gained weight. Not because carbs are bad, but because of how many calories you can eat from them without noticing.
+
+Rice, pasta, bread and cereal are easy to over-serve because a "normal" bowl has no fixed size. Cooked white rice is about 130 kcal per 100 g ([USDA FoodData Central](https://fdc.nal.usda.gov/)), so a heaped plate can be double what you meant to eat. Weigh your carbs for two weeks and you'll know your portions by eye after that.
+
+### 3. Oil, sauces and drinks don't feel like food
+
+A tablespoon of olive oil is about 120 kcal ([USDA FoodData Central](https://fdc.nal.usda.gov/)), and most of us pour more than one. Add mayonnaise, a latte or a couple of drinks, and a day's deficit can disappear. The [NHS](https://www.nhs.uk/better-health/lose-weight/) points out that what you drink affects your weight too, alcohol especially.
+
+Measure oil with a spoon, keep sauces on the side, and count what you drink.
+
+### 4. Weekends undo the week
+
+In a [one-year study](https://pubmed.ncbi.nlm.nih.gov/18551108/), people on a diet lost weight from Monday to Friday and stopped losing at weekends, because they ate more on Saturdays and moved less on Sundays. Most didn't realise they were doing it.
+
+You don't need a perfect weekend. Plan one meal out instead of two days off.
+
+### 5. You're judging too soon
+
+Your weight changes from day to day with water, salt and food in your gut. A [study of daily weigh-ins](https://pubmed.ncbi.nlm.nih.gov/24504358/) found weight is naturally higher on Sundays and Mondays and drops through the week, and the researchers call that pattern normal, not a sign of weight gain.
+
+So don't read one weigh-in. Compare weekly averages, and look at other signs: for me, my trousers changed at about two weeks, well before I trusted the scale.
+
+### 6. You're moving less than you think
+
+The same [1992 study](https://pubmed.ncbi.nlm.nih.gov/1454084/) found people overestimated their activity by about half. And when you eat less, it's easy to move less without noticing.
+
+Walking made a huge difference for me. Getting to 10,000 steps a day was an easy way to burn an extra 200 or so calories without feeling hungrier afterwards. The [NHS recommends](https://www.nhs.uk/live-well/healthy-weight/managing-your-weight/tips-to-help-you-lose-weight/) 150 minutes of activity a week, and walking counts.
+
+### 7. Your target hasn't changed as you have
+
+Your maintenance calories depend partly on your weight. As you lose weight, the number you need goes down, so a deficit that worked in month one can shrink to almost nothing by month three. Recalculate your calories every 4 to 5 kg.
+
+[[cta:Recalculate my calories]]
+
+### What finally moved the scale for me
+
+- **Counting calories**, honestly, including oil and drinks.
+- **Weighing carbs** until I could judge a portion by eye.
+- **10,000 steps a day**, every day, not just on gym days.
+
+After 12 weeks it stopped feeling like a diet. It became a routine, because I'd learned what a portion actually looks like.
+
+### When to talk to a doctor
+
+If you've weighed and logged everything honestly for four weeks or more and nothing has changed, or you're gaining weight without explanation, talk to your GP. Some medicines and health conditions affect weight, and the [NHS](https://www.nhs.uk/conditions/overweight-and-obesity/) advises getting support if losing weight is hard.
+
+### Questions people ask
+
+**How long does it take to see results in a calorie deficit?** It varies, and day-to-day swings in water weight can hide it at first, so judge by weekly averages and how your clothes fit. For me it was trousers at two weeks and clear results from week four.
+
+**Can you be in a calorie deficit and not lose weight?** Over a few days, yes, because water and food weight hide fat loss. Over several weeks, a real deficit should show. If it doesn't, the deficit is usually smaller than you think.
+
+**Do I need to exercise to lose weight?** No, the deficit does the work. But walking makes the deficit easier: it burns calories without making you much hungrier.
+
+**How much should I lose per week?** The NHS suggests aiming for 0.5 to 1 kg a week. See [how long it takes to lose 10 kg](/guides/how-long-to-lose-10kg/) for what that means in weeks.
+
+For how to set your deficit in the first place, read the [calorie deficit guide](/guides/calorie-deficit/). To stop snacks and portions creeping up, see [low calorie snacks](/guides/low-calorie-snacks/) and [meal prep for weight loss](/guides/meal-prep-for-weight-loss/).
+
+*This guide is general information, not medical advice. If you have a health condition, are pregnant or are under 18, talk to a doctor before changing how you eat.*`,
+    },
+    pt: {
+      slug: 'nao-consigo-emagrecer',
+      title: 'Não consigo emagrecer em défice calórico: 7 razões | FitMe',
+      description: 'Comes menos mas a balança não mexe? As 7 razões mais comuns, das doses que não pesas aos fins de semana, e o que finalmente resultou comigo.',
+      h1: 'Não consigo emagrecer em défice calórico: 7 razões',
+      faqHeading: 'Perguntas frequentes', sourcesLabel: 'Fontes',
+      body: `Se estás em défice calórico e a balança não mexe, quase sempre estás a comer mais do que pensas, a mexer-te menos do que pensas ou a avaliar cedo demais. A boa notícia é que tudo isto se resolve sem comeres menos do que já comes.
+
+As primeiras duas semanas do meu défice foram sobretudo fome. Por volta da segunda semana reparei que as calças me assentavam melhor e, a partir da quarta, os resultados eram tão claros que fiquei mesmo entusiasmado. Estive em défice cerca de 12 semanas. O que fez a diferença não foi uma dieta nova. Foi pesar o que comia e andar 10 000 passos por dia.
+
+### 1. Estás a comer mais do que pensas
+
+É a razão mais comum e não tem nada a ver com força de vontade. Num [estudo clássico](https://pubmed.ncbi.nlm.nih.gov/1454084/) com pessoas que diziam não conseguir emagrecer com menos de 1200 kcal por dia, o metabolismo afinal era normal. Comiam muito mais do que registavam: em média, 47% mais comida do que apontavam, e sobrestimavam o exercício em 51%.
+
+Ninguém estava a mentir. Calcular a olho é simplesmente muito difícil. É por isso que pesar a comida durante algumas semanas é a coisa mais útil que podes fazer.
+
+### 2. As doses de hidratos são maiores do que parecem
+
+No meu caso foram os hidratos. Quando comecei a pesá-los, percebi finalmente porque tinha ganho peso. Não porque os hidratos sejam maus, mas pela quantidade de calorias que se come com eles sem dar por isso.
+
+Arroz, massa, pão e cereais são fáceis de exagerar porque um prato "normal" não tem tamanho fixo. O arroz branco cozido tem cerca de 130 kcal por 100 g ([USDA FoodData Central](https://fdc.nal.usda.gov/)), por isso um prato bem cheio pode ser o dobro do que querias comer. Pesa os hidratos durante duas semanas e depois já reconheces as doses a olho.
+
+### 3. Azeite, molhos e bebidas não parecem comida
+
+Uma colher de sopa de azeite tem cerca de 120 kcal ([USDA FoodData Central](https://fdc.nal.usda.gov/)) e a maioria de nós deita mais do que uma. Junta maionese, um galão ou umas bebidas e o défice de um dia desaparece. O [NHS](https://www.nhs.uk/better-health/lose-weight/) lembra que o que bebes também conta para o peso, sobretudo o álcool.
+
+Mede o azeite com uma colher, serve os molhos à parte e conta o que bebes.
+
+### 4. O fim de semana desfaz a semana
+
+Num [estudo de um ano](https://pubmed.ncbi.nlm.nih.gov/18551108/), as pessoas em dieta perdiam peso de segunda a sexta e paravam ao fim de semana, porque comiam mais ao sábado e mexiam-se menos ao domingo. A maioria nem se apercebia.
+
+Não precisas de um fim de semana perfeito. Planeia uma refeição fora em vez de dois dias de folga.
+
+### 5. Estás a avaliar cedo demais
+
+O teu peso varia de dia para dia com a água, o sal e a comida que ainda está no intestino. Um [estudo com pesagens diárias](https://pubmed.ncbi.nlm.nih.gov/24504358/) concluiu que o peso é naturalmente mais alto ao domingo e à segunda e desce ao longo da semana, e os investigadores consideram esse padrão normal, não um sinal de aumento de peso.
+
+Por isso não leias uma pesagem isolada. Compara médias semanais e olha para outros sinais: no meu caso, as calças mudaram por volta das duas semanas, muito antes de eu confiar na balança.
+
+### 6. Mexes-te menos do que pensas
+
+O mesmo [estudo de 1992](https://pubmed.ncbi.nlm.nih.gov/1454084/) mostrou que as pessoas sobrestimavam a atividade física em cerca de metade. E quando comes menos, é fácil mexeres-te menos sem dar por isso.
+
+Andar fez milagres por mim. Chegar aos 10 000 passos por dia foi uma forma fácil de gastar mais umas 200 calorias sem ficar com mais fome depois. O [NHS recomenda](https://www.nhs.uk/live-well/healthy-weight/managing-your-weight/tips-to-help-you-lose-weight/) 150 minutos de atividade por semana, e caminhar conta.
+
+### 7. O teu objetivo não mudou contigo
+
+As calorias de manutenção dependem em parte do teu peso. À medida que emagreces, precisas de menos, por isso um défice que resultava no primeiro mês pode quase desaparecer ao terceiro. Recalcula as tuas calorias a cada 4 a 5 kg.
+
+[[cta:Recalcular as minhas calorias]]
+
+### O que finalmente fez mexer a balança
+
+- **Contar calorias** a sério, incluindo o azeite e as bebidas.
+- **Pesar os hidratos** até conseguir avaliar uma dose a olho.
+- **10 000 passos por dia**, todos os dias, não só nos dias de ginásio.
+
+Ao fim de 12 semanas deixou de parecer uma dieta. Passou a ser rotina, porque aprendi como é realmente uma dose.
+
+### Quando falar com um médico
+
+Se pesaste e registaste tudo com honestidade durante quatro semanas ou mais e nada mudou, ou se estás a ganhar peso sem explicação, fala com o teu médico de família. Alguns medicamentos e doenças afetam o peso, e o [NHS](https://www.nhs.uk/conditions/overweight-and-obesity/) aconselha procurar ajuda quando emagrecer é difícil.
+
+### Perguntas frequentes
+
+**Quanto tempo demora a ver resultados em défice calórico?** Varia, e as oscilações diárias de água podem escondê-los ao início, por isso avalia pelas médias semanais e pela forma como a roupa te serve. No meu caso foram as calças às duas semanas e resultados claros a partir da quarta.
+
+**Posso estar em défice calórico e não perder peso?** Durante uns dias, sim, porque a água e a comida escondem a perda de gordura. Ao longo de várias semanas, um défice real tem de se notar. Se não se nota, normalmente o défice é menor do que pensas.
+
+**Preciso de fazer exercício para emagrecer?** Não, é o défice que faz o trabalho. Mas caminhar torna o défice mais fácil: gasta calorias sem te deixar com muito mais fome.
+
+**Quanto devo perder por semana?** O NHS sugere apontar para 0,5 a 1 kg por semana. Vê [quanto tempo demora a perder 10 kg](/pt/guias/quanto-tempo-para-perder-10-kg/) para saberes o que isso dá em semanas.
+
+Para definires o teu défice desde o início, lê o guia do [défice calórico](/pt/guias/defice-calorico/). Para evitar que snacks e doses cresçam, vê os [snacks saudáveis](/pt/guias/snacks-saudaveis-para-emagrecer/) e as [marmitas para emagrecer](/pt/guias/marmitas-para-emagrecer/).
+
+*Este guia é informação geral, não é aconselhamento médico. Se tens algum problema de saúde, estás grávida ou tens menos de 18 anos, fala com um médico antes de mudares a tua alimentação.*`,
+    },
+    br: {
+      slug: 'nao-consigo-emagrecer',
+      title: 'Estou em déficit calórico e não emagreço: 7 motivos | FitMe',
+      description: 'Comendo menos e a balança não sai do lugar? Os 7 motivos mais comuns, das porções que você não pesa até o fim de semana, e o que funcionou para mim.',
+      h1: 'Estou em déficit calórico e não emagreço: 7 motivos',
+      faqHeading: 'Perguntas frequentes', sourcesLabel: 'Fontes',
+      body: `Se você está em déficit calórico e a balança não sai do lugar, quase sempre é uma destas três coisas: você está comendo mais do que imagina, se mexendo menos do que imagina ou avaliando cedo demais. A boa notícia é que dá para resolver tudo isso sem comer menos do que você já come.
+
+As duas primeiras semanas do meu déficit foram basicamente fome. Lá pela segunda semana percebi que a calça estava mais folgada, e a partir da quarta os resultados ficaram tão claros que eu fiquei animado de verdade. Fiquei em déficit por umas 12 semanas. O que fez diferença não foi uma dieta nova. Foi pesar o que eu comia e andar 10 mil passos por dia.
+
+### 1. Você está comendo mais do que imagina
+
+É o motivo mais comum, e não tem nada a ver com força de vontade. Num [estudo clássico](https://pubmed.ncbi.nlm.nih.gov/1454084/) com pessoas que diziam não emagrecer comendo menos de 1.200 kcal por dia, o metabolismo delas era normal. Elas comiam bem mais do que anotavam: em média 47% a mais de comida, e superestimavam a atividade física em 51%.
+
+Ninguém ali estava mentindo. Calcular no olho é muito difícil mesmo. Por isso pesar a comida por algumas semanas é a coisa mais útil que você pode fazer.
+
+### 2. Sua porção de carboidrato é maior do que parece
+
+No meu caso foi o carboidrato. Quando comecei a pesar, finalmente entendi por que tinha engordado. Não porque carboidrato faz mal, mas pela quantidade de calorias que dá para comer com ele sem perceber.
+
+Arroz, macarrão, pão e cereal são fáceis de exagerar porque um prato "normal" não tem tamanho fixo. O arroz branco cozido tem cerca de 130 kcal a cada 100 g ([USDA FoodData Central](https://fdc.nal.usda.gov/)), então um prato bem servido pode ter o dobro do que você queria comer. Pese o carboidrato por duas semanas e depois você acerta a porção no olho.
+
+### 3. Azeite, molho e bebida não parecem comida
+
+Uma colher de sopa de azeite tem cerca de 120 kcal ([USDA FoodData Central](https://fdc.nal.usda.gov/)), e quase todo mundo coloca mais de uma. Some maionese, um cafezinho com açúcar ou umas cervejas e o déficit do dia some. O [NHS](https://www.nhs.uk/better-health/lose-weight/), serviço de saúde britânico, lembra que o que você bebe também pesa, principalmente o álcool.
+
+Meça o azeite com colher, sirva o molho à parte e conte o que você bebe.
+
+### 4. O fim de semana desfaz a semana
+
+Num [estudo de um ano](https://pubmed.ncbi.nlm.nih.gov/18551108/), quem estava de dieta emagrecia de segunda a sexta e parava no fim de semana, porque comia mais no sábado e se mexia menos no domingo. A maioria nem percebia.
+
+Você não precisa de um fim de semana perfeito. Planeje uma refeição fora em vez de dois dias de folga.
+
+### 5. Você está avaliando cedo demais
+
+O peso muda de um dia para o outro com água, sal e comida que ainda está no intestino. Um [estudo com pesagens diárias](https://pubmed.ncbi.nlm.nih.gov/24504358/) mostrou que o peso é naturalmente mais alto no domingo e na segunda e cai ao longo da semana, e os pesquisadores consideram esse padrão normal, não sinal de que você engordou.
+
+Então não se guie por uma pesagem só. Compare médias semanais e repare em outros sinais: no meu caso, a calça mudou lá pela segunda semana, bem antes de eu confiar na balança.
+
+### 6. Você se mexe menos do que imagina
+
+O mesmo [estudo de 1992](https://pubmed.ncbi.nlm.nih.gov/1454084/) mostrou que as pessoas superestimavam a atividade física em cerca de metade. E quando a gente come menos, é fácil se mexer menos sem perceber.
+
+Caminhar fez milagre por mim. Chegar aos 10 mil passos por dia foi um jeito fácil de gastar umas 200 calorias a mais sem ficar com mais fome depois. O [NHS recomenda](https://www.nhs.uk/live-well/healthy-weight/managing-your-weight/tips-to-help-you-lose-weight/) 150 minutos de atividade por semana, e caminhada conta.
+
+### 7. Sua meta não mudou junto com você
+
+As calorias de manutenção dependem em parte do seu peso. Conforme você emagrece, precisa de menos, então um déficit que funcionava no primeiro mês pode quase sumir no terceiro. Recalcule suas calorias a cada 4 ou 5 kg.
+
+[[cta:Recalcular minhas calorias]]
+
+### O que finalmente fez a balança mexer
+
+- **Contar calorias** de verdade, incluindo azeite e bebida.
+- **Pesar o carboidrato** até conseguir acertar a porção no olho.
+- **10 mil passos por dia**, todo dia, não só no dia de academia.
+
+Depois de 12 semanas, deixou de parecer dieta. Virou rotina, porque eu aprendi como é uma porção de verdade.
+
+### Quando procurar um médico
+
+Se você pesou e anotou tudo com honestidade por quatro semanas ou mais e nada mudou, ou se está ganhando peso sem explicação, procure um médico. Alguns remédios e problemas de saúde afetam o peso, e o [NHS](https://www.nhs.uk/conditions/overweight-and-obesity/) recomenda buscar apoio quando emagrecer está difícil.
+
+### Perguntas frequentes
+
+**Quanto tempo leva para ver resultado no déficit calórico?** Varia, e a oscilação diária de água pode esconder o resultado no começo, então avalie pela média da semana e pelo caimento da roupa. Para mim foi a calça na segunda semana e resultado claro a partir da quarta.
+
+**Dá para estar em déficit calórico e não emagrecer?** Por alguns dias, sim, porque água e comida escondem a perda de gordura. Ao longo de várias semanas, um déficit de verdade aparece. Se não aparece, normalmente o déficit é menor do que você imagina.
+
+**Preciso fazer exercício para emagrecer?** Não, quem faz o trabalho é o déficit. Mas caminhar deixa o déficit mais fácil: gasta calorias sem deixar você com muito mais fome.
+
+**Quanto devo perder por semana?** O NHS sugere mirar entre 0,5 e 1 kg por semana. Veja [quanto tempo leva para perder 10 kg](/br/guias/como-perder-10kg/) para saber o que isso dá em semanas.
+
+Para definir seu déficit desde o começo, leia o guia de [déficit calórico](/br/guias/deficit-calorico/). Para não deixar lanches e porções crescerem, veja os [lanches para emagrecer](/br/guias/lanches-para-emagrecer/) e a [marmita fit para emagrecer](/br/guias/marmita-fit-para-emagrecer/).
 
 *Este guia é informação geral, não é orientação médica. Se você tem algum problema de saúde, está grávida ou tem menos de 18 anos, fale com um médico antes de mudar a sua alimentação.*`,
     },
