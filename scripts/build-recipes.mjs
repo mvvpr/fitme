@@ -187,6 +187,11 @@ function recipePage(r, lang) {
   const others = RECIPES.filter((o) => o !== r), at = RECIPES.indexOf(r);
   const rot = (a) => { const j = a.findIndex((o) => RECIPES.indexOf(o) > at); return j < 0 ? a : [...a.slice(j), ...a.slice(0, j)]; };
   const more = [...rot(others.filter((o) => o.course === r.course)), ...rot(others.filter((o) => o.course !== r.course))].slice(0, 8).map((o) => card(o, lang)).join('');
+  // Guide links: each recipe points to the pillar guides it supports (meal plan, protein or snacks, calorie deficit).
+  const GK = ['weight-loss-meal-plan', r.course === 'snack' ? 'low-calorie-snacks' : 'high-protein-foods', r.course === 'main' ? 'meal-prep-for-weight-loss' : 'calorie-deficit'];
+  const READ = { en: 'Keep reading', pt: 'Continua a ler', br: 'Continue lendo' };
+  const guideLinks = GK.map((k) => GUIDES.find((g) => g.key === k)).filter(Boolean)
+    .map((g) => `<li><a href="${GUIDE_HUB[lang].path}${g[lang].slug}/">${esc(g[lang].h1)}</a></li>`).join('');
   const body = `<main>
 ${crumbs}
 <article>
@@ -211,6 +216,7 @@ ${tips}${store ? '\n' + store : ''}
 <p>${esc(c.fits)}</p>${faqHtml ? '\n' + faqHtml : ''}
 ${shareBlock(r, lang, d)}
 <div class="cta"><p>${esc(t.ctaLead)}</p><a class="btn" href="${HOME[lang]}">${t.cta}</a></div>
+${guideLinks ? `<section class="guides-links"><h2>${READ[lang]}</h2><ul>${guideLinks}</ul></section>` : ''}
 </article>
 <section class="more"><h2>${t.more}</h2><ul class="cards">${more}</ul></section>
 </main>`;
