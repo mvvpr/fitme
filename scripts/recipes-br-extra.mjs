@@ -268,7 +268,7 @@ export const BR_EXTRA = {
   },
   'banana-protein-pancakes': {
     intro: [
-      'Panqueca de banana com aveia e ovo é um clássico das receitas fit, e esta versão rende uma pilha bonita: 31 g de proteína por cerca de 570 calorias, com iogurte grego e frutas por cima.',
+      'Panqueca de aveia com banana e ovo é um clássico das receitas fit, e esta versão rende uma pilha bonita: 31 g de proteína por cerca de 570 calorias, com iogurte grego e frutas por cima.',
       'Sem farinha de trigo e sem açúcar, porque a banana madura já adoça a massa. Fica pronta em 15 minutos.',
     ],
     tips: [
