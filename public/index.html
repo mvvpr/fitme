@@ -930,13 +930,14 @@ thead th { background: var(--start-card); }
   try {
     var chosen = /(?:^|;\s*)fm_lang=(en|pt|br)\b/.test(document.cookie) ? 'account' : '', navLang = navigator.language || '';
     if (LANG === 'en' && !chosen && /^pt\b/i.test(navLang) && location.protocol !== 'file:' && !/claude|artifact/.test(location.hostname)) {
-      location.replace((/^pt-br$/i.test(navLang) ? '/br/' : '/pt/') + location.hash); return;
+      location.replace(langPath(/^pt-br$/i.test(navLang) ? 'br' : 'pt') + location.hash); return;
     }
   } catch (e) {}
   I18N.translateStatic(document.body);
   document.documentElement.lang = L.htmlLang;
-  document.title = L.title;
-  function langPath(lang) { return lang === 'pt' ? '/pt/' : lang === 'br' ? '/br/' : '/'; }
+  if (!window.FITME_PAGES) document.title = L.title; // calculator pages keep their own title
+  // A page built from this one (the calorie deficit calculator pages) lists its own language versions in FITME_PAGES.
+  function langPath(lang) { var P = window.FITME_PAGES; if (P && P[lang]) return P[lang]; return lang === 'pt' ? '/pt/' : lang === 'br' ? '/br/' : '/'; }
   function pathLangOf(path) { return /^\/br(\/|$)/.test(path) ? 'br' : /^\/pt(\/|$)/.test(path) ? 'pt' : 'en'; }
   function canPushPath() { return location.protocol !== 'file:' && !/claude|artifact/.test(location.hostname); }
   function markLangSwitch() {
@@ -951,7 +952,7 @@ thead th { background: var(--start-card); }
       L = I18N.setLang(lang); LANG = lang;
       applyLangGlobals();
       document.documentElement.lang = L.htmlLang;
-      document.title = L.title;
+      if (!window.FITME_PAGES) document.title = L.title; // calculator pages keep their own title
       markLangSwitch();
       if (!fromHistory && canPushPath()) history.pushState({ lang: lang }, '', langPath(lang) + location.hash);
       render();
@@ -1348,11 +1349,14 @@ thead th { background: var(--start-card); }
   }
   syncMeasure();
   window.addEventListener('fitme-consent', syncMeasure);
-  // Which ad link brought the visitor (utm_* labels in the URL, kept with the subscription; no cookie, no Meta id).
+  // Which ad link brought the visitor (utm_* labels in the URL, kept with the subscription; no cookie, no Meta id),
+  // the page they signed up on (homepage or a calculator page) and the site that sent them there (e.g. www.google.com).
+  var refHost = (function () { try { var h = document.referrer ? new URL(document.referrer).hostname : ''; return h && h !== location.hostname ? h : ''; } catch (e) { return ''; } })();
   function adSource() {
-    var u = new URLSearchParams(location.search), out = {}, any = false;
-    ['source', 'medium', 'campaign', 'content', 'term'].forEach(function (k) { var v = u.get('utm_' + k); if (v) { out[k] = v.slice(0, 100); any = true; } });
-    return any ? out : null;
+    var u = new URLSearchParams(location.search), out = { page: location.pathname.slice(0, 100) };
+    ['source', 'medium', 'campaign', 'content', 'term'].forEach(function (k) { var v = u.get('utm_' + k); if (v) out[k] = v.slice(0, 100); });
+    if (refHost) out.ref = refHost.slice(0, 100);
+    return out;
   }
   // Logged in and already confirmed: fill in their email and hide the consent box (they agreed once already).
   fetch('/api/me', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (me) {

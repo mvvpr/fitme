@@ -12,7 +12,7 @@ export default async (req: Request) => {
   const since = new Date(Date.now() - days * 864e5).toISOString();
   const store = subscribers();
 
-  type Row = { country: string; source: string; campaign: string; adset: string; ad: string; signups: number; confirmed: number };
+  type Row = { country: string; page: string; source: string; campaign: string; adset: string; ad: string; signups: number; confirmed: number };
   const rows = new Map<string, Row>();
   // Confirmation reminders: how many got each one, and which email the confirmed sign-ups clicked.
   const profiles = { filledIn: 0, withPhone: 0, interestedInCoach: 0, interestedInPersonalPlan: 0 };
@@ -22,10 +22,10 @@ export default async (req: Request) => {
     const s = (await store.get(b.key, { type: "json" })) as Subscriber | null;
     if (!s || s.createdAt < since) continue;
     const r = {
-      country: s.country || "?", source: s.src?.source || "(none)", campaign: s.src?.campaign || "(none)",
+      country: s.country || "?", page: s.src?.page || "(not recorded)", source: s.src?.source || (s.src?.ref ? "organic: " + s.src.ref : "(none)"), campaign: s.src?.campaign || "(none)",
       adset: s.src?.term || "", ad: s.src?.content || "",
     };
-    const k = [r.country, r.source, r.campaign, r.adset, r.ad].join("|");
+    const k = [r.country, r.page, r.source, r.campaign, r.adset, r.ad].join("|");
     const row = rows.get(k) || { ...r, signups: 0, confirmed: 0 };
     row.signups++;
     if (s.status === "active") row.confirmed++;

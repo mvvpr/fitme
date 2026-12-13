@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { HUB, RECIPES as ALL_RECIPES, SCHEMA } from './recipes-content.mjs';
 import { GUIDES, GUIDE_HUB, ABOUT } from './guides-content.mjs';
 import { BR_EXTRA } from './recipes-br-extra.mjs';
+import { CALC } from './calculator-content.mjs';
 
 // Draft pages (draft: true) are left out of the live build. DRAFTS=1 node scripts/build-recipes.mjs --out=<dir>
 // builds everything, drafts included, into another folder for review; never commit that output.
@@ -283,7 +284,7 @@ function renderMd(md, lang, faqHeading) {
     const lines = b.split('\n');
     if (b.startsWith('### ')) { const h = b.slice(4).trim(); inFaq = h === faqHeading; out.push(`<h2 id="${slugify(h)}">${inlineMd(h)}</h2>`); continue; }
     const cta = b.match(/^\[\[cta:(.+)\]\]$/);
-    if (cta) { out.push(`<p class="guide-cta"><a class="btn" href="${HOME[lang]}">${esc(cta[1])}</a></p>`); continue; }
+    if (cta) { out.push(`<p class="guide-cta"><a class="btn" href="${CALC[lang].path}">${esc(cta[1])}</a></p>`); continue; }
     if (lines.every((l) => l.startsWith('- '))) { out.push('<ul>' + lines.map((l) => `<li>${inlineMd(l.slice(2))}</li>`).join('') + '</ul>'); continue; }
     if (lines.every((l) => l.startsWith('|'))) {
       const cells = (l) => l.slice(1, -1).split('|').map((c) => c.trim());
@@ -360,6 +361,65 @@ ${html}
   return page({ lang, title: a.title, description: a.description, canonical: a.path, alternates, ogImage: `/img/og/fitme-${lang}.jpg`, body, jsonld });
 }
 
+// ---------- Calorie deficit calculator pages ----------
+// The homepage calculator (public/index.html), rebuilt on every run so it never drifts: own <head> (title, canonical,
+// hreflang, JSON-LD), own start-screen heading, and an explainer under the start screen. Scripts load from the site root.
+// /pt/ and /br/ versions get their fixed interface text translated by netlify/edge-functions/meta-locale.ts, as the homepage does.
+function calcPage(lang) {
+  const c = CALC[lang];
+  let h = fs.readFileSync(path.join(SRC, 'index.html'), 'utf8');
+  const head = `<title>${esc(c.title)}</title>
+<meta name="description" content="${esc(c.description)}">
+<link rel="canonical" href="${SITE}${c.path}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FitMe">
+<meta property="og:locale" content="${OG_LOCALE[lang]}">
+<meta property="og:url" content="${SITE}${c.path}">
+<meta property="og:title" content="${esc(c.title.replace(/ \| FitMe$/, ''))}">
+<meta property="og:description" content="${esc(c.share)}">
+<meta property="og:image" content="${SITE}/img/og/fitme-${lang}.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(c.h1)}">
+<meta name="twitter:card" content="summary_large_image">`;
+  const alts = LANGS.map((l) => `<link rel="alternate" hreflang="${HREFLANG[l]}" href="${SITE}${CALC[l].path}">`).join('\n') +
+    `\n<link rel="alternate" hreflang="x-default" href="${SITE}${CALC.en.path}">`;
+  const jsonld = [
+    { '@context': 'https://schema.org', '@type': 'WebApplication', name: c.appName, url: SITE + c.path, applicationCategory: 'HealthApplication', operatingSystem: 'Any', inLanguage: HTML_LANG[lang], isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: c.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ];
+  const info = `<div class="calc-info">
+${c.body}
+<h2>${esc(c.faqHeading)}</h2>
+${c.faq.map(([q, a]) => `<h3>${esc(q)}</h3>\n<p>${esc(a)}</p>`).join('\n')}
+<p class="calc-src">${esc(c.sourcesLabel)}: ${c.sources.map(([t, u]) => `<a href="${u}" rel="noopener">${esc(t)}</a>`).join(' · ')}</p>
+</div>`;
+  const style = `<style>
+.calc-info { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line); text-align: left; }
+.calc-info h2 { font-family: var(--font-display); font-size: 22px; line-height: 1.2; margin: 28px 0 10px; }
+.calc-info h3 { font-size: 16px; margin: 18px 0 4px; }
+.calc-info p, .calc-info li { font-size: 15.5px; line-height: 1.6; color: var(--muted); }
+.calc-info b { color: var(--ink); }
+.calc-info ol, .calc-info ul { padding-left: 20px; }
+.calc-info li { margin-bottom: 8px; }
+.calc-info a { color: var(--accent); }
+.calc-info .calc-src { font-size: 13px; margin-top: 24px; }
+</style>`;
+  const swap = (from, to) => { if (!h.includes(from)) throw new Error('calculator page: index.html changed, missing ' + from.slice(0, 60)); h = h.replace(from, to); };
+  h = h.replace(/<!--meta:start[\s\S]*?<!--meta:end-->/, head);
+  h = h.replace(/<link rel="alternate" hreflang="en"[^\n]*\n<link rel="alternate" hreflang="pt-PT"[^\n]*\n<link rel="alternate" hreflang="pt-BR"[^\n]*\n<link rel="alternate" hreflang="x-default"[^\n]*/, alts);
+  if (!h.includes(`${SITE}${CALC.br.path}`)) throw new Error('calculator page: hreflang block not replaced');
+  swap('<html lang="en">', `<html lang="${HTML_LANG[lang]}">`);
+  swap('</head>', `${style}\n<script type="application/ld+json">${JSON.stringify(jsonld)}</script>\n</head>`);
+  swap('<h1 id="h-welcome">Know exactly what to eat to lose weight.</h1>', `<h1 id="h-welcome">${esc(c.h1)}</h1>`);
+  swap('<p class="lede">Tell us your weight and your goal. We do the maths and plan your meals.</p>', `<p class="lede">${esc(c.lede)}</p>`);
+  const startEnd = h.indexOf('</section>', h.indexOf('id="step-start"'));
+  h = h.slice(0, startEnd) + info + '\n  ' + h.slice(startEnd);
+  h = h.replace(/<script src="(?!\/|https?:)([^"]+)"/g, '<script src="/$1"');
+  swap('<script src="/meals.js">', `<script>window.FITME_PAGES = ${JSON.stringify(Object.fromEntries(LANGS.map((l) => [l, CALC[l].path])))};</script>\n<script src="/meals.js">`);
+  return h;
+}
+
 function write(rel, html) {
   const file = path.join(PUB, rel, 'index.html');
   fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -373,14 +433,14 @@ const TODAY = new Date().toISOString().slice(0, 10);
 const prevHtml = new Map(), prevMod = new Map();
 const oldMap = path.join(PUB, 'sitemap.xml');
 if (fs.existsSync(oldMap)) for (const m of fs.readFileSync(oldMap, 'utf8').matchAll(/<loc>([^<]+)<\/loc>(?:.*?<lastmod>([^<]+)<\/lastmod>)?/g)) prevMod.set(m[1], m[2]);
-for (const dir of ['recipes', 'pt/receitas', 'br/receitas', 'guides', 'pt/guias', 'br/guias', 'about', 'pt/sobre', 'br/sobre']) {
+for (const dir of ['recipes', 'pt/receitas', 'br/receitas', 'guides', 'pt/guias', 'br/guias', 'about', 'pt/sobre', 'br/sobre', 'calorie-deficit-calculator', 'pt/calculadora-defice-calorico', 'br/calculadora-deficit-calorico']) {
   const walk = (d) => { if (!fs.existsSync(d)) return; for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) walk(f); else if (e.name === 'index.html') prevHtml.set('/' + path.relative(PUB, path.dirname(f)).split(path.sep).join('/') + '/', fs.readFileSync(f, 'utf8')); } };
   walk(path.join(PUB, dir));
 }
 const HTML_OUT = new Map();
 
 // Clean previous output so a removed recipe doesn't linger.
-for (const dir of ['recipes', 'pt/receitas', 'br/receitas', 'guides', 'pt/guias', 'br/guias', 'about', 'pt/sobre', 'br/sobre']) fs.rmSync(path.join(PUB, dir), { recursive: true, force: true });
+for (const dir of ['recipes', 'pt/receitas', 'br/receitas', 'guides', 'pt/guias', 'br/guias', 'about', 'pt/sobre', 'br/sobre', 'calorie-deficit-calculator', 'pt/calculadora-defice-calorico', 'br/calculadora-deficit-calorico']) fs.rmSync(path.join(PUB, dir), { recursive: true, force: true });
 
 const written = [];
 for (const lang of LANGS) {
@@ -389,10 +449,11 @@ for (const lang of LANGS) {
   written.push(write(GUIDE_HUB[lang].path, guideHubPage(lang)));
   for (const g of GUIDES) written.push(write(guideUrl(lang, g[lang].slug), guidePage(g, lang)));
   written.push(write(ABOUT[lang].path, aboutPage(lang)));
+  written.push(write(CALC[lang].path, calcPage(lang)));
 }
 
 // Sitemap: home pages + hubs + recipes, each with its language alternates.
-const groups = [LANGS.map((l) => HOME[l]), LANGS.map((l) => HUB[l].path), ...RECIPES.map((r) => LANGS.map((l) => url(l, r[l].slug))),
+const groups = [LANGS.map((l) => HOME[l]), LANGS.map((l) => CALC[l].path), LANGS.map((l) => HUB[l].path), ...RECIPES.map((r) => LANGS.map((l) => url(l, r[l].slug))),
   LANGS.map((l) => GUIDE_HUB[l].path), ...GUIDES.map((g) => LANGS.map((l) => guideUrl(l, g[l].slug))), LANGS.map((l) => ABOUT[l].path)];
 // Built pages: today if new or changed, else the old date. Home pages (not built here) keep any old date.
 const lastmod = (h) => { const out = HTML_OUT.get(h); if (!out) return prevMod.get(SITE + h); const was = prevHtml.get(h); return was === out && prevMod.get(SITE + h) ? prevMod.get(SITE + h) : TODAY; };
