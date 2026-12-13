@@ -76,4 +76,5 @@ export default async (req: Request, context: Context) => {
   return new Response(html, { status: res.status, headers });
 };
 
-export const config: Config = { path: ["/pt", "/pt/", "/br", "/br/"] };
+// The calculator pages are built from the same index.html with their own <head>, so only the body translation applies there.
+export const config: Config = { path: ["/pt", "/pt/", "/br", "/br/", "/pt/calculadora-defice-calorico/", "/br/calculadora-deficit-calorico/"] };

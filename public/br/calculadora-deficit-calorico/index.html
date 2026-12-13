@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Calculadora de déficit calórico: calorias, proteína e a data da sua meta | FitMe</title>
+<meta name="description" content="Calculadora de déficit calórico grátis. Veja suas calorias e proteína por dia, a data em que você chega ao seu peso e receba um cardápio de 7 dias rico em proteína.">
+<link rel="canonical" href="https://fitmeplan.com/br/calculadora-deficit-calorico/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FitMe">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://fitmeplan.com/br/calculadora-deficit-calorico/">
+<meta property="og:title" content="Calculadora de déficit calórico: calorias, proteína e a data da sua meta">
+<meta property="og:description" content="Suas calorias, proteína e a data da sua meta, com um cardápio de 7 dias nesse número. Grátis, em cerca de 1 minuto.">
+<meta property="og:image" content="https://fitmeplan.com/img/og/fitme-br.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Calculadora de déficit calórico">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2e6b4f">
+<link rel="apple-touch-icon" href="/brand/fitme-icon-512.png">
+<link rel="alternate" hreflang="en" href="https://fitmeplan.com/calorie-deficit-calculator/">
+<link rel="alternate" hreflang="pt-PT" href="https://fitmeplan.com/pt/calculadora-defice-calorico/">
+<link rel="alternate" hreflang="pt-BR" href="https://fitmeplan.com/br/calculadora-deficit-calorico/">
+<link rel="alternate" hreflang="x-default" href="https://fitmeplan.com/calorie-deficit-calculator/">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNiIgZmlsbD0iIzJlNmI0ZiIvPgogIDxwYXRoIGQ9Ik0xMyAxOSBDMjIgMTkgMjQgNDEgMzMgNDEgTDUxIDIxIiBmaWxsPSJub25lIiBzdHJva2U9IiM4ZmIzMzkiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMTMiIGN5PSIxOSIgcj0iMy41IiBmaWxsPSIjZjBlZWU5Ii8+Cjwvc3ZnPgo=">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout mirrors Growth Horizon: an inputs rail beside a results column (headline, weekly ledger); stacks on phones. */
+:root {
+  --bg: #f0eee9;        /* Cloud Dancer */
+  --surface: #fbfaf7;
+  --ink: #1e1c1a;       /* Espresso */
+  --muted: #6b655e;
+  --line: #ddd8cf;
+  --accent: #2e6b4f;    /* Deep sage */
+  --accent-ink: #ffffff;
+  --lost: #8fb339;      /* Matcha */
+  --body: #cdbba7;      /* Mocha sand */
+  --range: #c0674a;     /* Terracotta */
+  --warn-bg: #fbe9e6;   /* Cherry tint (warnings only) */
+  --warn-line: #e8b4ab;
+  --field: #f5f3ee;
+  --mark-line: #8fb339;
+  --font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141311;
+    --surface: #1d1b18;
+    --ink: #f0eee9;
+    --muted: #a39c92;
+    --line: #2f2c27;
+    --accent: #7fb894;
+    --accent-ink: #10211a;
+    --lost: #a9cf4e;
+    --body: #5e5246;
+    --range: #e08a6a;
+    --warn-bg: #2e1c19;
+    --warn-line: #6b3a32;
+    --field: #181714;
+    --mark-line: #10211a;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  padding-top: calc(24px + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+[hidden] { display: none !important; }
+.wrap { max-width: 1120px; margin: 0 auto; }
+header { display: flex; flex-direction: column; gap: 4px; margin-bottom: 20px; }
+.brand { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+.brand .mark { width: clamp(36px, 5vw, 44px); height: auto; flex: none; }
+h1 span { color: var(--accent); }
+h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(26px, 4vw, 34px);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin: 0;
+  text-wrap: balance;
+}
+header p { margin: 0; color: var(--muted); max-width: 64ch; }
+
+.app { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 860px) { .app { grid-template-columns: minmax(0, 1fr); } }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+.rail { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 16px; }
+@media (max-width: 860px) { .rail { position: static; } }
+.rail h2, .ledger h2, .sec h2 {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin: 0;
+}
+.rail-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
+.field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.field.wide { grid-column: 1 / -1; }
+.lbl { font-size: 13px; color: var(--muted); }
+.box {
+  display: flex;
+  align-items: center;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0 10px;
+  min-width: 0;
+}
+.box:focus-within { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: 1px; }
+.box input, .box select {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-data);
+  font-size: 15px;
+  padding: 9px 0;
+  outline: none;
+  font-variant-numeric: tabular-nums;
+}
+.box select { font-family: var(--font-body); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.unit { color: var(--muted); font-family: var(--font-data); font-size: 13px; padding-left: 6px; white-space: nowrap; }
+.note { font-size: 12.5px; color: var(--muted); margin: 0; }
+.divider { border: 0; border-top: 1px solid var(--line); margin: 2px 0; }
+
+.results { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.lead { display: flex; flex-direction: column; gap: 14px; }
+/* Finish line: celebratory copy + route from today to the goal */
+.lead.celebrate .eyebrow { color: var(--accent); }
+.finish-copy { margin: -6px 0 0; font-size: 16px; line-height: 1.4; color: var(--ink); }
+.finish-copy b { font-weight: 600; }
+.track { margin: 6px 0 0; max-width: 440px; }
+/* Finish line: the logo's tick, drawn from today down and up to the goal */
+.tp { display: block; width: 100%; height: auto; overflow: visible; }
+.tp path { fill: none; stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
+.tp-bg { stroke: var(--start-ico, #eef5df); }
+.tp-line { stroke: var(--lost); }
+.tp-start { fill: var(--accent); }
+.tp-end { fill: var(--accent); stroke: var(--start-card, #fff); stroke-width: 3; transform-box: fill-box; transform-origin: center; }
+.tp-labs { display: flex; justify-content: space-between; gap: 12px; margin-top: 4px; font-size: 12.5px; line-height: 1.3; color: var(--muted); }
+.tp-labs b { display: block; font-size: 13.5px; color: var(--ink); font-weight: 600; }
+.tp-b { text-align: right; } .tp-b b { color: var(--accent); }
+.track.anim .tp-line { stroke-dasharray: 420; animation: tpDraw 1.3s cubic-bezier(.3,.7,.2,1) .25s both; }
+.track.anim .tp-end { animation: tpPop .45s cubic-bezier(.3,1.6,.5,1) 1.4s both; }
+.track.anim .tp-b { animation: fmUp .4s ease-out 1.55s both; }
+@keyframes tpDraw { from { stroke-dashoffset: 420; } to { stroke-dashoffset: 0; } }
+@keyframes tpPop { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .track.anim .tp-line, .track.anim .tp-end, .track.anim .tp-b { animation: none !important; } }
+.lead-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.eyebrow { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.big {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(38px, 7vw, 60px);
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.sub { margin: 0; color: var(--muted); max-width: 64ch; }
+.sub strong { color: var(--ink); font-weight: 600; }
+
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; padding: 3px; background: var(--field); }
+.seg button {
+  font: inherit;
+  font-size: 13px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 6px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.seg.sm button { padding: 4px 10px; font-size: 12.5px; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.prot-panel { margin: 4px 0 16px; padding: 14px 16px; background: var(--field); border: 1px solid var(--line); border-radius: 12px; }
+.prot-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 10px; }
+.prot-title { font-weight: 600; font-size: 15px; }
+.prot-hint { font-size: 13px; color: var(--muted); transition: color .15s; }
+.prot-hint.warn { color: #b4441f; }
+.prot-chips { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 560px) { .prot-chips { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.prot-chips button { position: relative; font: inherit; font-size: 13px; font-weight: 500; padding: 6px 2px; min-height: 70px; border: 0; background: none; color: var(--muted); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border-radius: 12px; transition: color .15s; }
+.prot-chips .prot-ic { display: block; width: 56px; height: 56px; object-fit: contain; filter: grayscale(1); opacity: .4; transition: filter .2s, opacity .2s, transform .2s; }
+.prot-chips button[aria-pressed="true"] { color: var(--accent); font-weight: 700; }
+.prot-chips button[aria-pressed="true"] .prot-ic { filter: none; opacity: 1; transform: scale(1.08); }
+@media (hover: hover) { .prot-chips button[aria-pressed="false"]:not(:disabled):hover .prot-ic { opacity: .7; } }
+.prot-chips button:disabled { cursor: default; }
+.prot-chips button:disabled .prot-lbl { opacity: .6; }
+.prot-lbl { line-height: 1.1; }
+.prot-chips .soon { position: absolute; top: 0; right: 4px; font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; background: var(--line); color: var(--ink); border-radius: 999px; padding: 2px 6px; }
+/* 7 proteins: rows of 4 then 3, the last row centred. */
+#step-proteins .prot-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 18px; }
+#step-proteins .prot-chips button { flex: 0 0 calc((100% - 36px) / 4); min-height: 132px; font-size: 15px; gap: 10px; padding: 12px 4px; }
+#step-proteins .prot-chips .prot-ic { width: 88px; height: 88px; }
+#step-proteins .prot-hint { white-space: nowrap; font-size: inherit; }
+@media (max-width: 480px) { #step-proteins .prot-chips { gap: 8px; } #step-proteins .prot-chips button { flex-basis: calc((100% - 24px) / 4); min-height: 104px; font-size: 14px; gap: 6px; } #step-proteins .prot-chips .prot-ic { width: 60px; height: 60px; } }
+.prot-chips button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding-top: 14px; border-top: 1px solid var(--line); }
+@media (max-width: 720px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.stat { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.stat .k { font-size: 12.5px; color: var(--muted); }
+.stat .v { font-family: var(--font-data); font-size: 17px; font-weight: 500; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+
+.sugg { display: flex; flex-direction: column; gap: 6px; }
+.sugg-head { font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
+.chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.chip {
+  font: inherit; text-align: left; cursor: pointer; min-width: 0;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  border-radius: 6px; padding: 6px 8px; display: flex; flex-direction: column; gap: 1px;
+}
+.chip .t { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chip .n { font-family: var(--font-data); font-size: 13.5px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.chip .p { font-size: 11px; color: var(--muted); }
+.chip.rec { border-color: var(--accent); }
+.chip.rec .t { color: var(--accent); font-weight: 600; }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.chip[aria-pressed="true"] .t, .chip[aria-pressed="true"] .p { color: var(--accent-ink); opacity: 0.9; }
+.chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.field.has-pop { position: relative; }
+.lbl-row { display: flex; align-items: center; gap: 6px; }
+.info-btn { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--muted); background: transparent; color: var(--muted); font: 600 11px/1 var(--font-body); font-style: italic; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+.info-btn:hover, .info-btn[aria-expanded="true"] { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+.info-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pop { position: absolute; z-index: 20; top: 26px; left: 0; right: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 10px 30px rgba(30, 28, 26, 0.18); padding: 14px 14px 12px; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+.pop::before { content: ''; position: absolute; top: -6px; left: 92px; width: 10px; height: 10px; background: var(--surface); border-left: 1px solid var(--line); border-top: 1px solid var(--line); transform: rotate(45deg); }
+.pop h4 { margin: 0 0 6px; font-size: 13px; color: var(--ink); }
+.pop b { color: var(--ink); font-weight: 600; }
+.pop .lv { display: grid; gap: 4px; margin: 0 0 10px; padding: 0; list-style: none; }
+.pop .lv li { padding: 5px 8px; border-radius: 6px; }
+.pop .lv li.on { background: var(--field); outline: 1px solid var(--accent); }
+.pop .pop-tip { border-left: 3px solid var(--accent); padding-left: 8px; margin-top: 8px; }
+.pop-close { position: absolute; top: 8px; right: 8px; border: 0; background: transparent; color: var(--muted); font-size: 18px; line-height: 1; cursor: pointer; padding: 2px 6px; border-radius: 4px; }
+.pop-close:focus-visible { outline: 2px solid var(--accent); }
+.energy { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+@media (max-width: 720px) { .energy { grid-template-columns: repeat(2, minmax(0, 1fr)); } .energy .cell:last-child { grid-column: 1 / -1; } }
+.energy .cell { padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; min-width: 0; background: var(--field); border-right: 1px solid var(--line); }
+.energy .cell:last-child { border-right: 0; background: var(--surface); }
+.energy .k { font-size: 12px; color: var(--muted); }
+.energy .v { font-family: var(--font-data); font-size: 16px; font-weight: 500; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.energy .op { color: var(--muted); font-family: var(--font-data); margin-right: 3px; }
+.energy .cell.bmr .v { color: var(--accent); }
+.energy .d { font-size: 11.5px; color: var(--muted); }
+.warn {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13.5px;
+}
+.warn ul { margin: 0; padding-left: 18px; }
+.warn li + li { margin-top: 4px; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 12px; height: 12px; border-radius: 2px; display: inline-block; }
+.sw.b { background: var(--body); }
+.sw.l { background: var(--lost); }
+.sw.r { width: 16px; height: 0; border-top: 2px dashed var(--range); border-radius: 0; }
+.sw.g { width: 16px; height: 0; border-top: 2px solid var(--ink); border-radius: 0; }
+
+.tip {
+  position: absolute;
+  top: 8px;
+  pointer-events: none;
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  min-width: 170px;
+  max-width: 240px;
+  z-index: 2;
+}
+.tip b { font-family: var(--font-display); font-size: 14px; }
+.tip .row { display: flex; justify-content: space-between; gap: 12px; font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+
+.ledger-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.tablewrap { max-height: 380px; overflow: auto; border: 1px solid var(--line); border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-family: var(--font-data); font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 8px 12px; white-space: nowrap; }
+th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+thead th {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+}
+tbody tr + tr td { border-top: 1px solid var(--line); }
+tbody tr.goal td { font-weight: 500; color: var(--accent); }
+.meals-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.meals-head h2 { font-family: var(--font-display); font-size: 22px; font-weight: 700; letter-spacing: -0.02em; text-transform: none; color: var(--ink); margin: 0; }
+.meals-head p { margin: 2px 0 0; color: var(--muted); font-size: 13.5px; max-width: 60ch; }
+.days-bar { position: sticky; top: 0; z-index: 5; margin: 0 -18px 14px; padding: 10px 18px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; max-width: 560px; }
+.days button { padding: 8px 0 !important; text-align: center; }
+.next-day { display: flex; justify-content: flex-end; margin-top: 14px; }
+.next-day .btn { font-size: 14px; }
+.days button { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--field); color: var(--muted); padding: 6px 11px; border-radius: 6px; }
+.days button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.days button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.daytot { display: flex; justify-content: space-between; gap: 8px; padding: 7px 12px; background: var(--field); border: 1px solid var(--line); border-radius: 8px; margin-bottom: 12px; }
+.daytot > div { min-width: 0; white-space: nowrap; }
+.daytot .k { font-size: 11px; color: var(--muted); display: block; line-height: 1.3; }
+.daytot .v { font-family: var(--font-data); font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; line-height: 1.35; }
+.daytot .v small { font-size: 11px; color: var(--muted); font-weight: 400; }
+@media (max-width: 400px) { .daytot { padding: 7px 10px; gap: 4px; } .daytot .v { font-size: 13px; } .daytot .v small { font-size: 10px; } }
+.meal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 760px) { .meal-grid { grid-template-columns: minmax(0, 1fr); } }
+.meal { border: 1px solid var(--line); border-radius: 10px; padding: 0; overflow: hidden; display: flex; flex-direction: column; min-width: 0; background: var(--surface); }
+.meal-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: var(--line); }
+.meal-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px; }
+.meal-more summary { cursor: pointer; font-size: 13.5px; font-weight: 600; color: var(--accent); list-style: none; padding: 4px 0; }
+.meal-more summary::-webkit-details-marker { display: none; }
+.meal-more summary::after { content: ' ▾'; }
+.meal-more[open] summary::after { content: ' ▴'; }
+.meal-more-body { display: flex; flex-direction: column; gap: 12px; padding-top: 8px; }
+.meal-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.meal .slot { font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+.meal .time { font-size: 12px; color: var(--muted); }
+.meal h3 { font-family: var(--font-display); font-size: 18px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; margin: 0; }
+.macros { display: flex; flex-wrap: wrap; gap: 6px; }
+.macros span { font-family: var(--font-data); font-size: 12px; background: var(--field); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; font-variant-numeric: tabular-nums; }
+.macros span.kc { background: var(--lost); border-color: var(--lost); color: #1e1c1a; font-weight: 500; }
+.meal h4 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 4px; }
+.meal ul.ing { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+.meal ul.ing li { display: flex; gap: 10px; padding: 3px 0; border-bottom: 1px dashed var(--line); }
+.meal ul.ing li:last-child { border-bottom: 0; }
+.meal ul.ing .q { font-family: var(--font-data); font-size: 13px; min-width: 72px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.meal ul.ing li.x { color: var(--muted); font-size: 13px; }
+.meal ol { margin: 0; padding-left: 20px; font-size: 14px; }
+.meal ol li + li { margin-top: 5px; }
+.shop { margin-top: 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--field); }
+.shop summary { cursor: pointer; padding: 11px 14px; font-weight: 600; font-size: 14px; }
+.shop summary span { color: var(--muted); font-weight: 400; font-size: 13px; }
+.shop-body { padding: 0 14px 14px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px 20px; }
+.shop-body h4 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin: 0 0 4px; }
+.shop-body ul { list-style: none; margin: 0; padding: 0; font-size: 13.5px; }
+.shop-body li { display: flex; justify-content: space-between; gap: 10px; padding: 2px 0; }
+.shop-body li .q { font-family: var(--font-data); font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.sub-box { margin-top: 16px; border: 1px solid var(--accent); border-radius: 10px; padding: 16px 18px; background: var(--surface); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 16px; align-items: center; }
+@media (max-width: 760px) { .sub-box { grid-template-columns: minmax(0, 1fr); } }
+.sub-box h3 { font-family: var(--font-display); font-size: 18px; margin: 0 0 4px; letter-spacing: -0.01em; }
+.sub-box p { margin: 0; font-size: 13.5px; color: var(--muted); }
+.sub-box.compact { margin: 4px 0 16px; padding: 14px 16px; }
+.sub-box.compact h3 { font-size: 16.5px; }
+.sub-form { display: flex; flex-direction: column; gap: 8px; }
+.sub-row { display: flex; gap: 8px; }
+.sub-row .box { flex: 1; }
+.sub-row button { font: inherit; font-weight: 600; font-size: 14px; border: 0; border-radius: 6px; padding: 0 16px; background: var(--accent); color: var(--accent-ink); cursor: pointer; white-space: nowrap; }
+.sub-row button:disabled { opacity: 0.6; cursor: default; }
+/* Logged-in, confirmed users: the boxes become "update my plan" (no email field, no consent box). */
+.sub-box:not(.known) .when-known, .sub-box.known .when-new { display: none; }
+.sub-box.known .sub-row .box { display: none; }
+/* Logged in and the plan on screen is the one already saved: nothing to update. */
+.sub-box.known.same { display: none; }
+.sub-box.known .sub-row button { padding: 11px 18px; }
+.sub-box .sub-me { color: var(--ink, inherit); font-weight: 600; word-break: break-all; }
+.sub-row button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.consent { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+.consent input { margin-top: 2px; accent-color: var(--accent); }
+.sub-msg { font-size: 13px; min-height: 1em; }
+.sub-msg.ok { color: var(--accent); font-weight: 600; }
+.sub-msg.err { color: var(--range); }
+.sub-msg.fix { color: var(--ink, inherit); }
+.sub-msg .fix-q strong { font-weight: 700; }
+.sub-msg .fix-btns { display: inline-flex; gap: 8px; margin-left: 6px; flex-wrap: wrap; }
+.sub-msg .fix-btns button { font: inherit; font-size: 13px; padding: 4px 10px; border-radius: 6px; cursor: pointer; border: 1px solid var(--accent); background: transparent; color: var(--accent); }
+.sub-msg .fix-btns button.fix-yes { background: var(--accent); color: #fff; font-weight: 600; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.banner { background: var(--accent); color: var(--accent-ink); border-radius: 8px; padding: 10px 14px; font-size: 14px; font-weight: 500; margin-bottom: 14px; }
+.hdr-links { margin-top: 6px; font-size: 13.5px; }
+.hdr-links a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.hdr-links a:hover { text-decoration: underline; }
+/* ---- Staged journey ---- */
+header.topbar { flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+.topbar .brand { text-decoration: none; color: var(--ink); margin: 0; }
+.wordmark { font-family: var(--font-display); font-weight: 700; font-size: 26px; letter-spacing: -0.02em; }
+.wordmark span { color: var(--accent); }
+.progress ol { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+.progress a { display: flex; align-items: center; gap: 7px; padding: 6px 10px 6px 6px; border-radius: 999px; text-decoration: none; color: var(--muted); font-size: 13.5px; font-weight: 500; }
+.progress .num { width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 12.5px; font-weight: 600; border: 1.5px solid var(--line); background: var(--surface); }
+.progress a.done .num { background: var(--lost); border-color: var(--lost); color: #1e1c1a; }
+.progress a.current { color: var(--ink); background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
+.progress a.current .num { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.progress a.locked { pointer-events: none; opacity: 0.55; }
+.progress a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 640px) { .progress .lab { display: none; } .progress a.current .lab { display: inline; } .progress a { padding: 4px; } .progress a.current { padding-right: 10px; } }
+.step.narrow { max-width: 620px; margin: 0 auto; }
+.step { display: flex; flex-direction: column; gap: 18px; }
+.step[hidden] { display: none !important; }
+.step-panel { display: flex; flex-direction: column; gap: 14px; padding: 22px; }
+.step-title { font-family: var(--font-display); font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin: 0; text-transform: none; color: var(--ink); }
+.step-title:focus, #h-meals:focus, #h-plan:focus { outline: none; }
+.step-intro { margin: -4px 0 0; color: var(--muted); font-size: 14px; }
+.welcome { padding: 6vh 0 4vh; text-align: left; gap: 16px; position: relative; }
+.welcome h1 { font-size: clamp(34px, 6vw, 48px); font-weight: 800; line-height: 1.04; letter-spacing: -0.035em; color: var(--ink); }
+.welcome .lede { margin: 0; font-size: 17px; color: var(--start-muted); max-width: 54ch; }
+.perks { list-style: none; margin: 6px 0 8px; padding: 4px 16px; display: grid; gap: 0; background: var(--start-card); border: 1px solid var(--start-card-line); border-radius: 20px; box-shadow: 0 10px 30px -18px rgba(23,32,27,.35); }
+.perks li { display: flex; gap: 14px; align-items: center; padding: 12px 0; font-size: 15px; line-height: 1.4; color: var(--start-muted); }
+.perks li + li { border-top: 1px solid var(--start-card-line); }
+.perk-ico { flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--start-ico); display: flex; align-items: center; justify-content: center; }
+.perk-ico svg { width: 20px; height: 20px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.perks b { color: var(--ink); font-weight: 600; }
+/* Option A start screen (Nov 2026): near-white ground with a soft logo-colour glow, card perks, pulsing pill CTA, staggered fade-up. */
+:root { --start-bg: #fbfbf8; --start-muted: #4f5953; --start-card: #ffffff; --start-card-line: #eceee7; --start-ico: #eef5df; --start-glow-a: rgba(166,205,74,.5); --start-glow-b: rgba(46,107,79,.18); }
+@media (prefers-color-scheme: dark) { :root { --start-bg: #121511; --start-muted: #b0aa9f; --start-card: #1b1e19; --start-card-line: #2a2e27; --start-ico: #233021; --start-glow-a: rgba(143,179,57,.22); --start-glow-b: rgba(127,184,148,.12); } }
+body:has(#step-start:not([hidden])) { background: var(--start-bg); }
+body:has(#step-start:not([hidden]))::before { content: ''; position: fixed; z-index: -1; pointer-events: none; top: -190px; right: -170px; width: 460px; height: 460px; border-radius: 50%; background: radial-gradient(circle, var(--start-glow-a) 0%, rgba(143,179,57,.18) 40%, rgba(143,179,57,0) 70%); }
+body:has(#step-start:not([hidden]))::after { content: ''; position: fixed; z-index: -1; pointer-events: none; top: 30px; right: -70px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, var(--start-glow-b) 0%, rgba(46,107,79,0) 70%); }
+.welcome .big-btn { border-radius: 999px; padding: 17px 40px; box-shadow: 0 10px 24px -10px rgba(46,107,79,.6); animation: fmUp .5s cubic-bezier(.2,.7,.2,1) .22s both, fmPulse 2.6s ease-in-out 1.2s infinite; }
+.welcome .big-btn:hover { filter: brightness(1.08); }
+.welcome .big-btn:active { animation-play-state: paused; }
+@keyframes fmUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes fmPulse { 0%, 100% { transform: scale(1); box-shadow: 0 10px 24px -10px rgba(46,107,79,.6), 0 0 0 0 rgba(143,179,57,.45); } 50% { transform: scale(1.025); box-shadow: 0 14px 28px -10px rgba(46,107,79,.6), 0 0 0 10px rgba(143,179,57,0); } }
+.welcome h1, .welcome .lede, .welcome .perks, .welcome .hint { animation: fmUp .5s cubic-bezier(.2,.7,.2,1) both; }
+.welcome .lede { animation-delay: .06s; } .welcome .perks { animation-delay: .14s; } .welcome .hint { animation-delay: .3s; }
+@media (max-width: 640px) {
+  .welcome { min-height: calc(100svh - 150px); padding: 2vh 0 0; }
+  .welcome h1 { margin-top: auto; }
+  .welcome .hint { text-align: center; }
+  .welcome .site-links { margin-top: auto; padding-top: 32px; }
+}
+@media (prefers-reduced-motion: reduce) { .welcome h1, .welcome .lede, .welcome .perks, .welcome .hint, .welcome .big-btn { animation: none; } }
+.hint { margin: 0; font-size: 13px; color: var(--muted); }
+/* Quiet links for search engines and returning visitors; kept well below the start button so ad traffic isn't distracted. */
+.site-links { margin: 40px 0 0; text-align: center; font-size: 13px; color: var(--muted); }
+.site-links a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.btn { font: inherit; font-weight: 600; font-size: 15px; border-radius: 8px; padding: 12px 22px; cursor: pointer; border: 1px solid transparent; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn.ghost:hover { background: var(--surface); }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.big-btn { align-self: flex-start; font-size: 17px; padding: 14px 34px; }
+.step-nav { display: flex; justify-content: space-between; gap: 10px; }
+.step-nav .btn.primary { margin-left: auto; min-width: 150px; }
+@media (max-width: 640px) {
+  .step-nav { position: sticky; bottom: 0; z-index: 5; background: var(--bg); padding: 10px 0 calc(10px + env(safe-area-inset-bottom, 0px)); margin-top: -6px; }
+  .step-nav .btn.primary { flex: 1; }
+  .big-btn { align-self: stretch; }
+}
+.chips.big .chip { padding: 12px 12px; gap: 3px; }
+.chips.big .chip .t { font-size: 13px; }
+.chips.big .chip .n { font-size: 15px; }
+.chips.big .chip .t { white-space: normal; }
+@media (max-width: 640px) {
+  .chips.big { grid-template-columns: minmax(0, 1fr); }
+  .chips.big .chip { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "t n" "p n"; align-items: center; column-gap: 12px; padding: 12px 14px; }
+  .chips.big .chip .t { grid-area: t; font-size: 14px; }
+  .chips.big .chip .n { grid-area: n; font-size: 17px; }
+  .chips.big .chip .p { grid-area: p; }
+}
+.field-err { grid-column: 1 / -1; font-size: 13px; color: var(--range); font-weight: 500; margin-top: -6px; }
+.advanced { border-top: 1px solid var(--line); padding-top: 12px; }
+.advanced summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--accent); }
+.advanced[open] summary { margin-bottom: 14px; }
+.adv-fields { margin-bottom: 12px; }
+.summary { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 13.5px; color: var(--muted); }
+.summary .chip-s { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; color: var(--ink); }
+.summary a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.summary a:hover { text-decoration: underline; }
+.plan-grid { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: 'main' 'how'; gap: 0 20px; align-items: start; }
+.plan-main { grid-area: main; } .plan-grid > .how { grid-area: how; margin-top: 20px; }
+.how-body .stats { border-top: 0; padding-top: 0; }
+.plan-main { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.today { display: flex; flex-wrap: wrap; gap: 10px; }
+.today > div { background: var(--field); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; display: flex; flex-direction: column; flex: 1 1 130px; max-width: 260px; }
+@media (max-width: 640px) { .today .v { font-size: 21px; } }
+.today .k { font-size: 12.5px; color: var(--muted); }
+.today .v { font-family: var(--font-display); font-weight: 700; font-size: 24px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.how { padding: 0; }
+.how summary { cursor: pointer; padding: 16px 18px; font-weight: 600; font-size: 14.5px; }
+.how-body { padding: 0 18px 18px; display: flex; flex-direction: column; gap: 14px; }
+.sub-h { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 4px 0 8px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.lang-switch { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; background: var(--surface); order: 3; }
+.lang-switch a { font-size: 12.5px; font-weight: 600; color: var(--muted); text-decoration: none; padding: 4px 10px; border-radius: 999px; }
+.lang-switch a[aria-current="true"] { background: var(--accent); color: var(--accent-ink); }
+.lang-switch a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap > .step { transition: opacity 0.14s ease; }
+body.lang-fading .wrap > .step { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .wrap > .step { transition: none; } }
+/* First-time plan build screen */
+.building { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 24px; background: var(--bg); opacity: 0; transition: opacity .18s ease; }
+.building.show { opacity: 1; }
+.building[hidden] { display: none; }
+.building-card { width: 100%; max-width: 360px; }
+.building-brand { margin-bottom: 28px; pointer-events: none; }
+.building h2 { font-family: var(--font-display); font-size: 24px; line-height: 1.2; margin: 0 0 18px; }
+.building ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.building li { display: flex; align-items: center; gap: 12px; font-size: 16px; color: var(--muted); opacity: .35; transition: opacity .2s ease, color .2s ease; }
+.building li.on, .building li.ok { opacity: 1; color: var(--ink); }
+.building .tick { flex: none; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; font-size: 13px; font-weight: 700; color: transparent; box-sizing: border-box; }
+.building li.on .tick { border-color: var(--accent); border-right-color: transparent; animation: bspin .7s linear infinite; }
+.building li.ok .tick { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); animation: none; }
+@keyframes bspin { to { transform: rotate(360deg); } }
+
+.topbar .progress { order: 2; margin-left: auto; }
+@media (max-width: 640px) { .topbar .progress { order: 4; width: 100%; margin-left: 0; } }
+.foot { font-size: 12.5px; color: var(--muted); margin: 0; max-width: 84ch; }
+/* Option A carried through steps 1–5 (Nov 2026). Same ground, cards and pill buttons as the start screen, toned down for forms:
+   one faint glow instead of two, no pulse (only the start CTA pulses), a single short fade-up when a step opens. */
+:root { --step-glow: rgba(166,205,74,.2); --step-field: #f6f7f2; --step-shadow: 0 10px 30px -20px rgba(23,32,27,.32); }
+@media (prefers-color-scheme: dark) { :root { --step-glow: rgba(143,179,57,.09); --step-field: #161915; --step-shadow: 0 10px 30px -18px rgba(0,0,0,.6); } }
+body { background: var(--start-bg); }
+body:has(.wrap > .step:not(.welcome):not([hidden]))::before { content: ''; position: fixed; z-index: -1; pointer-events: none; top: -260px; right: -230px; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, var(--step-glow) 0%, rgba(143,179,57,0) 70%); }
+.building { background: var(--start-bg); }
+.building h2 { font-weight: 800; letter-spacing: -0.03em; }
+/* Cards and headings */
+.wrap > .step .panel { background: var(--start-card); border-color: var(--start-card-line); border-radius: 20px; box-shadow: var(--step-shadow); }
+.step-panel { padding: 24px; gap: 16px; }
+.step-title, .meals-head h2 { font-weight: 800; font-size: clamp(24px, 4.2vw, 28px); letter-spacing: -0.03em; }
+.step-intro, .meals-head p { color: var(--start-muted); font-size: 15px; }
+.wrap > .step .lbl { color: var(--start-muted); font-weight: 500; }
+/* Fields: softer, rounder, a little taller for thumbs */
+.wrap > .step .box { background: var(--step-field); border-color: var(--start-card-line); border-radius: 12px; padding: 0 14px; transition: border-color .15s, background .15s, box-shadow .15s; }
+.wrap > .step .box input, .wrap > .step .box select { padding: 12px 0; }
+.wrap > .step .box:focus-within { background: var(--start-card); border-color: var(--accent); outline: 0; box-shadow: 0 0 0 3px rgba(143,179,57,.3); }
+.wrap > .step .seg { border-radius: 999px; background: var(--step-field); border-color: var(--start-card-line); }
+.wrap > .step .seg button { border-radius: 999px; }
+.advanced { border-top-color: var(--start-card-line); }
+/* Pace choices: cards, the recommended one tinted like the start-screen icons */
+.wrap > .step .chip { border-radius: 14px; background: var(--start-card); border-color: var(--start-card-line); transition: border-color .15s, background .15s, box-shadow .15s; }
+.wrap > .step .chips.big .chip { padding: 14px; }
+@media (hover: hover) { .wrap > .step .chip:hover { border-color: var(--accent); } }
+.wrap > .step .chip.rec { border-color: var(--accent); background: var(--start-ico); }
+.wrap > .step .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); box-shadow: 0 8px 20px -10px rgba(46,107,79,.55); }
+/* Progress pills */
+.progress .num { background: var(--start-card); border-color: var(--start-card-line); }
+.progress a.current { background: var(--start-card); box-shadow: 0 0 0 1px var(--start-card-line), 0 6px 16px -10px rgba(23,32,27,.35); }
+/* Buttons: pills like the start CTA, with its shadow but no pulse */
+.step-nav .btn, .next-day .btn { border-radius: 999px; padding: 13px 26px; }
+.step-nav .btn.primary { box-shadow: 0 10px 24px -12px rgba(46,107,79,.6); transition: filter .15s, transform .15s; }
+.step-nav .btn.primary:active { transform: scale(.98); }
+.wrap > .step .btn.ghost { background: var(--start-card); border-color: var(--start-card-line); }
+@media (hover: hover) { .wrap > .step .btn.ghost:hover { border-color: var(--accent); } }
+@media (max-width: 640px) { .step-nav { background: linear-gradient(to top, var(--start-bg) 75%, rgba(251,251,248,0)); padding-top: 18px; } }
+@media (max-width: 640px) and (prefers-color-scheme: dark) { .step-nav { background: linear-gradient(to top, var(--start-bg) 75%, rgba(18,21,17,0)); } }
+/* Plan: the two daily numbers sit on the soft green tint */
+.summary .chip-s { background: var(--start-card); border-color: var(--start-card-line); }
+.today > div { background: var(--start-ico); border-color: transparent; border-radius: 14px; padding: 12px 16px; }
+.warn { border-radius: 12px; }
+thead th { background: var(--start-card); }
+.energy, .tablewrap { border-color: var(--start-card-line); border-radius: 12px; }
+/* Proteins: a picked protein gets the same tinted tile as the start-screen icons */
+#step-proteins .prot-chips button { border-radius: 18px; transition: color .15s, background .2s; }
+#step-proteins .prot-chips button[aria-pressed="true"] { background: var(--start-ico); }
+@media (hover: hover) { #step-proteins .prot-chips button[aria-pressed="false"]:hover { background: var(--step-field); } }
+/* Meals: rounder cards and pills; the subscribe box gets the green tint so it stands out without a hard border */
+.days-bar { background: var(--start-card); border-bottom-color: var(--start-card-line); }
+.days button { border-radius: 999px; background: var(--step-field); border-color: var(--start-card-line); }
+.daytot { background: var(--start-ico); border-color: transparent; border-radius: 14px; }
+.meal { border-radius: 16px; border-color: var(--start-card-line); background: var(--start-card); box-shadow: 0 8px 22px -18px rgba(23,32,27,.4); }
+.macros span { background: var(--step-field); border-color: var(--start-card-line); }
+.sub-box { border: 1px solid rgba(46,107,79,.22); border-radius: 18px; background: var(--start-ico); }
+.wrap > .step .sub-box .box { background: var(--start-card); border-radius: 999px; padding: 0 18px; }
+.sub-row button { border-radius: 999px; padding: 0 22px; box-shadow: 0 8px 20px -12px rgba(46,107,79,.6); }
+.sub-msg .fix-btns button { border-radius: 999px; }
+.shop { border-radius: 14px; background: var(--step-field); border-color: var(--start-card-line); }
+.banner { border-radius: 12px; }
+/* One short fade-up when a step opens (animations restart as the step is shown); no fill after it ends so sticky bars behave. */
+.wrap > .step:not(.welcome):not([hidden]) > * { animation: fmUp .42s cubic-bezier(.2,.7,.2,1) backwards; }
+.wrap > .step:not(.welcome) > :nth-child(2) { animation-delay: .05s; }
+.wrap > .step:not(.welcome) > :nth-child(n+3) { animation-delay: .1s; }
+@media (prefers-reduced-motion: reduce) { .wrap > .step:not(.welcome) > * { animation: none !important; } }
+/* ---- Question steps: one thing at a time ---- */
+.qbar { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+.qbar[hidden] { display: none; }
+.qbar-track { width: 110px; height: 6px; border-radius: 6px; background: var(--start-card-line); overflow: hidden; }
+.qbar-fill { display: block; height: 100%; width: 25%; border-radius: 6px; background: var(--accent); transition: width .4s cubic-bezier(.2,.8,.2,1); }
+.qbar-txt { font-size: 13px; font-weight: 600; color: var(--start-muted); white-space: nowrap; }
+.step.q { gap: 20px; }
+.q-head { display: flex; flex-direction: column; gap: 8px; padding-top: 12px; }
+.step.q .step-title { font-size: clamp(28px, 5vw, 32px); line-height: 1.12; }
+.step.q .step-intro { margin: 0; font-size: 16px; }
+.choices { display: flex; flex-direction: column; gap: 12px; }
+.choice { font: inherit; text-align: left; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; padding: 12px 20px; border-radius: 16px; border: 1px solid var(--start-card-line); background: var(--start-card); color: var(--ink); box-shadow: 0 10px 30px -22px rgba(23,32,27,.35); transition: transform .16s, background .25s, border-color .25s, color .25s; }
+.choice:active { transform: scale(.97); }
+@media (hover: hover) { .choice:hover { border-color: var(--accent); } }
+.choice:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.c-txt { display: flex; flex-direction: column; gap: 2px; }
+.c-t { font-size: 17px; font-weight: 600; }
+.c-s { font-size: 14px; color: var(--start-muted); }
+.c-tick { flex: none; width: 22px; height: 22px; fill: none; stroke: var(--lost); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.choice[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); transform: scale(.97); }
+.choice[aria-pressed="true"] .c-s { color: inherit; opacity: .85; }
+.choice[aria-pressed="true"] .c-tick { opacity: 1; }
+.choice[aria-pressed="true"] .c-tick path, .box.valid .ok path, .building li.ok .tick path { stroke-dasharray: 24; animation: tkDraw .32s ease-out both; }
+@keyframes tkDraw { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+.q-fields { display: flex; flex-direction: column; gap: 16px; }
+.wrap > .step.q .box { background: var(--start-card); min-height: 54px; }
+.wrap > .step.q .box input { font-size: 17px; }
+.wrap > .step.q .box input { -moz-appearance: textfield; appearance: textfield; }
+.wrap > .step.q .box input::-webkit-inner-spin-button, .wrap > .step.q .box input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.box .ok { flex: none; width: 18px; height: 18px; margin-left: 8px; fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity .15s; }
+.box.valid .ok { opacity: 1; }
+.goal-est { margin: 0; padding: 12px 16px; border-radius: 14px; background: var(--start-ico); font-size: 15.5px; line-height: 1.45; animation: fmUp .3s ease-out both; }
+.goal-est[hidden] { display: none; }
+/* Continue stays quiet until the step is complete, then wakes up with the start button's pulse */
+.step-nav .btn.primary:disabled { background: var(--start-card-line); color: var(--start-muted); box-shadow: none; filter: none; cursor: default; transform: none; }
+.step-nav .btn.primary.ready { animation: fmPulse 2.6s ease-in-out .3s infinite; }
+.step.q .step-nav { margin-top: auto; }
+.step.q .step-nav .btn.ghost:only-child { margin-right: auto; }
+/* Steps slide in: forward from the right, back from the left */
+.wrap > .step.q:not([hidden]) > * { animation: qIn .3s cubic-bezier(.2,.8,.2,1) backwards; }
+.wrap.back > .step.q:not([hidden]) > * { animation-name: qInBack; }
+.wrap > .step.q > :nth-child(2) { animation-delay: .04s; }
+.wrap > .step.q > :nth-child(n+3) { animation-delay: .08s; }
+@keyframes qIn { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+@keyframes qInBack { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+/* Building screen: each tick draws itself */
+.building .tick svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.building li:not(.ok) .tick svg { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .wrap > .step.q > *, .choice, .step-nav .btn.primary.ready, .goal-est, .choice[aria-pressed="true"] .c-tick path, .box.valid .ok path, .building li.ok .tick path { animation: none !important; transition: none !important; }
+}
+</style>
+<style>
+.calc-info { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line); text-align: left; }
+.calc-info h2 { font-family: var(--font-display); font-size: 22px; line-height: 1.2; margin: 28px 0 10px; }
+.calc-info h3 { font-size: 16px; margin: 18px 0 4px; }
+.calc-info p, .calc-info li { font-size: 15.5px; line-height: 1.6; color: var(--muted); }
+.calc-info b { color: var(--ink); }
+.calc-info ol, .calc-info ul { padding-left: 20px; }
+.calc-info li { margin-bottom: 8px; }
+.calc-info a { color: var(--accent); }
+.calc-info .calc-src { font-size: 13px; margin-top: 24px; }
+</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora de déficit calórico FitMe","url":"https://fitmeplan.com/br/calculadora-deficit-calorico/","applicationCategory":"HealthApplication","operatingSystem":"Any","inLanguage":"pt-BR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"De quanto deve ser o meu déficit calórico?","acceptedAnswer":{"@type":"Answer","text":"O suficiente para perder cerca de 0,5 a 1 kg por semana, como sugerem o NHS e o NICE. O FitMe recomenda um ritmo para o seu peso e a sua idade, o que para muita gente significa comer cerca de 400 a 750 kcal por dia a menos do que a manutenção. Dá para escolher um ritmo mais lento ou mais rápido."}},{"@type":"Question","name":"Calculadora de déficit calórico é precisa?","acceptedAnswer":{"@type":"Answer","text":"Toda fórmula é uma estimativa: duas pessoas do mesmo tamanho podem gastar algumas centenas de calorias a mais ou a menos por dia. Siga o seu número por 3 a 4 semanas e olhe a média, não uma pesagem só. Se nada mudou, refaça o cálculo com um nível de atividade menor."}},{"@type":"Question","name":"Quanto tempo leva para perder 10 kg?","acceptedAnswer":{"@type":"Answer","text":"A 0,5 kg por semana, cerca de 20 semanas. A 1 kg por semana, cerca de 10. A perda desacelera um pouco conforme você fica mais leve, por isso a calculadora mostra a sua própria data."}},{"@type":"Question","name":"Qual é o mínimo de calorias que devo comer?","acceptedAnswer":{"@type":"Answer","text":"O FitMe nunca coloca as suas calorias do dia abaixo de 1.200 para mulheres ou 1.500 para homens. Abaixo disso fica difícil comer proteína e nutrientes suficientes, e difícil manter."}},{"@type":"Question","name":"Preciso contar calorias para sempre?","acceptedAnswer":{"@type":"Answer","text":"Não. Eu pesei a comida por algumas semanas, até saber como eram as minhas porções. Depois disso, um cardápio de refeições que eu repito fez quase todo o trabalho."}}]}]</script>
+</head>
+<body>
+<div class="building" id="building" hidden role="status" aria-live="polite">
+  <div class="building-card">
+    <div class="brand building-brand" aria-hidden="true"><svg class="mark" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="var(--accent)"/><path d="M13 19 C22 19 24 41 33 41 L51 21" fill="none" stroke="var(--mark-line)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13" cy="19" r="3.5" fill="#f0eee9"/></svg><span class="wordmark">Fit<span>Me</span></span></div>
+    <h2 id="building-title"></h2>
+    <ol id="building-list"></ol>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="#start" aria-label="FitMe home"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="var(--accent)"/><path d="M13 19 C22 19 24 41 33 41 L51 21" fill="none" stroke="var(--mark-line)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13" cy="19" r="3.5" fill="#f0eee9"/></svg><span class="wordmark">Fit<span>Me</span></span></a>
+    <div class="qbar" id="qbar" hidden><span class="qbar-track" aria-hidden="true"><span class="qbar-fill" id="qbar-fill"></span></span><span class="qbar-txt" id="qbar-txt"></span></div>
+    <nav class="progress" id="progress" aria-label="Steps" hidden>
+      <ol>
+        <li><a href="#about" data-step="about"><span class="num">1</span><span class="lab">About you</span></a></li>
+        <li><a href="#goal" data-step="goal"><span class="num">2</span><span class="lab">Your goal</span></a></li>
+        <li><a href="#plan" data-step="plan"><span class="num">3</span><span class="lab">Your plan</span></a></li>
+        <li><a href="#proteins" data-step="proteins"><span class="num">4</span><span class="lab">Proteins</span></a></li>
+        <li><a href="#meals" data-step="meals"><span class="num">5</span><span class="lab">Your meals</span></a></li>
+      </ol>
+    </nav>
+  </header>
+
+  <!-- Step 0: Welcome -->
+  <section class="step narrow welcome" id="step-start" data-step="start" aria-labelledby="h-welcome">
+    <h1 id="h-welcome">Calculadora de déficit calórico</h1>
+    <p class="lede">Suas calorias e proteína por dia, a data em que você chega ao seu peso e um cardápio de 7 dias nesse número.</p>
+    <ul class="perks">
+      <li><span class="perk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9.5 15.5l2 2 3.5-4"/></svg></span><span><b>Your goal date:</b> see when you'll get there</span></li>
+      <li><span class="perk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .2 1.8 1.2 3 2.5 3-1-2.5-.5-5.5 0-8z"/></svg></span><span><b>Your daily calories and protein,</b> worked out for your body</span></li>
+      <li><span class="perk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M9 8c0-1.5 1-2 1-3.5M13.5 8c0-1.5 1-2 1-3.5"/></svg></span><span><b>7 days of easy meals</b> with recipes and a shopping list</span></li>
+    </ul>
+    <button type="button" class="btn primary big-btn" data-go="about">Get my free plan</button>
+    <p class="hint">About 1 minute · Free · No sign-up needed</p>
+    <!--site-links (hrefs set per language by markLangSwitch and by netlify/edge-functions/meta-locale.ts)-->
+    <p class="site-links"><a href="/recipes/" data-href-en="/recipes/" data-href-pt="/pt/receitas/" data-href-br="/br/receitas/">High protein recipes</a><span aria-hidden="true"> · </span><a href="/guides/calorie-deficit/" data-href-en="/guides/calorie-deficit/" data-href-pt="/pt/guias/defice-calorico/" data-href-br="/br/guias/deficit-calorico/">Calorie deficit guide</a><span aria-hidden="true"> · </span><a href="/privacy.html" data-href-en="/privacy.html" data-href-pt="/pt/privacy.html" data-href-br="/br/privacy.html">Privacy</a><span aria-hidden="true"> · </span><a href="/login/" data-href-en="/login/" data-href-pt="/pt/login/" data-href-br="/br/login/">Log in</a></p>
+  <div class="calc-info">
+<h2>Como a calculadora funciona</h2>
+<ol>
+<li><b>Calorias basais.</b> O que o seu corpo gasta em repouso total, calculado a partir de sexo, idade, altura e peso com a <a href="https://doi.org/10.1093/ajcn/51.2.241" rel="noopener">equação de Mifflin-St Jeor</a>.</li>
+<li><b>Manutenção.</b> As calorias basais vezes o seu nível de atividade. Comendo isso, o seu peso fica igual.</li>
+<li><b>O seu déficit.</b> Ajustado ao seu peso e à sua idade: cerca de 0,4 a 0,75% do seu peso por semana. As calorias do dia nunca ficam abaixo de 1.200 para mulheres ou 1.500 para homens.</li>
+</ol>
+<h2>O que você recebe e a maioria das calculadoras não dá</h2>
+<ul>
+<li><b>A data da sua meta, já contando com a desaceleração.</b> Conforme você fica mais leve, gasta menos, e os últimos quilos demoram mais. A data já leva isso em conta.</li>
+<li><b>Sua meta de proteína:</b> 1,5 g por kg do seu peso-meta, para manter músculo e segurar a fome.</li>
+<li><b>Um cardápio de 7 dias no seu número,</b> com receitas e lista de compras, e um e-mail diário com o cardápio, se você quiser.</li>
+</ul>
+<h2>Um exemplo real</h2>
+<p>Criei o FitMe depois de perder 12 kg, de 94 para 82 kg, em cerca de três meses. Eu achava que caloria importava menos porque treinava, até perceber que passava oito horas por dia sentado na frente do computador. O que fez a balança mexer foi comer dentro de um número, pesar a comida por algumas semanas e andar 10 mil passos por dia. Em duas semanas a calça já servia melhor, e na quarta semana a diferença era clara.</p>
+<p>Foi cerca de 1 kg por semana, o máximo do 0,5 a 1 kg por semana que o <a href="https://www.nhs.uk/conditions/obesity/treatment/" rel="noopener">serviço de saúde britânico (NHS)</a> sugere. O ritmo recomendado do FitMe é um pouco mais leve, porque um ritmo que você consegue manter vale mais do que um rápido que você abandona.</p>
+<h2>Perguntas frequentes</h2>
+<h3>De quanto deve ser o meu déficit calórico?</h3>
+<p>O suficiente para perder cerca de 0,5 a 1 kg por semana, como sugerem o NHS e o NICE. O FitMe recomenda um ritmo para o seu peso e a sua idade, o que para muita gente significa comer cerca de 400 a 750 kcal por dia a menos do que a manutenção. Dá para escolher um ritmo mais lento ou mais rápido.</p>
+<h3>Calculadora de déficit calórico é precisa?</h3>
+<p>Toda fórmula é uma estimativa: duas pessoas do mesmo tamanho podem gastar algumas centenas de calorias a mais ou a menos por dia. Siga o seu número por 3 a 4 semanas e olhe a média, não uma pesagem só. Se nada mudou, refaça o cálculo com um nível de atividade menor.</p>
+<h3>Quanto tempo leva para perder 10 kg?</h3>
+<p>A 0,5 kg por semana, cerca de 20 semanas. A 1 kg por semana, cerca de 10. A perda desacelera um pouco conforme você fica mais leve, por isso a calculadora mostra a sua própria data.</p>
+<h3>Qual é o mínimo de calorias que devo comer?</h3>
+<p>O FitMe nunca coloca as suas calorias do dia abaixo de 1.200 para mulheres ou 1.500 para homens. Abaixo disso fica difícil comer proteína e nutrientes suficientes, e difícil manter.</p>
+<h3>Preciso contar calorias para sempre?</h3>
+<p>Não. Eu pesei a comida por algumas semanas, até saber como eram as minhas porções. Depois disso, um cardápio de refeições que eu repito fez quase todo o trabalho.</p>
+<p class="calc-src">Fontes: <a href="https://doi.org/10.1093/ajcn/51.2.241" rel="noopener">Mifflin et al. (1990), A new predictive equation for resting energy expenditure in healthy individuals, American Journal of Clinical Nutrition</a> · <a href="https://www.nhs.uk/conditions/obesity/treatment/" rel="noopener">NHS: tratamento da obesidade (em inglês)</a> · <a href="https://www.nice.org.uk/guidance/cg189/ifp/chapter/How-much-weight-should-you-lose" rel="noopener">NICE: quanto peso perder? (em inglês)</a></p>
+</div>
+  </section>
+
+  <!-- Step 1: About you (one tap moves on) -->
+  <section class="step narrow q" id="step-about" data-step="about" aria-labelledby="h-you" hidden>
+    <div class="q-head">
+      <h2 class="step-title" id="h-you" tabindex="-1">First, a little about you</h2>
+      <p class="step-intro">This helps us work out your calories accurately.</p>
+    </div>
+    <div class="choices" id="sex-cards" role="group" aria-labelledby="h-you">
+      <button type="button" class="choice" data-sex="f" aria-pressed="false"><span class="c-txt"><span class="c-t">Woman</span></span><svg class="c-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></button>
+      <button type="button" class="choice" data-sex="m" aria-pressed="false"><span class="c-txt"><span class="c-t">Man</span></span><svg class="c-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></button>
+    </div>
+    <select id="sex" hidden aria-hidden="true" tabindex="-1"><option value="f">Female</option><option value="m">Male</option></select>
+    <div class="step-nav">
+      <button type="button" class="btn ghost" data-go="start">Back</button>
+    </div>
+  </section>
+
+  <!-- Step 2: Your body -->
+  <section class="step narrow q" id="step-body" data-step="body" aria-labelledby="h-body" hidden>
+    <div class="q-head">
+      <h2 class="step-title" id="h-body" tabindex="-1">Your body today</h2>
+      <p class="step-intro">No judgement, just numbers to plan with.</p>
+    </div>
+    <div class="q-fields">
+      <label class="field"><span class="lbl">Age</span>
+        <span class="box"><input id="age" type="number" inputmode="numeric" min="18" max="90" step="1" placeholder="e.g. 34"><span class="unit">yrs</span><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
+      </label>
+      <label class="field"><span class="lbl">Height</span>
+        <span class="box"><input id="hcm" type="number" inputmode="numeric" min="120" max="230" step="1" placeholder="e.g. 175"><span class="unit">cm</span><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
+      </label>
+      <label class="field"><span class="lbl">Current weight</span>
+        <span class="box"><input id="w0" type="number" inputmode="decimal" step="0.1" placeholder="e.g. 88"><span class="unit" data-wu>kg</span><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
+      </label>
+    </div>
+    <div class="step-nav">
+      <button type="button" class="btn ghost" data-go="about">Back</button>
+      <button type="button" class="btn primary" data-go="goal" id="to-goal">Continue</button>
+    </div>
+  </section>
+
+  <!-- Step 3: Your goal -->
+  <section class="step narrow q" id="step-goal" data-step="goal" aria-labelledby="h-goal" hidden>
+    <div class="q-head">
+      <h2 class="step-title" id="h-goal" tabindex="-1">Where do you want to get to?</h2>
+      <p class="step-intro">Pick a goal that feels realistic. You can change it later.</p>
+    </div>
+    <div class="q-fields">
+      <label class="field"><span class="lbl">Goal weight</span>
+        <span class="box"><input id="goal-w" type="number" inputmode="decimal" step="0.1" placeholder="e.g. 78"><span class="unit" data-wu>kg</span><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
+      </label>
+      <div class="field-err" id="goal-err" role="alert" hidden>Your goal weight needs to be below your current weight.</div>
+      <p class="goal-est" id="goal-est" aria-live="polite" hidden></p>
+    </div>
+    <!-- Kept for the model: the deficit follows the recommended pace, the plan starts today. -->
+    <div hidden><input id="deficit" type="number" tabindex="-1" aria-hidden="true"><input id="start-date" type="date" tabindex="-1" aria-hidden="true"></div>
+    <div class="step-nav">
+      <button type="button" class="btn ghost" data-go="body">Back</button>
+      <button type="button" class="btn primary" data-go="day" id="to-day">Continue</button>
+    </div>
+  </section>
+
+  <!-- Step 4: Your day (one tap builds the plan) -->
+  <section class="step narrow q" id="step-day" data-step="day" aria-labelledby="h-day" hidden>
+    <div class="q-head">
+      <h2 class="step-title" id="h-day" tabindex="-1">What's a normal day like?</h2>
+      <p class="step-intro">Be honest, most of us sit more than we think.</p>
+    </div>
+    <div class="choices" id="act-cards" role="group" aria-labelledby="h-day">
+      <button type="button" class="choice" data-act="1.2" aria-pressed="false"><span class="c-txt"><span class="c-t">Mostly sitting</span><span class="c-s">Desk job, little exercise</span></span><svg class="c-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></button>
+      <button type="button" class="choice" data-act="1.375" aria-pressed="false"><span class="c-txt"><span class="c-t">Lightly active</span><span class="c-s">On my feet some of the day, or 1–3 workouts a week</span></span><svg class="c-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></button>
+      <button type="button" class="choice" data-act="1.55" aria-pressed="false"><span class="c-txt"><span class="c-t">Active most days</span><span class="c-s">Workouts 3–5 times a week</span></span><svg class="c-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></button>
+      <button type="button" class="choice" data-act="1.725" aria-pressed="false"><span class="c-txt"><span class="c-t">Very active</span><span class="c-s">Physical job or training almost every day</span></span><svg class="c-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></button>
+    </div>
+    <select id="act" hidden aria-hidden="true" tabindex="-1"><option value="1.2">Sedentary</option><option value="1.375">Light</option><option value="1.55">Moderate</option><option value="1.725">Very active</option><option value="1.9">Athlete</option></select>
+    <div class="step-nav">
+      <button type="button" class="btn ghost" data-go="goal">Back</button>
+    </div>
+  </section>
+
+  <!-- Step 3: Your plan -->
+  <section class="step narrow" id="step-plan" data-step="plan" aria-labelledby="h-plan" hidden>
+    <div class="summary" id="summary"></div>
+    <div class="plan-grid">
+      <div class="plan-main">
+        <section class="panel lead" aria-live="polite">
+          <h2 class="sr-only" id="h-plan" tabindex="-1">Your plan</h2>
+          <div class="eyebrow" id="eyebrow">Goal reached</div>
+          <div class="big" id="big">–</div>
+          <p class="finish-copy" id="finish-copy" hidden></p>
+          <div class="track" id="track" hidden></div>
+          <div class="today">
+            <div><span class="k">Eat about</span><span class="v" id="plan-kcal">–</span></div>
+            <div><span class="k">Protein</span><span class="v" id="plan-prot">–</span></div>
+          </div>
+          <p class="sub" id="sub"></p>
+          <div class="warn" id="warn" hidden><ul id="warn-list"></ul></div>
+        </section>
+
+      </div>
+        <details class="panel how">
+          <summary>How we calculated this</summary>
+          <div class="how-body">
+            <div class="stats">
+              <div class="stat"><span class="k">To lose</span><span class="v" id="s-lose"></span></div>
+              <div class="stat"><span class="k">Average per week</span><span class="v" id="s-rate"></span></div>
+              <div class="stat"><span class="k">BMI now → goal</span><span class="v" id="s-bmi"></span></div>
+              <div class="stat"><span class="k">Basal kcal → at goal</span><span class="v" id="s-maint"></span></div>
+            </div>
+            <div class="energy" aria-label="Daily energy breakdown at your current weight">
+              <div class="cell bmr"><span class="k">Basal (BMR)</span><span class="v" id="e-bmr"></span><span class="d">Just staying alive</span></div>
+              <div class="cell"><span class="k">Activity &amp; digestion</span><span class="v"><span class="op">+</span><span id="e-act"></span></span><span class="d" id="e-actd"></span></div>
+              <div class="cell"><span class="k">Maintenance</span><span class="v"><span class="op">=</span><span id="e-maint"></span></span><span class="d">Weight stays the same</span></div>
+              <div class="cell"><span class="k">Your deficit</span><span class="v"><span class="op">−</span><span id="e-def"></span></span><span class="d">Planned shortfall</span></div>
+              <div class="cell"><span class="k">You eat</span><span class="v"><span class="op">=</span><span id="e-int"></span></span><span class="d">Daily intake</span></div>
+            </div>
+            <p class="note">Basal calories (BMR) are what your body burns at complete rest, estimated from your sex, age, height and weight with the Mifflin-St Jeor equation. Maintenance is BMR times your activity level. You eat the same calories every day, so weight loss slows gently as your body gets lighter and burns less.</p>
+            <div class="ledger">
+              <h3 class="sub-h">Week by week</h3>
+              <div class="tablewrap">
+                <table>
+                  <thead><tr><th scope="col">Week</th><th scope="col">Date</th><th scope="col">Weight</th><th scope="col">Lost</th><th scope="col">Intake</th><th scope="col">Basal</th><th scope="col">Maintenance</th><th scope="col">BMI</th></tr></thead>
+                  <tbody id="rows"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </details>
+    </div>
+    <div class="step-nav">
+      <button type="button" class="btn ghost" data-go="day">Back</button>
+      <button type="button" class="btn primary" data-go="proteins">Choose my proteins</button>
+    </div>
+    <p class="foot">This is an estimate built from the figures you entered, not medical advice. It assumes about 7,700 kcal per kg of body weight (3,500 per lb) and recalculates maintenance every day as your weight falls. Real loss is rarely a straight line: water, glycogen and metabolic adaptation make weekly numbers bounce around, and long-term loss is usually a little slower than this model shows. Once the goal is reached the projection switches to maintenance. For very low intakes or medical conditions, plan with a doctor or registered dietitian.</p>
+  </section>
+
+  <!-- Step 4: Your proteins -->
+  <section class="step narrow" id="step-proteins" data-step="proteins" aria-labelledby="h-prot" hidden>
+    <div class="panel step-panel">
+      <h2 class="step-title" id="h-prot" tabindex="-1">Which proteins do you like?</h2>
+      <p class="step-intro">Every lunch and dinner is built around the proteins you pick. <span class="prot-hint" id="prot-hint">Pick 2 or more.</span></p>
+      <div class="prot-chips" role="group" aria-labelledby="h-prot">
+          <button type="button" data-prot="chicken" aria-pressed="true"><img class="prot-ic" src="/img/protein/chicken.webp" width="88" height="88" alt=""><span class="prot-lbl">Chicken</span></button>
+          <button type="button" data-prot="beef" aria-pressed="true"><img class="prot-ic" src="/img/protein/beef.webp" width="88" height="88" alt=""><span class="prot-lbl">Beef</span></button>
+          <button type="button" data-prot="pork" aria-pressed="false"><img class="prot-ic" src="/img/protein/pork.webp" width="88" height="88" alt=""><span class="prot-lbl">Pork</span></button>
+          <button type="button" data-prot="fish" aria-pressed="false"><img class="prot-ic" src="/img/protein/fish.webp" width="88" height="88" alt=""><span class="prot-lbl">Fish</span></button>
+          <button type="button" data-prot="eggs" aria-pressed="true"><img class="prot-ic" src="/img/protein/eggs.webp" width="88" height="88" alt=""><span class="prot-lbl">Eggs</span></button>
+          <button type="button" data-prot="tofu" aria-pressed="false"><img class="prot-ic" src="/img/protein/tofu.webp" width="88" height="88" alt=""><span class="prot-lbl">Tofu</span></button>
+          <button type="button" data-prot="beans" aria-pressed="false"><img class="prot-ic" src="/img/protein/beans.webp" width="88" height="88" alt=""><span class="prot-lbl">Beans</span></button>
+        </div>
+    </div>
+    <div class="step-nav">
+      <button type="button" class="btn ghost" data-go="plan">Back</button>
+      <button type="button" class="btn primary" data-go="meals">See my meal plan</button>
+    </div>
+  </section>
+
+  <!-- Step 5: Your meals -->
+  <section class="step" id="step-meals" data-step="meals" aria-labelledby="h-meals" hidden>
+    <div class="summary" id="summary-meals"></div>
+    <section class="panel" id="meal-plan">
+      <div class="meals-head">
+        <div>
+          <h2 id="h-meals" tabindex="-1">Your weekly meal plan</h2>
+          <p id="meals-sub"></p>
+        </div>
+      </div>
+      <div class="days-bar"><div class="days" role="group" aria-label="Day of the week" id="days"></div></div>
+      <div class="banner" id="sub-banner" hidden></div>
+      <div class="sub-box compact" data-box="meals-top">
+          <div class="when-known">
+            <h3>Update your daily emails</h3>
+            <p>Save these calories and proteins to your plan. Your next email uses them. <span class="sub-as">Logged in as <span class="sub-me"></span></span></p>
+          </div>
+          <div class="when-new">
+            <h3>Get these meals in your inbox at 7:00</h3>
+            <p>Free. Sized to your calories, with your shopping list every Saturday.</p>
+          </div>
+          <form class="sub-form" novalidate>
+            <div class="sub-row">
+              <label class="box"><input class="sub-email" type="email" autocomplete="email" placeholder="you@example.com" aria-label="Email address" required></label>
+              <button type="submit" class="sub-btn"><span class="when-new">Subscribe</span><span class="when-known">Update my plan</span></button>
+            </div>
+            <label class="hp" aria-hidden="true">Website <input class="sub-web" tabindex="-1" autocomplete="off"></label>
+            <label class="consent"><input type="checkbox" class="sub-consent"> <span>I agree to receive a daily meal-plan email from FitMe. We store your email, time zone and calorie settings to send it, and you can unsubscribe at any time. <a class="privacy-link" href="/privacy.html" target="_blank" rel="noopener">Privacy policy</a></span></label>
+            <label class="consent sub-measure" hidden><input type="checkbox" class="sub-ads"> <span>Optional: allow cookies that measure our ads. Same as accepting the cookie banner; you can change it anytime in Cookie settings.</span></label>
+            <div class="sub-msg" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      <div class="daytot" id="daytot"></div>
+      <div class="meal-grid" id="meal-grid"></div>
+      <div class="next-day"><button type="button" class="btn ghost" id="next-day"></button></div>
+      <div class="sub-box" data-box="meals-bottom">
+          <div class="when-known">
+            <h3>Update your daily emails</h3>
+            <p>Save these calories and proteins to your plan. Your next email uses them. <span class="sub-as">Logged in as <span class="sub-me"></span></span></p>
+          </div>
+          <div class="when-new">
+            <h3>Get each day's meals by email</h3>
+            <p>Every morning at 7:00 your time: four meals with ingredients and method, sized to <strong class="sub-kcal">your calories</strong>. Plus your shopping list for the week every Saturday.</p>
+          </div>
+          <form class="sub-form" novalidate>
+            <div class="sub-row">
+              <label class="box"><input class="sub-email" type="email" autocomplete="email" placeholder="you@example.com" aria-label="Email address" required></label>
+              <button type="submit" class="sub-btn"><span class="when-new">Subscribe</span><span class="when-known">Update my plan</span></button>
+            </div>
+            <label class="hp" aria-hidden="true">Website <input class="sub-web" tabindex="-1" autocomplete="off"></label>
+            <label class="consent"><input type="checkbox" class="sub-consent"> <span>I agree to receive a daily meal-plan email from FitMe. We store your email, time zone and calorie settings to send it, and you can unsubscribe at any time. <a class="privacy-link" href="/privacy.html" target="_blank" rel="noopener">Privacy policy</a></span></label>
+            <label class="consent sub-measure" hidden><input type="checkbox" class="sub-ads"> <span>Optional: allow cookies that measure our ads. Same as accepting the cookie banner; you can change it anytime in Cookie settings.</span></label>
+            <div class="sub-msg" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      <details class="shop">
+        <summary>Shopping list for the week <span id="shop-note"></span></summary>
+        <div class="shop-body" id="shop-body"></div>
+      </details>
+    </section>
+    <div class="step-nav">
+      <button type="button" class="btn ghost" data-go="proteins">Back</button>
+    </div>
+    <p class="foot">Meal plan nutrition is estimated from standard ingredient values; portions are rounded for real kitchens, so daily totals land near, not exactly on, your target. Check labels if you have allergies. Not medical advice.</p>
+  </section>
+</div>
+
+
+<script>window.FITME_PAGES = {"en":"/calorie-deficit-calculator/","pt":"/pt/calculadora-defice-calorico/","br":"/br/calculadora-deficit-calorico/"};</script>
+<script src="/meals.js"></script>
+<script src="/meals.pt.js"></script>
+<script src="/meals.br.js"></script>
+<script src="/i18n.js"></script>
+<script src="/email-check.js"></script>
+<script src="/track.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var I18N = globalThis.FITME_I18N, L = I18N.L, LANG = I18N.lang, applyLangGlobals = function () {};
+  // Logged-out visitors get the language of their browser: on the English page a pt-BR browser goes to /br/ and any other
+  // Portuguese browser to /pt/. A logged-in user's account language (fm_lang cookie, followed by track.js) always wins,
+  // and the language only changes when they pick one on /account/.
+  try {
+    var chosen = /(?:^|;\s*)fm_lang=(en|pt|br)\b/.test(document.cookie) ? 'account' : '', navLang = navigator.language || '';
+    if (LANG === 'en' && !chosen && /^pt\b/i.test(navLang) && location.protocol !== 'file:' && !/claude|artifact/.test(location.hostname)) {
+      location.replace(langPath(/^pt-br$/i.test(navLang) ? 'br' : 'pt') + location.hash); return;
+    }
+  } catch (e) {}
+  I18N.translateStatic(document.body);
+  document.documentElement.lang = L.htmlLang;
+  if (!window.FITME_PAGES) document.title = L.title; // calculator pages keep their own title
+  // A page built from this one (the calorie deficit calculator pages) lists its own language versions in FITME_PAGES.
+  function langPath(lang) { var P = window.FITME_PAGES; if (P && P[lang]) return P[lang]; return lang === 'pt' ? '/pt/' : lang === 'br' ? '/br/' : '/'; }
+  function pathLangOf(path) { return /^\/br(\/|$)/.test(path) ? 'br' : /^\/pt(\/|$)/.test(path) ? 'pt' : 'en'; }
+  function canPushPath() { return location.protocol !== 'file:' && !/claude|artifact/.test(location.hostname); }
+  function markLangSwitch() {
+    document.querySelectorAll('.lang-switch a').forEach(function (a) { a.setAttribute('aria-current', String(a.dataset.lang === LANG)); });
+    document.querySelectorAll('.site-links a').forEach(function (a) { var h = a.getAttribute('data-href-' + LANG); if (h) a.setAttribute('href', h); });
+  }
+  markLangSwitch();
+  function switchLang(lang, fromHistory) {
+    if (lang === LANG) return;
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function apply() {
+      L = I18N.setLang(lang); LANG = lang;
+      applyLangGlobals();
+      document.documentElement.lang = L.htmlLang;
+      if (!window.FITME_PAGES) document.title = L.title; // calculator pages keep their own title
+      markLangSwitch();
+      if (!fromHistory && canPushPath()) history.pushState({ lang: lang }, '', langPath(lang) + location.hash);
+      render();
+      requestAnimationFrame(function () { document.body.classList.remove('lang-fading'); });
+    }
+    if (reduce) apply(); else { document.body.classList.add('lang-fading'); setTimeout(apply, 140); }
+  }
+  window.addEventListener('popstate', function () {
+    var pathLang = pathLangOf(location.pathname);
+    if (pathLang !== LANG) switchLang(pathLang, true);
+  });
+  var LB = 0.45359237;
+  var KCAL_PER_KG = 7700;
+  var MAX_WEEKS = 104;
+
+  // Internal state is always metric.
+  var DEFAULTS = { units: 'metric', sex: 'f', age: 35, h: 168, w0: 82, goal: 72, act: '1.55', diet: 'all', prots: null, deficit: 500, pace: 1, mode: 'intake', day: 0, done: false, answered: false };
+  // pace: 0 slow, 1 recommended, 2 faster, -1 a deficit typed in Advanced settings. New visitors start on recommended.
+  var LIMITS = { age: [18, 90], h: [120, 230], w0: [35, 300], goal: [35, 300], deficit: [0, 1500] };
+  var state = Object.assign({}, DEFAULTS);
+
+  try {
+    var saved = JSON.parse(localStorage.getItem('deficit-horizon') || 'null');
+    if (saved && typeof saved === 'object') {
+      Object.keys(DEFAULTS).forEach(function (k) { if (k in saved && typeof saved[k] === typeof DEFAULTS[k]) state[k] = saved[k]; });
+      if (!('pace' in saved)) state.pace = -2; // saved before paces existed: keep their deficit, match it to a pace on first render
+    }
+  } catch (e) {}
+
+  state.mode = 'intake';
+  state.units = 'metric'; // imperial was removed from the steps
+
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  function num(id, fallback) { var v = parseFloat($(id).value); return Number.isFinite(v) ? v : fallback; }
+  var imp = function () { return state.units === 'imperial'; };
+
+  function todayISO() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  // ---- Inputs <-> state ----
+  function writeInputs() {
+    $('sex').value = state.sex;
+    $('age').value = state.age;
+    $('act').value = state.act;
+    $('deficit').value = state.deficit;
+    // New visitors start with empty fields (each fills in and gets its tick); returning visitors see their numbers.
+    var known = state.done || state.answered;
+    $('age').value = known ? state.age : '';
+    $('hcm').value = known ? Math.round(state.h) : '';
+    $('w0').value = known ? +state.w0.toFixed(1) : '';
+    $('goal-w').value = known ? +state.goal.toFixed(1) : '';
+    markChoices();
+  }
+
+  function readInputs() {
+    state.sex = $('sex').value;
+    state.act = $('act').value;
+    state.age = Math.round(clamp(num('age', DEFAULTS.age), LIMITS.age[0], LIMITS.age[1]));
+    state.deficit = clamp(num('deficit', DEFAULTS.deficit), LIMITS.deficit[0], LIMITS.deficit[1]);
+    var f = imp() ? LB : 1;
+    var h = num('hcm', DEFAULTS.h);
+    state.h = clamp(h, LIMITS.h[0], LIMITS.h[1]);
+    state.w0 = clamp(num('w0', DEFAULTS.w0 / f) * f, LIMITS.w0[0], LIMITS.w0[1]);
+    state.goal = clamp(num('goal-w', DEFAULTS.goal / f) * f, LIMITS.goal[0], LIMITS.goal[1]);
+  }
+
+  // ---- Model ----
+  function bmr(s, w) { return 10 * w + 6.25 * s.h - 5 * s.age + (s.sex === 'm' ? 5 : -161); }
+  function tdee(s, w) { return bmr(s, w) * parseFloat(s.act); }
+
+  // Day-by-day simulation. "intake" mode eats the same calories every day (the deficit shrinks as
+  // maintenance drops); "deficit" mode lowers intake to keep the deficit constant. Holds at goal once reached.
+  // The finish line: a line of copy plus the route from today to the goal, with up to two milestones.
+  var trackPlayed = false, countPending = false;
+  var TICK_PATH = 'M14 30 C88 30 105 118 179 118 L328 38';
+  function renderFinish(s, base, sd) {
+    var reach = base.reach;
+    $('finish-copy').innerHTML = L.finishLine(wtShort(s.goal) + ' ' + wu(), weeksText(reach));
+    var html = '<svg class="tp" viewBox="0 0 342 136" aria-hidden="true"><path class="tp-bg" d="' + TICK_PATH + '"/><path class="tp-line" d="' + TICK_PATH + '"/>' +
+      '<circle class="tp-start" cx="14" cy="30" r="7"/><circle class="tp-end" cx="328" cy="38" r="10"/></svg>' +
+      '<div class="tp-labs"><span class="tp-a"><b>' + L.today + '</b>' + wtShort(s.w0) + ' ' + wu() + '</span>' +
+      '<span class="tp-b"><b>' + wtShort(s.goal) + ' ' + wu() + '</b>' + dfShort.format(addDays(sd, reach)) + '</span></div>';
+    var t = $('track'); t.innerHTML = html;
+    t.setAttribute('role', 'img');
+    t.setAttribute('aria-label', L.trackAria(wtShort(s.w0) + ' ' + wu(), wtShort(s.goal) + ' ' + wu(), dfLong.format(addDays(sd, reach))));
+    if (!trackPlayed && current === 'plan') { trackPlayed = true; countPending = true; t.classList.remove('anim'); void t.offsetWidth; t.classList.add('anim'); }
+  }
+  function simulate(s, deficit) {
+    var w = s.w0, fixedIntake = tdee(s, s.w0) - deficit;
+    var reach = null, minIntake = Infinity, maxPct = 0, weekStart = w;
+    var weeks = [{ wk: 0, w: w, intake: s.mode === 'intake' ? fixedIntake : tdee(s, w) - deficit, maint: tdee(s, w), bmr: bmr(s, w) }];
+    var intake;
+    for (var d = 1; d <= MAX_WEEKS * 7; d++) {
+      var t = tdee(s, w);
+      if (reach !== null) intake = t;
+      else {
+        intake = s.mode === 'intake' ? fixedIntake : t - deficit;
+        if (intake < minIntake) minIntake = intake;
+      }
+      w += (intake - t) / KCAL_PER_KG;
+      if (reach === null && w <= s.goal) { w = s.goal; reach = d; }
+      if (d % 7 === 0) {
+        var pct = (weekStart - w) / weekStart;
+        if (pct > maxPct) maxPct = pct;
+        weekStart = w;
+        weeks.push({ wk: d / 7, w: w, intake: intake, maint: tdee(s, w), bmr: bmr(s, w) });
+      }
+    }
+    return { weeks: weeks, reach: reach, minIntake: minIntake, maxPct: maxPct, startIntake: weeks[0].intake };
+  }
+
+  // ---- Formatting ----
+  var nf0 = new Intl.NumberFormat(L.locale, { maximumFractionDigits: 0 });
+  var nf1 = new Intl.NumberFormat(L.locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  function wu() { return imp() ? 'lb' : 'kg'; }
+  function wt(kg) { return nf1.format(imp() ? kg / LB : kg) + ' ' + wu(); }
+  function wtShort(kg) { return nf0.format(imp() ? kg / LB : kg); }
+  function kcal(v) { return nf0.format(Math.round(v / 10) * 10) + ' kcal'; }
+  function bmi(s, w) { var m = s.h / 100; return w / (m * m); }
+  function startDate() {
+    var v = $('start-date').value || todayISO();
+    var p = v.split('-');
+    return new Date(+p[0], +p[1] - 1, +p[2]);
+  }
+  function addDays(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
+  var dfLong = new Intl.DateTimeFormat(L.locale, { day: 'numeric', month: LANG === 'en' ? 'short' : 'long', year: 'numeric' });
+  var dfShort = new Intl.DateTimeFormat(L.locale, { day: 'numeric', month: 'short' });
+  function weeksText(days) { return L.weeks(Math.ceil(days / 7)); }
+  function reachText(sim, sd) { return sim.reach ? dfLong.format(addDays(sd, sim.reach)) + ' (' + weeksText(sim.reach) + ')' : L.notWithin; }
+
+  function niceTicks(lo, hi) {
+    var span = Math.max(hi - lo, 1);
+    var raw = span / 5;
+    var mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    var norm = raw / mag;
+    var step = (norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 5 ? 5 : 10) * mag;
+    return { step: step, lo: Math.floor(lo / step) * step, hi: Math.ceil(hi / step) * step };
+  }
+
+  // ---- Render ----
+  // Keep the deficit in step with the chosen pace (it moves with age, weight and activity).
+  function applyPace() {
+    var def = suggestions(state).def;
+    if (state.pace === -2) {
+      state.pace = -1;
+      for (var i = 0; i < def.length; i++) if (Math.abs(def[i].v - state.deficit) < 0.5) state.pace = i;
+    }
+    if (state.pace >= 0 && def[state.pace]) { state.deficit = def[state.pace].v; $('deficit').value = state.deficit; }
+  }
+  function render() {
+    readInputs();
+    applyPace();
+    var s = Object.assign({}, state);
+    var sd = startDate();
+
+    document.querySelectorAll('[data-wu]').forEach(function (el) { el.textContent = wu(); });
+
+    renderSummary(s);
+    renderQuestions(s);
+    var maint0 = tdee(s, s.w0);
+    var bmr0 = bmr(s, s.w0);
+    var ACT_NAMES = L.actNames;
+    $('e-bmr').textContent = kcal(bmr0);
+    $('e-act').textContent = kcal(maint0 - bmr0);
+    $('e-actd').textContent = (ACT_NAMES[s.act] || '') + ' × ' + s.act;
+    $('e-maint').textContent = kcal(maint0);
+    $('e-def').textContent = kcal(s.deficit);
+    $('e-int').textContent = s.goal < s.w0 ? kcal(maint0 - s.deficit) : '–';
+    var warns = [];
+
+    if (s.goal >= s.w0) {
+      $('eyebrow').textContent = L.checkGoal;
+      $('big').textContent = '–';
+      $('sub').innerHTML = L.setGoalBelow(kcal(maint0));
+      ['s-lose', 's-rate', 's-bmi'].forEach(function (id) { $(id).textContent = '–'; });
+      $('s-maint').textContent = kcal(bmr0);
+      $('warn').hidden = true;
+      $('rows').innerHTML = '';
+      renderMeals(s, maint0);
+      save();
+      return;
+    }
+
+    var base = simulate(s, s.deficit);
+    var reachWk = base.reach ? Math.ceil(base.reach / 7) : MAX_WEEKS;
+    var H = base.reach ? Math.min(MAX_WEEKS, Math.max(6, Math.ceil(reachWk * 1.15) + 2)) : MAX_WEEKS;
+
+    if (base.reach) {
+      $('eyebrow').textContent = L.reachIn(wt(s.goal), weeksText(base.reach));
+      $('big').textContent = dfLong.format(addDays(sd, base.reach));
+      renderFinish(s, base, sd);
+    } else {
+      $('finish-copy').hidden = true; $('track').hidden = true;
+      var endW = base.weeks[MAX_WEEKS].w;
+      $('eyebrow').textContent = L.notReached;
+      $('big').textContent = wt(endW);
+    }
+
+    var lines = L.maintMinus(kcal(maint0), nf0.format(s.deficit));
+    if (!base.reach) {
+      lines += L.levelsOff;
+    }
+    $('sub').innerHTML = lines;
+
+    var floorK = s.sex === 'm' ? 1500 : 1200;
+    $('plan-kcal').textContent = kcal(Math.max(base.startIntake, floorK)) + L.aDay;
+    $('plan-prot').textContent = M.proteinTarget(s.goal) + ' g' + L.aDay;
+    if (countPending) {
+      countPending = false;
+      countUp([[$('plan-kcal'), Math.max(base.startIntake, floorK), function (v) { return kcal(v) + L.aDay; }],
+        [$('plan-prot'), M.proteinTarget(s.goal), function (v) { return Math.round(v) + ' g' + L.aDay; }]]);
+    }
+    var toLose = s.w0 - s.goal;
+    $('s-lose').textContent = wt(toLose);
+    $('s-rate').textContent = base.reach ? wt(toLose / (base.reach / 7)) : wt((s.w0 - base.weeks[MAX_WEEKS].w) / MAX_WEEKS);
+    $('s-bmi').textContent = nf1.format(bmi(s, s.w0)) + ' → ' + nf1.format(bmi(s, s.goal));
+    $('s-maint').textContent = kcal(bmr(s, s.w0)).replace(' kcal', '') + ' → ' + kcal(bmr(s, s.goal)).replace(' kcal', '');
+
+    // Safety checks
+    var floor = s.sex === 'm' ? 1500 : 1200;
+    if (base.minIntake < floor) warns.push(L.warnFloor(kcal(base.minIntake), nf0.format(floor)));
+    if (base.minIntake < bmr0 * 0.98 && base.minIntake >= floor) warns.push(L.warnBmr(kcal(base.minIntake), kcal(bmr0)));
+    if (base.maxPct > 0.01) warns.push(L.warnFast(nf1.format(base.maxPct * 100)));
+    if (bmi(s, s.goal) < 18.5) warns.push(L.warnBmi(nf1.format(bmi(s, s.goal))));
+    $('warn-list').innerHTML = warns.map(function (w) { return '<li>' + w + '</li>'; }).join('');
+    $('warn').hidden = warns.length === 0;
+    // Only celebrate plans we're not warning about.
+    var party = !!base.reach && warns.length === 0;
+    document.querySelector('.lead').classList.toggle('celebrate', party);
+    if (base.reach) $('eyebrow').textContent = party ? L.finishEyebrow : L.reachIn(wt(s.goal), weeksText(base.reach));
+    $('finish-copy').hidden = !party; $('track').hidden = !party;
+
+    // Ledger
+    var rows = [], last = base.reach ? reachWk : MAX_WEEKS;
+    for (var i = 1; i <= last; i++) {
+      var p = base.weeks[i];
+      var isGoal = base.reach && i === reachWk;
+      rows.push('<tr' + (isGoal ? ' class="goal"' : '') + '><td>' + i + '</td><td>' + dfShort.format(addDays(sd, i * 7)) + '</td><td>' + wt(p.w) + '</td><td>' + wt(s.w0 - p.w) + '</td><td>' + kcal(isGoal ? base.weeks[i - 1].intake : p.intake) + '</td><td>' + kcal(p.bmr) + '</td><td>' + kcal(p.maint) + '</td><td>' + nf1.format(bmi(s, p.w)) + '</td></tr>');
+    }
+    $('rows').innerHTML = rows.join('');
+
+    renderMeals(s, Math.max(base.startIntake, s.sex === 'm' ? 1500 : 1200));
+    save();
+  }
+
+  // ---- Summary bar (plan + meals) ----
+  var ACT_SHORT = L.actShort;
+  function paceName(s) {
+    var sg = suggestions(s), names = L.paceNames;
+    if (s.pace >= 0 && names[s.pace]) return names[s.pace];
+    return L.customDeficit(nf0.format(s.deficit));
+  }
+  function renderSummary(s) {
+    var html = '<span class="chip-s">' + wtShort(s.w0) + ' → ' + wtShort(s.goal) + ' ' + wu() + '</span>' +
+      '<span class="chip-s">' + (ACT_SHORT[s.act] || '') + '</span>' +
+      '<span class="chip-s">' + paceName(s) + '</span>' +
+      '<a href="#about">' + L.editDetails + '</a>';
+    $('summary').innerHTML = html;
+    $('summary-meals').innerHTML = html.replace('<a href="#about">', '<a href="#proteins">' + L.changeProteins + '</a><a href="#about">');
+  }
+
+  // ---- Suggestions ----
+  function round25(v) { return Math.round(v / 25) * 25; }
+  function suggestions(s) {
+    var bands = s.age < 30 ? [0.5, 0.75, 1.0] : s.age < 50 ? [0.4, 0.6, 0.85] : s.age < 65 ? [0.35, 0.5, 0.7] : [0.25, 0.4, 0.55];
+    var maint = tdee(s, s.w0), floor = s.sex === 'm' ? 1500 : 1200;
+    var cap = Math.max(100, Math.min(maint * 0.3, maint - floor));
+    var names = L.chipNames;
+    var def = bands.map(function (pct, i) {
+      var d = round25(clamp(s.w0 * pct / 100 * KCAL_PER_KG / 7, 100, cap));
+      return { t: names[i], v: d, p: '≈ ' + wt(d * 7 / KCAL_PER_KG) + L.perWk };
+    });
+    def[1].rec = true;
+    return { def: def, band: bands[1] };
+  }
+  function chipsHTML(list, current, prefix) {
+    return list.map(function (c) {
+      return '<button type="button" class="chip' + (c.rec ? ' rec' : '') + '" data-v="' + c.v + '" aria-pressed="' + (Math.abs(current - c.v) < 0.5) + '">' +
+        '<span class="t">' + c.t + '</span><span class="n">' + prefix + nf0.format(c.v) + '</span><span class="p">' + c.p + '</span></button>';
+    }).join('');
+  }
+  // ---- Meal plan ----
+  var subState = null;
+  var M = globalThis.FITME_MEALS;
+  var DB = M.DB, RECIPES = M.RECIPES, DAY_NAMES = M.DAY_NAMES, frac = M.frac, buildDay = M.buildDay;
+  var DAYS = L.daysShort, DAY_NAMES_EN = M.DAY_NAMES;
+  if (LANG !== 'en') DAY_NAMES = (LANG === 'br' ? globalThis.FITME_MEALS_BR : globalThis.FITME_MEALS_PT).days;
+  function amountText(l) { return M.amountText(l, imp(), LANG); }
+  function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function renderMeals(s, T) {
+    var day = clamp(state.day | 0, 0, 6);
+    $('next-day').textContent = L.nextDay(DAY_NAMES[(day + 1) % 7]);
+    $('days').innerHTML = DAYS.map(function (d, i) { return '<button type="button" data-d="' + i + '" aria-pressed="' + (i === day) + '" aria-label="' + DAY_NAMES[i] + '">' + d + '</button>'; }).join('');
+    var protTarget = M.proteinTarget(s.goal);
+    $('meals-sub').innerHTML = L.mealsSub(kcal(T)) +
+      L.protGoal(protTarget, nf1.format(M.PROTEIN_PER_KG));
+    var meals = buildDay(day, T, protTarget, LANG, prefs());
+    var tot = M.dayTotals(meals);
+    $('daytot').innerHTML =
+      '<div><span class="k">kcal</span><span class="v">' + nf0.format(Math.round(tot.k / 10) * 10) + '<small>/' + nf0.format(Math.round(T / 10) * 10) + '</small></span></div>' +
+      '<div><span class="k">' + L.protein + '</span><span class="v">' + Math.round(tot.p) + ' g<small>/' + protTarget + '</small></span></div>' +
+      '<div><span class="k">' + L.carbs + '</span><span class="v">' + Math.round(tot.c) + ' g</span></div>' +
+      '<div><span class="k">' + L.fat + '</span><span class="v">' + Math.round(tot.f) + ' g</span></div>';
+    $('meal-grid').innerHTML = meals.map(function (m) {
+      var ing = m.lines.map(function (l) {
+        if (l[0] === '~') return '<li class="x"><span class="q"></span><span>' + esc(l[1]) + '</span></li>';
+        var a = amountText(l);
+        return '<li><span class="q">' + esc(a.q) + '</span><span>' + esc(a.n) + '</span></li>';
+      }).join('');
+      var steps = m.rec.steps.map(function (st) { return '<li>' + esc(st) + '</li>'; }).join('');
+      var img = m.rec.img ? '<img class="meal-img" src="/img/meals/' + m.rec.img + '-720.webp" srcset="/img/meals/' + m.rec.img + '-720.webp 720w, /img/meals/' + m.rec.img + '-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 560px" width="1200" height="750" loading="lazy" decoding="async" alt="' + esc(m.rec.name) + '">' : '';
+      return '<article class="meal">' + img + '<div class="meal-body"><div class="meal-top"><span class="slot">' + m.slot.label + '</span><span class="time">' + m.rec.time + '</span></div>' +
+        '<h3>' + esc(m.rec.name) + '</h3>' +
+        '<div class="macros"><span class="kc">' + kcal(m.n.k) + '</span><span>' + L.macro[0] + ' ' + Math.round(m.n.p) + ' g</span><span>' + L.macro[1] + ' ' + Math.round(m.n.c) + ' g</span><span>' + L.macro[2] + ' ' + Math.round(m.n.f) + ' g</span></div>' +
+        '<details class="meal-more"><summary>' + L.ingMethod + '</summary><div class="meal-more-body">' +
+        '<div><h4>' + L.ingredients + '</h4><ul class="ing">' + ing + '</ul></div>' +
+        '<div><h4>' + L.method + '</h4><ol>' + steps + '</ol></div></div></details></div></article>';
+    }).join('');
+    renderShop(T, protTarget);
+    subState = { intake: Math.round(T), prot: protTarget, units: state.units, lang: LANG, diet: state.diet };
+    var pp = prefs(); document.querySelectorAll('.prot-chips [data-prot]').forEach(function (b) { if (!b.disabled) b.setAttribute('aria-pressed', String(pp.indexOf(b.dataset.prot) >= 0)); });
+    document.querySelectorAll('.sub-kcal').forEach(function (el) { el.textContent = kcal(T) + L.aDay; });
+    syncSaved();
+  }
+  // Logged-in users: the "Update your daily emails" box only shows when the plan on screen differs from the saved one
+  // (calories, protein target, protein picks or units). savedPlan comes from /api/me and is refreshed after an update.
+  var savedPlan = null;
+  function planKey(p) {
+    var prots = Array.isArray(p.prots) && p.prots.length ? p.prots : (p.diet === 'veg' ? ['eggs', 'tofu', 'beans'] : ['chicken', 'beef', 'eggs']);
+    return [Math.round(p.intake), Math.round(p.prot), p.units || 'metric', prots.slice().sort().join(',')].join('|');
+  }
+  function syncSaved() {
+    if (!savedPlan || !subState) return;
+    var same = planKey(savedPlan) === planKey({ intake: subState.intake, prot: subState.prot, units: subState.units, prots: prefs() });
+    document.querySelectorAll('.sub-box.known').forEach(function (box) {
+      // Keep a box that is showing its "Done" message until the plan changes again.
+      if (same && box.classList.contains('just-saved')) return;
+      box.classList.remove('just-saved');
+      box.classList.toggle('same', same);
+    });
+  }
+  function renderShop(T, P) {
+    var list = M.shoppingList(T, P, LANG, imp(), prefs());
+    var html = list.groups.map(function (g) {
+      return '<div><h4>' + esc(g.aisle) + '</h4><ul>' + g.items.map(function (it) { return '<li><span>' + esc(it.n) + '</span><span class="q">' + esc(it.q) + '</span></li>'; }).join('') + '</ul></div>';
+    }).join('');
+    html += '<div><h4>' + L.extrasHead + '</h4><ul><li><span style="color:var(--muted);font-size:13px">' + esc(list.extras) + '</span></li></ul></div>';
+    $('shop-body').innerHTML = html;
+    $('shop-note').textContent = L.shopNote;
+  }
+
+  function save() { try { localStorage.setItem('deficit-horizon', JSON.stringify(state)); } catch (e) {} }
+
+  // ---- Wire up ----
+  $('start-date').value = todayISO();
+  writeInputs();
+  ['age', 'hcm', 'w0', 'goal-w', 'start-date'].forEach(function (id) { $(id).addEventListener('input', render); });
+  $('deficit').addEventListener('input', function () { state.pace = -1; render(); });
+  ['sex', 'act'].forEach(function (id) { $(id).addEventListener('change', render); });
+  // Protein picks: at least 2. Older saved states only have diet ('all' | 'veg'), which maps to a default set.
+  function prefs() { return Array.isArray(state.prots) && state.prots.length ? state.prots : (state.diet === 'veg' ? ['eggs', 'tofu', 'beans'] : ['chicken', 'beef', 'eggs']); }
+  document.querySelector('.prot-chips').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-prot]'); if (!b || b.disabled) return;
+    var p = prefs().slice(), k = b.dataset.prot, at = p.indexOf(k), hint = $('prot-hint');
+    if (at >= 0) {
+      if (p.length <= 2) { hint.classList.remove('warn'); void hint.offsetWidth; hint.classList.add('warn'); return; }
+      p.splice(at, 1);
+    } else p.push(k);
+    hint.classList.remove('warn');
+    state.prots = p; state.diet = p.some(function (x) { return x === 'chicken' || x === 'beef' || x === 'pork' || x === 'fish'; }) ? 'all' : 'veg';
+    save(); render();
+  });
+
+
+  // ---- Daily email sign-up ----
+  var MSG = L.msg;
+  // Re-point everything that was read from the language table at load time.
+  applyLangGlobals = function () {
+    nf0 = new Intl.NumberFormat(L.locale, { maximumFractionDigits: 0 });
+    nf1 = new Intl.NumberFormat(L.locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    dfLong = new Intl.DateTimeFormat(L.locale, { day: 'numeric', month: LANG === 'en' ? 'short' : 'long', year: 'numeric' });
+    dfShort = new Intl.DateTimeFormat(L.locale, { day: 'numeric', month: 'short' });
+    ACT_SHORT = L.actShort; DAYS = L.daysShort; MSG = L.msg;
+    DAY_NAMES = LANG === 'en' ? DAY_NAMES_EN : (LANG === 'br' ? globalThis.FITME_MEALS_BR : globalThis.FITME_MEALS_PT).days;
+    document.querySelectorAll('.sub-msg').forEach(function (el) { el.textContent = ''; el.className = 'sub-msg'; });
+    var b = $('sub-banner'); if (b && !b.hidden) b.hidden = true;
+  };
+  // Optional measurement box: only for visitors who haven't answered the cookie banner yet.
+  function syncMeasure() {
+    var show = !!(window.FITME_TRACK && FITME_TRACK.undecided && FITME_TRACK.undecided());
+    document.querySelectorAll('.sub-measure').forEach(function (l) { l.hidden = !show; if (!show) l.querySelector('input').checked = false; });
+  }
+  syncMeasure();
+  window.addEventListener('fitme-consent', syncMeasure);
+  // Which ad link brought the visitor (utm_* labels in the URL, kept with the subscription; no cookie, no Meta id),
+  // the page they signed up on (homepage or a calculator page) and the site that sent them there (e.g. www.google.com).
+  var refHost = (function () { try { var h = document.referrer ? new URL(document.referrer).hostname : ''; return h && h !== location.hostname ? h : ''; } catch (e) { return ''; } })();
+  function adSource() {
+    var u = new URLSearchParams(location.search), out = { page: location.pathname.slice(0, 100) };
+    ['source', 'medium', 'campaign', 'content', 'term'].forEach(function (k) { var v = u.get('utm_' + k); if (v) out[k] = v.slice(0, 100); });
+    if (refHost) out.ref = refHost.slice(0, 100);
+    return out;
+  }
+  // Logged in and already confirmed: fill in their email and hide the consent box (they agreed once already).
+  fetch('/api/me', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (me) {
+    if (!me || !me.ok || me.status !== 'active') return;
+    document.querySelectorAll('.sub-form').forEach(function (form) {
+      form.dataset.known = '1'; form.dataset.email = me.email;
+      var box = form.closest('.sub-box'); if (box) { box.classList.add('known'); box.querySelectorAll('.sub-me').forEach(function (m) { m.textContent = me.email; }); }
+      var e = form.querySelector('.sub-email'); if (e) e.value = me.email;
+      var c = form.querySelector('.sub-consent'); if (c) c.closest('label').hidden = true;
+    });
+    if (me.plan) { savedPlan = me.plan; syncSaved(); }
+  }).catch(function () {});
+  document.querySelectorAll('.sub-form').forEach(function (form) {
+    var q = function (c) { return form.querySelector(c); };
+    function subMsg(text, kind) { var el = q('.sub-msg'); el.textContent = text; el.className = 'sub-msg' + (kind ? ' ' + kind : ''); }
+    // Probable email typo (missing @, gmial.com, mail.com, .comi…): ask "Did you mean …?" with fix / keep buttons.
+    var CHECK = window.FITME_EMAIL_CHECK;
+    function typoFor(email) { return CHECK && form.dataset.keep !== email ? CHECK.suggest(email) : null; }
+    function submitNow() { if (form.requestSubmit) form.requestSubmit(); else q('.sub-btn').click(); }
+    function askFix(typed, sug) {
+      var el = q('.sub-msg'); el.className = 'sub-msg fix'; el.textContent = '';
+      var parts = MSG.didYouMean.split('{email}'), qs = document.createElement('span'), b = document.createElement('strong');
+      qs.className = 'fix-q'; b.textContent = sug; qs.append(parts[0], b, parts[1] || '');
+      var btns = document.createElement('span'); btns.className = 'fix-btns';
+      var yes = document.createElement('button'); yes.type = 'button'; yes.className = 'fix-yes'; yes.textContent = MSG.fixYes;
+      var no = document.createElement('button'); no.type = 'button'; no.className = 'fix-no'; no.textContent = MSG.fixNo;
+      yes.addEventListener('click', function () { q('.sub-email').value = sug; subMsg(''); if (q('.sub-consent').checked) submitNow(); else q('.sub-consent').focus(); });
+      no.addEventListener('click', function () { form.dataset.keep = typed; subMsg(''); if (q('.sub-consent').checked) submitNow(); });
+      btns.append(yes, no); el.append(qs, btns);
+    }
+    q('.sub-email').addEventListener('blur', function () {
+      var v = this.value.trim(), sug = v && typoFor(v);
+      if (sug) askFix(v, sug);
+      else if (q('.sub-msg').classList.contains('fix')) subMsg('');
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = q('.sub-email').value.trim();
+      var sug = typoFor(email);
+      if (sug) { askFix(email, sug); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { subMsg(MSG.invalid_email, 'err'); q('.sub-email').focus(); return; }
+      // The consent box is only needed the first time: the server asks for it (consent_required) if this address hasn't confirmed before.
+      var tz = 'Europe/Lisbon';
+      try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || tz; } catch (err) {}
+      if (window.FITME_TRACK && q('.sub-ads') && q('.sub-ads').checked) FITME_TRACK.grantFromForm();
+      var meta = window.FITME_TRACK ? FITME_TRACK.leadContext() : null;
+      var box = form.closest('.sub-box'); if (meta && box) meta.placement = box.getAttribute('data-box');
+      var payload = { email: email, consent: q('.sub-consent').checked, website: q('.sub-web').value, tz: tz, intake: subState ? subState.intake : 0, prot: subState ? subState.prot : 0, units: state.units, lang: LANG, diet: state.diet, prots: prefs(), meta: meta, src: adSource(), typoOk: form.dataset.keep === email };
+      q('.sub-btn').disabled = true; subMsg(MSG.sending);
+      fetch('/api/subscribe', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+        .then(function (res) { return res.json().catch(function () { return { ok: false, error: res.status === 429 ? 'rate' : 'unknown' }; }); })
+        .then(function (data) {
+          if (data && data.ok) { subMsg(data.applied ? (form.dataset.known ? MSG.updated : MSG.applied) : MSG.ok, 'ok'); form.reset(); if (form.dataset.email) q('.sub-email').value = form.dataset.email; if (window.FITME_TRACK && data.lead) FITME_TRACK.leadDone(meta);
+            // A logged-in update is saved at once: remember it, so the boxes hide once the "Done" message has been seen.
+            if (form.dataset.known && data.applied) { savedPlan = { intake: payload.intake, prot: payload.prot, units: payload.units, prots: payload.prots, diet: payload.diet }; document.querySelectorAll('.sub-box.known').forEach(function (b) { b.classList.add('just-saved'); }); }
+          }
+          else if (data && data.error === 'typo' && data.suggest) askFix(email, data.suggest);
+          else subMsg(data && data.error === 'rate' ? MSG.rate : (MSG[data && data.error] || MSG.error), 'err');
+        })
+        .catch(function () { subMsg(MSG.preview, 'err'); })
+        .then(function () { q('.sub-btn').disabled = false; });
+    });
+  });
+  // ---- Question steps (about, body, goal, day) ----
+  function reduced() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  function rawNum(id) { var v = parseFloat($(id).value); return Number.isFinite(v) ? v : NaN; }
+  function ageOk() { var a = rawNum('age'); return a >= LIMITS.age[0] && a <= LIMITS.age[1]; }
+  function heightOk() { var h = rawNum('hcm'); return h >= LIMITS.h[0] && h <= LIMITS.h[1]; }
+  function weightOk() { var w = rawNum('w0'); return w >= LIMITS.w0[0] && w <= LIMITS.w0[1]; }
+  function bodyOk() { return ageOk() && heightOk() && weightOk(); }
+  function goalOk() { var g = rawNum('goal-w'); return weightOk() && g >= LIMITS.goal[0] && g < rawNum('w0'); }
+  function setValid(id, ok) { $(id).closest('.box').classList.toggle('valid', ok); }
+  function setReady(btn, ok) { btn.disabled = !ok; btn.classList.toggle('ready', ok); }
+  // A card shows as picked once the questions have been answered (returning visitors), or right after the tap.
+  function markChoices() {
+    var known = state.done || state.answered;
+    document.querySelectorAll('#sex-cards .choice').forEach(function (b) { b.setAttribute('aria-pressed', String(known && b.dataset.sex === state.sex)); });
+    document.querySelectorAll('#act-cards .choice').forEach(function (b) { b.setAttribute('aria-pressed', String(known && b.dataset.act === state.act)); });
+  }
+  function renderQuestions(s) {
+    setValid('age', ageOk()); setValid('hcm', heightOk()); setValid('w0', weightOk()); setValid('goal-w', goalOk());
+    setReady($('to-goal'), bodyOk()); setReady($('to-day'), goalOk());
+    $('goal-err').hidden = !($('goal-w').value !== '' && weightOk() && rawNum('goal-w') >= rawNum('w0'));
+    var est = $('goal-est'), sim = goalOk() ? simulate(s, s.deficit) : null;
+    if (sim && sim.reach) {
+      var lose = s.w0 - s.goal, l = Math.abs(lose - Math.round(lose)) < 0.05 ? nf0.format(lose) : nf1.format(lose);
+      est.innerHTML = L.goalEst(l + ' ' + wu(), weeksText(sim.reach));
+      est.hidden = false;
+    } else est.hidden = true;
+  }
+  // One tap on a card picks it and moves on, after a short beat so the press and tick are seen.
+  var picking = false;
+  function pickCard(group, b, key, val, next) {
+    if (picking) return;
+    picking = true;
+    $(key).value = val;
+    document.querySelectorAll('#' + group + ' .choice').forEach(function (c) { c.setAttribute('aria-pressed', String(c === b)); });
+    render();
+    setTimeout(function () { picking = false; go(next); }, reduced() ? 0 : 340);
+  }
+  $('sex-cards').addEventListener('click', function (e) { var b = e.target.closest('.choice'); if (b) pickCard('sex-cards', b, 'sex', b.dataset.sex, 'body'); });
+  $('act-cards').addEventListener('click', function (e) { var b = e.target.closest('.choice'); if (b) pickCard('act-cards', b, 'act', b.dataset.act, 'plan'); });
+  // The cursor moves on by itself once age (2 digits) and height (3 digits) are complete (at once, so fast typing never lands in the old field); Enter moves to the next step.
+  $('age').addEventListener('input', function () { if (this.value.length === 2 && ageOk()) $('hcm').focus(); });
+  $('hcm').addEventListener('input', function () { if (this.value.length === 3 && heightOk()) $('w0').focus(); });
+  ['age', 'hcm', 'w0'].forEach(function (id) { $(id).addEventListener('keydown', function (e) { if (e.key === 'Enter' && bodyOk()) { e.preventDefault(); go('goal'); } }); });
+  $('goal-w').addEventListener('keydown', function (e) { if (e.key === 'Enter' && goalOk()) { e.preventDefault(); go('day'); } });
+  // Plan numbers count up the first time the plan is shown.
+  var countRaf = 0;
+  function countUp(items) {
+    if (reduced()) return;
+    cancelAnimationFrame(countRaf);
+    var t0 = performance.now();
+    function frame(t) {
+      var p = clamp((t - t0 - 450) / 1100, 0, 1), e = 1 - Math.pow(1 - p, 3);
+      items.forEach(function (it) { it[0].textContent = it[2](it[1] * e); });
+      if (p < 1) countRaf = requestAnimationFrame(frame);
+    }
+    countRaf = requestAnimationFrame(frame);
+  }
+
+  // ---- Steps / router ----
+  var STEPS = ['start', 'about', 'body', 'goal', 'day', 'plan', 'proteins', 'meals'];
+  var ORDER = { about: 1, body: 1, goal: 2, day: 2, plan: 3, proteins: 4, meals: 5 };
+  var QNUM = { about: 1, body: 2, goal: 3, day: 4 };
+  var current = null;
+  function showStep(name, opts) {
+    opts = opts || {};
+    if (STEPS.indexOf(name) < 0) name = 'start';
+    var deep = name === 'plan' || name === 'proteins' || name === 'meals';
+    if (deep && !state.done) name = 'about';
+    if (deep) { readInputs(); if (state.goal >= state.w0) { name = 'goal'; } }
+    if (name === 'day' && !goalOk()) name = 'goal';
+    if (name === 'goal' && !bodyOk()) name = 'body';
+    // Steps slide in from the right going forward, from the left going back.
+    document.querySelector('.wrap').classList.toggle('back', current !== null && STEPS.indexOf(name) < STEPS.indexOf(current));
+    current = name; picking = false;
+    document.querySelectorAll('.step').forEach(function (el) { el.hidden = el.dataset.step !== name; });
+    var qn = QNUM[name];
+    $('qbar').hidden = !qn;
+    if (qn) { $('qbar-fill').style.width = (qn * 25) + '%'; $('qbar-txt').textContent = L.stepOf(qn, 4); }
+    $('progress').hidden = name === 'start' || !!qn;
+    document.querySelectorAll('#progress a').forEach(function (a) {
+      var n = ORDER[a.dataset.step], cur = ORDER[name] || 0;
+      a.classList.toggle('current', a.dataset.step === name);
+      a.classList.toggle('done', n < cur || (state.done && n !== cur && n <= 2));
+      a.classList.toggle('locked', !state.done && n > cur);
+      if (a.dataset.step === name) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current');
+    });
+    if (location.hash !== '#' + name && !opts.keepHash) history.replaceState(null, '', '#' + name);
+    render();
+    if (!opts.noScroll) window.scrollTo(0, 0);
+    var h = document.querySelector('#step-' + name + ' .step-title, #step-' + name + ' h2[tabindex]');
+    if (h && opts.focus) h.focus({ preventScroll: true });
+    if (name === 'goal' && state.goal >= state.w0) $('goal-err').hidden = false;
+    trackStep(name);
+  }
+  // One Meta event per step (once per session); the plan also counts as the standard ViewContent.
+  var STEP_EVENTS = { about: [1, 'Step1_About', 'About you'], body: [1, 'Step1b_Body', 'Your body'], goal: [2, 'Step2_Goal', 'Your goal'], day: [2, 'Step2b_Day', 'Your day'], plan: [3, 'Step3_Plan', 'Your plan'], proteins: [4, 'Step4_Proteins', 'Proteins'], meals: [5, 'Step4_Meals', 'Your meals'] };
+  function trackStep(name) {
+    var e = STEP_EVENTS[name];
+    if (!e || !window.FITME_TRACK) return;
+    FITME_TRACK.trackOnce(e[1], { step: e[0], content_name: e[2], content_category: 'journey', lang: LANG });
+    if (name === 'plan') FITME_TRACK.trackOnce('ViewContent', { content_name: 'Weight loss plan', content_category: 'plan' });
+  }
+  function go(name) {
+    if (name === 'goal' && !bodyOk()) { var bad = !ageOk() ? 'age' : !heightOk() ? 'hcm' : 'w0'; $(bad).focus(); return; }
+    if (name === 'goal' && !state.answered) { state.answered = true; save(); }
+    if (name === 'day' && !goalOk()) { $('goal-w').focus(); return; }
+    if (name === 'plan') {
+      readInputs(); if (state.goal >= state.w0) { $('goal-err').hidden = false; $('goal-w').focus(); return; }
+      var first = !state.done; state.done = true; save();
+      if (first) return buildScreen(function () { location.hash = '#plan'; });
+    }
+    location.hash = '#' + name;
+  }
+  // Short "building your plan" screen, shown only the first time someone reaches their plan.
+  // Each line is a real step of the calculation. Skipped for reduced motion.
+  function buildScreen(done) {
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var el = $('building'), lines = L.building.steps, finished = false, timers = [];
+    if (reduce || !el) return done();
+    function finish() {
+      if (finished) return; finished = true;
+      timers.forEach(clearTimeout);
+      el.classList.remove('show'); setTimeout(function () { el.hidden = true; }, 180);
+      done();
+    }
+    $('building-title').textContent = L.building.title;
+    $('building-list').innerHTML = lines.map(function (t) { return '<li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span>' + t + '</span></li>'; }).join('');
+    var items = el.querySelectorAll('li');
+    el.hidden = false; requestAnimationFrame(function () { el.classList.add('show'); });
+    var STEP = 750;
+    items.forEach(function (li, i) {
+      timers.push(setTimeout(function () { li.classList.add('on'); }, i * STEP));
+      timers.push(setTimeout(function () { li.classList.remove('on'); li.classList.add('ok'); }, i * STEP + STEP - 120));
+    });
+    timers.push(setTimeout(finish, items.length * STEP + 600));
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-go]');
+    if (b) { e.preventDefault(); go(b.dataset.go); }
+  });
+  function route() {
+    var h = (location.hash || '').slice(1);
+    var b = $('sub-banner');
+    if (h === 'subscribed' || h === 'unsubscribed') {
+      b.textContent = h === 'subscribed' ? L.subscribed : L.unsubscribed;
+      b.hidden = false;
+      history.replaceState(null, '', state.done ? '#meals' : '#start');
+      return showStep(state.done ? 'meals' : 'start');
+    }
+    if (h === 'meal-plan') h = 'meals';
+    if (!h) h = state.done ? 'plan' : 'start';
+    showStep(h, { focus: true });
+  }
+  window.addEventListener('hashchange', route);
+
+  function showDay(d) {
+    state.day = d; render();
+    var bar = document.querySelector('.days-bar'), top = $('daytot').getBoundingClientRect().top + window.scrollY - bar.offsetHeight - 8;
+    if (window.scrollY > top) window.scrollTo({ top: top, behavior: 'smooth' });
+  }
+  $('days').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) showDay(+b.dataset.d); });
+  $('next-day').addEventListener('click', function () { showDay(((state.day | 0) + 1) % 7); });
+
+  if (window.FITME_TRACK) FITME_TRACK.init({ onGranted: function () { trackStep(current); } });
+  route();
+})();
+</script>
+</body>
+</html>
