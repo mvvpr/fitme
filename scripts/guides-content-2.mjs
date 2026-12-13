@@ -1,3 +1,4 @@
+import { SPRINT_GUIDES } from './guides-content-3.mjs';
 // Supporting articles from the 12-week content calendar (https://claude.ai/artifact/59Q9eCP4yXgvp7ADqvRKSH).
 // Same format as guides-content.mjs; appended to GUIDES there. A language may carry its own `sources` list
 // (used instead of the guide's shared one). Slugs are permanent once live.
@@ -575,3 +576,4 @@ Para ver como as marmitas entram numa semana inteira, abra o [cardápio semanal 
     },
   },
 ];
+MORE_GUIDES.push(...SPRINT_GUIDES);
