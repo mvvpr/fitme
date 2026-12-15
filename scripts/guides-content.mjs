@@ -165,6 +165,8 @@ It's normal for weight loss to slow after the first few weeks, and for the scale
 
 The scale also isn't the only measure. Pay attention to how you feel and how you look. Losing fat shows off the muscle underneath, so even when the number doesn't move, the mirror often does.
 
+If it hasn't moved for several weeks, see the [7 most common reasons you're not losing weight in a calorie deficit](/guides/not-losing-weight-calorie-deficit/).
+
 ### How to lose belly fat (and why you can't target it)
 
 You can't lose fat from your belly alone. You can't choose where your body loses fat first, and belly fat is often the slowest to go. What speeds things up is moving more: walking, training, less time sitting.
@@ -249,6 +251,8 @@ Pesar a comida nas primeiras semanas foi o que resolveu isto para mim. Não prec
 
 A balança também não é a única medida. Repara em como te sentes e em como te vês. Perder gordura deixa ver o músculo que está por baixo, por isso, mesmo quando o número não mexe, o espelho muitas vezes mexe.
 
+Se não mexe há várias semanas, vê [as 7 razões mais comuns para não estares a emagrecer em défice calórico](/pt/guias/nao-consigo-emagrecer/).
+
 ### Como perder barriga (e porque não dá para escolher onde)
 
 Não dá para perder gordura só na barriga. Não escolhes onde o corpo perde gordura primeiro, e a barriga é muitas vezes a última a ir. O que acelera o processo é mexeres-te mais: caminhar, treinar, passar menos tempo sentado.
@@ -332,6 +336,8 @@ Pesar a comida nas primeiras semanas foi o que resolveu isso para mim. Você nã
 É normal o ritmo diminuir depois das primeiras semanas, e a balança ficar parada por alguns dias. Olhe a tendência ao longo de várias semanas, não uma manhã só.
 
 A balança também não é a única medida. Preste atenção em como você se sente e em como você se vê. Perder gordura deixa aparecer o músculo que está embaixo, então, mesmo quando o número não muda, o espelho muitas vezes muda.
+
+Se ela não sai do lugar há várias semanas, veja [os 7 motivos mais comuns para não emagrecer em déficit calórico](/br/guias/nao-consigo-emagrecer/).
 
 ### Como perder barriga (e por que não dá para escolher onde)
 
