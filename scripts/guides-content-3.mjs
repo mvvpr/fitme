@@ -388,9 +388,9 @@ Para perceber a base de tudo, lê o guia do [défice calórico](/pt/guias/defice
 *Este guia é informação geral, não é aconselhamento médico. Se tens algum problema de saúde, estás grávida ou tens menos de 18 anos, fala com um médico antes de mudares a tua alimentação.*`,
     },
     br: {
-      slug: 'como-perder-10kg',
-      title: 'Como perder 10 kg: quanto tempo leva de verdade? | FitMe',
-      description: 'Quanto tempo leva para perder 10 kg com saúde, por que "10 kg em 30 dias" não fecha a conta e como eu perdi 12 kg em cerca de 3 meses. Calcule a sua data.',
+      slug: 'como-perder-10kg', updated: '2026-12-20',
+      title: 'Como perder 10 kg: em 1 mês ou em 3 meses? A conta real | FitMe',
+      description: 'Quanto tempo leva para perder 10 kg com saúde, quanto dá para perder em 1 mês e em 3 meses, e como eu perdi 12 kg em cerca de 3 meses. Calcule a sua data.',
       h1: 'Quanto tempo leva para perder 10 kg?',
       faqHeading: 'Perguntas frequentes', sourcesLabel: 'Fontes',
       body: `Para a maioria das pessoas, perder 10 kg leva de 10 a 20 semanas. É o ritmo de 0,5 a 1 kg por semana que o [serviço de saúde britânico (NHS)](https://www.nhs.uk/conditions/obesity/treatment/) sugere. Eu perdi 12 kg, de 94 para 82 kg, em cerca de 3 meses, quase 1 kg por semana. Abaixo está a conta, por que o primeiro mês engana e o que de fato fez a balança mexer.
@@ -413,6 +413,18 @@ A tabela usa a regra clássica de cerca de 7.700 kcal por kg de gordura. É uma 
 No começo a balança desce mais rápido, mas boa parte é água. No início de uma dieta, o corpo perde reservas de carboidrato (glicogênio) e a água que vem junto, como descreve [este estudo](https://pmc.ncbi.nlm.nih.gov/articles/PMC3810417/). Comigo foi assim: o primeiro mês foi o mais rápido, mas não era tudo gordura.
 
 Por isso eu não me guiava só pela balança. O que mais me motivava era o espelho. Em duas semanas a calça já servia melhor, e na quarta semana a diferença era clara.
+
+### Quanto dá para perder em 1 mês e em 3 meses
+
+Pela mesma conta, o que dá para esperar em cada ritmo:
+
+| Ritmo por semana | Em 1 mês | Em 3 meses |
+| --- | --- | --- |
+| 0,5 kg | cerca de 2 kg | cerca de 6 kg |
+| 0,75 kg | cerca de 3 kg | cerca de 9 kg |
+| 1 kg | cerca de 4 kg | cerca de 12 kg |
+
+No primeiro mês a balança pode mostrar um pouco mais, por causa da água. Os 10 kg cabem em 3 meses no ritmo mais rápido, foi o meu caso, ou em uns 5 meses no ritmo de 0,5 kg por semana. Quer perder 5 kg? Leva de 5 a 10 semanas.
 
 ### Por que "10 kg em 30 dias" não fecha a conta
 
@@ -437,6 +449,8 @@ Eu não tinha um número final. Segui até gostar do que via no espelho. Uma dat
 ### Perguntas frequentes
 
 **É possível perder 10 kg em um mês?** Para a maioria das pessoas, não com saúde. Seria mais de 2 kg por semana, bem acima do 0,5 a 1 kg que o NHS e o [NICE](https://www.nice.org.uk/guidance/cg189/ifp/chapter/How-much-weight-should-you-lose) sugerem.
+
+**Dá para perder 10 kg em 3 meses?** Dá, no ritmo de cerca de 1 kg por semana, que é o limite de cima do que o NHS sugere. Foi o que aconteceu comigo: 12 kg em uns 3 meses, com déficit, peso da comida na balança e 10 mil passos por dia.
 
 **Perder 1 kg por semana é seguro?** Está no limite de cima do que o NHS sugere. Muita gente vai melhor com 0,5 a 0,75 kg por semana, que é mais fácil de manter.
 

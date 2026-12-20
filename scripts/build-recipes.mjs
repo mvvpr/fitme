@@ -285,6 +285,7 @@ function renderMd(md, lang, faqHeading) {
     if (b.startsWith('### ')) { const h = b.slice(4).trim(); inFaq = h === faqHeading; out.push(`<h2 id="${slugify(h)}">${inlineMd(h)}</h2>`); continue; }
     const cta = b.match(/^\[\[cta:(.+)\]\]$/);
     if (cta) { out.push(`<p class="guide-cta"><a class="btn" href="${CALC[lang].path}">${esc(cta[1])}</a></p>`); continue; }
+    if (lines.every((l) => /^\d+\. /.test(l))) { out.push('<ol>' + lines.map((l) => `<li>${inlineMd(l.replace(/^\d+\. /, ''))}</li>`).join('') + '</ol>'); continue; }
     if (lines.every((l) => l.startsWith('- '))) { out.push('<ul>' + lines.map((l) => `<li>${inlineMd(l.slice(2))}</li>`).join('') + '</ul>'); continue; }
     if (lines.every((l) => l.startsWith('|'))) {
       const cells = (l) => l.slice(1, -1).split('|').map((c) => c.trim());
@@ -311,7 +312,7 @@ function guidePage(g, lang) {
 ${crumbs}
 <article class="guide">
 <h1>${esc(c.h1)}</h1>
-<p class="note">${t.updated} <time datetime="${g.updated}">${fmtDate(g.updated, lang)}</time> · <a href="${ABOUT[lang].path}">FitMe</a></p>
+<p class="note">${t.updated} <time datetime="${c.updated || g.updated}">${fmtDate(c.updated || g.updated, lang)}</time> · <a href="${ABOUT[lang].path}">FitMe</a></p>
 ${html}
 ${sources}
 </article>
@@ -319,7 +320,7 @@ ${sources}
   const link = SITE + guideUrl(lang, c.slug);
   const jsonld = [{
     '@context': 'https://schema.org', '@type': 'Article', headline: c.h1, description: c.description, inLanguage: HTML_LANG[lang],
-    datePublished: g.published, dateModified: g.updated, mainEntityOfPage: link, image: [`${SITE}/img/og/fitme-${lang}.jpg`],
+    datePublished: g.published, dateModified: c.updated || g.updated, mainEntityOfPage: link, image: [`${SITE}/img/og/fitme-${lang}.jpg`],
     author: { '@type': 'Organization', name: 'FitMe', url: SITE + ABOUT[lang].path }, publisher: { '@type': 'Organization', name: 'FitMe', url: SITE, logo: { '@type': 'ImageObject', url: `${SITE}/brand/fitme-icon-512.png` } },
   }, {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
