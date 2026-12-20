@@ -712,7 +712,7 @@ Para definir seu déficit desde o começo, leia o guia de [déficit calórico](/
   },
   {
     key: 'christmas-without-weight-gain',
-    published: '2026-12-21', updated: '2026-12-21',
+    published: '2026-12-20', updated: '2026-12-20',
     sources: XMAS_SOURCES,
     en: {
       slug: 'christmas-without-weight-gain',
