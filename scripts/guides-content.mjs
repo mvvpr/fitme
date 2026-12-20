@@ -272,10 +272,10 @@ No fim, é o que comes que decide se emagreces. O teu estilo de vida é o que to
 *Este guia é informação geral e não substitui aconselhamento médico. Se tens alguma doença, estás grávida ou tens menos de 18 anos, fala com um médico antes de mudares a alimentação.*`,
     },
     br: {
-      slug: 'deficit-calorico',
-      title: 'Déficit calórico: como emagrecer sem chutar | FitMe',
-      description: 'Como funciona o déficit calórico, de quanto ele deve ser e quanto tempo levam 5 ou 10 kg, de quem perdeu 12 kg em 3 meses. Calculadora grátis.',
-      h1: 'Déficit calórico: como emagrecer sem chutar',
+      slug: 'deficit-calorico', updated: '2026-12-20',
+      title: 'Déficit calórico: o que é e como fazer em 5 passos | FitMe',
+      description: 'O que é déficit calórico, como fazer em 5 passos, de quanto deve ser e como montar a dieta, de quem perdeu 12 kg em 3 meses. Calculadora grátis.',
+      h1: 'Déficit calórico: o que é e como fazer em 5 passos',
       faqHeading: 'Perguntas frequentes', sourcesLabel: 'Fontes',
       body: `Eu perdi 12 kg com déficit calórico: fui de 94 kg para 82 kg em mais ou menos três meses. Sem dieta milagrosa. Comi um pouco menos do que meu corpo gastava, todo dia, e mantive tudo simples. Este guia explica como funciona, de quanto deve ser o seu déficit e quanto tempo leva de verdade.
 
@@ -297,13 +297,29 @@ As recomendações de saúde apontam para um déficit de cerca de 600 calorias p
 | Recomendado | cerca de 500–600 kcal | cerca de 0,5–1 kg | A maioria das pessoas |
 | Mais rápido | acima de 750 kcal | cerca de 1 kg ou mais | Só por períodos curtos, e não para todo mundo |
 
+### Como fazer déficit calórico em 5 passos
+
+1. **Descubra a sua manutenção.** É quanto você gasta por dia com idade, altura, peso e rotina. A [calculadora de déficit calórico](/br/calculadora-deficit-calorico/) faz essa conta em um minuto.
+2. **Tire de 500 a 600 kcal desse número.** Esse é o seu alvo do dia, o ritmo recomendado da tabela acima.
+3. **Coloque proteína em toda refeição.** Ovo, frango, iogurte grego, feijão. É o que segura a fome quando as calorias diminuem.
+4. **Pese a comida nas primeiras semanas.** Foi o que mais me ajudou. Depois de um tempo você reconhece as porções no olho.
+5. **Olhe a tendência, não o dia.** Compare semana com semana. Se depois de algumas semanas nada mudou, reveja as porções antes de cortar mais calorias.
+
+### Dieta com déficit calórico: o que comer
+
+Não existe uma dieta especial do déficit. Vale qualquer comida, desde que o total do dia fique dentro do seu número. Na prática, o que funcionou para mim foi:
+
+- **Pratos simples e repetidos:** uma proteína, um carboidrato na medida e bastante legume.
+- **Lanches com proteína,** como um [iogurte proteico de chocolate](/br/receitas/iogurte-proteico-de-chocolate/) de cerca de 140 kcal, em vez de biscoito ou barrinha.
+- **Pouca coisa líquida com caloria:** suco, refrigerante e café com açúcar somam rápido.
+
+Se você quer o déficit já montado em refeições, o [cardápio semanal para emagrecer](/br/guias/cardapio-para-emagrecer/) tem 7 dias com cerca de 1.600 calorias e lista de compras.
+
 ### Calculadora de déficit calórico
 
 A calculadora de déficit calórico do FitMe calcula a sua manutenção a partir da idade, altura, peso e atividade do dia a dia, incluindo o seu trabalho. Depois sugere um ritmo para a sua idade e o seu peso e mostra a semana em que você pode chegar à sua meta. Ela avisa se as calorias ficarem baixas demais ou o ritmo rápido demais.
 
 [[cta:Usar a calculadora de déficit calórico grátis]]
-
-Para ver como é uma semana comendo em déficit, aqui está um [cardápio semanal para emagrecer](/br/guias/cardapio-para-emagrecer/) com 1.600 calorias.
 
 ### Quanto tempo leva para perder 5 ou 10 kg
 
@@ -352,6 +368,8 @@ No fim das contas, é o que você come que decide se você emagrece. O seu estil
 **Dá para perder 10 kg em 1 mês?** Não com segurança. É muito acima de 0,5 a 1 kg por semana, e boa parte seria água e músculo.
 
 **Vou ter que contar calorias para sempre?** Não. Use os números para aprender as porções. Depois, mantenha os hábitos.
+
+**Qual a diferença entre déficit calórico e fazer dieta?** O déficit é a conta: comer menos do que você gasta. A dieta é o jeito de chegar lá. Qualquer cardápio emagrece se ficar dentro do seu número, por isso vale escolher um que você consiga manter.
 
 [[cta:Calcular minhas calorias e receber um plano grátis]]
 
@@ -847,9 +865,9 @@ As 1600 calorias são um exemplo. O teu número depende da idade, altura, peso, 
 *Este guia é informação geral e não substitui aconselhamento médico. Se tens alguma doença, estás grávida ou tens menos de 18 anos, fala com um médico antes de mudares a alimentação.*`,
     },
     br: {
-      slug: 'cardapio-para-emagrecer',
-      title: 'Cardápio semanal para emagrecer grátis: 7 dias | FitMe',
-      description: 'Cardápio semanal para emagrecer grátis: 7 dias de refeições ricas em proteína (1.600 kcal), lista de compras e marmitas. O cardápio que me fez perder 12 kg.',
+      slug: 'cardapio-para-emagrecer', updated: '2026-12-20',
+      title: 'Cardápio semanal para emagrecer grátis, simples e barato | FitMe',
+      description: 'Cardápio semanal para emagrecer grátis: 7 dias simples e baratos, ricos em proteína (1.600 kcal), com lista de compras e marmitas. O cardápio que me fez perder 12 kg.',
       h1: 'Cardápio semanal para emagrecer (grátis)',
       faqHeading: 'Perguntas frequentes', sourcesLabel: 'Fontes',
       body: `Este é um cardápio semanal para emagrecer, grátis, com cerca de 1.600 calorias e 110 a 135 g de proteína por dia. É a mesma semana que um assinante do FitMe recebe, com a lista de compras e as dicas que funcionaram comigo quando perdi 12 kg. Se for testar só duas receitas, comece pelas minhas favoritas: a [panqueca de banana proteica](/br/receitas/panqueca-de-banana-proteica/) e o [overnight oats proteico](/br/receitas/overnight-oats-proteico/).
@@ -871,6 +889,16 @@ Cada dia tem quatro refeições: café da manhã, almoço, lanche e jantar. Os n
 | Domingo | Overnight oats com frutas vermelhas | Frango com limão e alho | Ovos cozidos com pepino | Espaguete cremoso de tomate com espinafre | 1.560 | 117 g |
 
 Repare no padrão: o jantar de hoje vira a marmita de amanhã. Você cozinha uma vez e come duas, e é isso que deixa o cardápio fácil de seguir.
+
+### Um cardápio fit semanal simples e barato
+
+Este cardápio da semana foi montado para ser fácil de comprar e de cozinhar:
+
+- **Ingredientes comuns.** Frango, carne moída, ovos, feijão, grão-de-bico, arroz, aveia e banana. Nada que você precise procurar em loja especial.
+- **Poucas compras.** As receitas dividem ingredientes, então a semana inteira cabe em cerca de 28 itens.
+- **Trocas para gastar menos.** Troque frutas vermelhas por banana ou maçã, e o parmesão por um queijo que você já tem em casa. Grão-de-bico e feijão de pacote, cozidos em casa, saem mais baratos que os de lata.
+
+O que deixa o cardápio "fit" não é comida especial: é ter proteína em toda refeição e porções do tamanho certo para o seu número de calorias.
 
 As nove receitas da semana, com ingredientes e modo de preparo:
 

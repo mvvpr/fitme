@@ -205,10 +205,10 @@ Para mais alimentos para montar snacks, vê a [lista de alimentos ricos em prote
 *Este guia é informação geral e não substitui aconselhamento médico. Se tens alguma doença, estás grávida ou tens menos de 18 anos, fala com um médico antes de mudares a alimentação.*`,
     },
     br: {
-      slug: 'lanches-para-emagrecer',
-      title: 'Lanches para emagrecer: 12 opções até 250 kcal | FitMe',
-      description: '12 lanches para emagrecer com calorias e proteína de cada um: receitas de 3 minutos, opções prontas do mercado e o que evitar no lanche da tarde.',
-      h1: 'Lanches para emagrecer que matam a fome de verdade',
+      slug: 'lanches-para-emagrecer', updated: '2026-12-20',
+      title: 'Lanches para emagrecer e lanche da tarde fit: até 250 kcal | FitMe',
+      description: 'Lanches para emagrecer e ideias de lanche da tarde fit com calorias e proteína: receitas de 3 minutos, lanches fitness para levar e o que evitar.',
+      h1: 'Lanches para emagrecer e lanche da tarde fit que matam a fome',
       faqHeading: 'Perguntas frequentes', sourcesLabel: 'Fontes',
       sources: [
         ...SNACK_SOURCES.slice(0, 4),
@@ -262,6 +262,27 @@ Para os dias corridos. Os valores são arredondados a partir da [Tabela TACO](ht
 | 30 g de whey protein batido com água | 110–120 | 22–24 g |
 
 Sempre que der, junte uma opção com pouca proteína a uma com bastante: uma maçã com um pote de iogurte grego dá cerca de 170 kcal e 15 g de proteína, e segura muito mais que a maçã sozinha. Meu lanche coringa junta três: um pote de 150 g de iogurte grego, um scoop de 30 g de whey misturado e um pêssego, dando cerca de 260 kcal e quase 40 g de proteína.
+
+### Lanche da tarde fit: 5 combinações prontas
+
+Juntando os itens da tabela acima, dá para montar um lanche da tarde fit em um minuto. Os números são aproximados:
+
+| Combinação | Cerca de kcal | Cerca de proteína |
+| --- | --- | --- |
+| Iogurte grego desnatado (150 g) com 1 maçã | 170 | 15 g |
+| Pipoca sem óleo (20 g) com iogurte grego desnatado (150 g) | 175 | 18 g |
+| Meia lata de atum com pepino e 1 fruta | 140 | 14 g |
+| 1 ovo cozido com 30 g de queijo minas frescal | 160 | 11 g |
+| Whey (30 g) batido com água e 1 fruta | 180–220 | 22–24 g |
+
+### Lanches fitness para levar
+
+Para o trabalho, a faculdade ou a academia, escolha o que aguenta horas na bolsa:
+
+- **Sem geladeira:** fruta, pipoca estourada sem óleo, biscoito de arroz e whey em pó na coqueteleira (é só pôr água na hora).
+- **Com bolsa térmica:** ovos cozidos, iogurte grego e queijo cottage.
+
+Se você treina à tarde, o lanche antes do treino pode ser o mesmo dos outros dias. O que conta continua sendo o total de calorias do dia.
 
 ### Lanches "fit" que pesam mais do que parece
 
