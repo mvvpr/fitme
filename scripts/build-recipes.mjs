@@ -303,7 +303,7 @@ function renderMd(md, lang, faqHeading) {
 
 function guidePage(g, lang) {
   const c = g[lang], t = GUIDE_TXT[lang];
-  const alternates = LANGS.map((l) => [l, guideUrl(l, g[l].slug)]);
+  const alternates = LANGS.filter((l) => g[l]).map((l) => [l, guideUrl(l, g[l].slug)]);
   const { html, faq } = renderMd(c.body, lang, c.faqHeading);
   const crumbs = `<nav class="crumbs" aria-label="breadcrumb"><a href="${HOME[lang]}">${t.home}</a> › <a href="${GUIDE_HUB[lang].path}">${GUIDE_HUB[lang].label}</a></nav>`;
   const src = c.sources || g.sources;
@@ -336,14 +336,14 @@ ${sources}
 function guideHubPage(lang) {
   const t = GUIDE_TXT[lang];
   const alternates = LANGS.map((l) => [l, GUIDE_HUB[l].path]);
-  const items = GUIDES.map((g) => `<li><a href="${guideUrl(lang, g[lang].slug)}"><span class="card-name">${esc(g[lang].h1)}</span><span class="card-meta">${esc(g[lang].description)}</span></a></li>`).join('');
+  const items = GUIDES.filter((g) => g[lang]).map((g) => `<li><a href="${guideUrl(lang, g[lang].slug)}"><span class="card-name">${esc(g[lang].h1)}</span><span class="card-meta">${esc(g[lang].description)}</span></a></li>`).join('');
   const body = `<main>
 <h1>${esc(t.hubH1)}</h1>
 <p class="lead">${esc(t.hubIntro)}</p>
 <ul class="guide-list">${items}</ul>
 <div class="cta"><p>${esc(HUB[lang].cta)}</p><a class="btn" href="${HUB[lang].ctaHref}">${L[lang].cta}</a></div>
 </main>`;
-  const jsonld = { '@context': 'https://schema.org', '@type': 'ItemList', name: t.hubH1, itemListElement: GUIDES.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + guideUrl(lang, g[lang].slug) })) };
+  const jsonld = { '@context': 'https://schema.org', '@type': 'ItemList', name: t.hubH1, itemListElement: GUIDES.filter((g) => g[lang]).map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + guideUrl(lang, g[lang].slug) })) };
   return page({ lang, title: t.hubTitle, description: t.hubDesc, canonical: GUIDE_HUB[lang].path, alternates, ogImage: `/img/og/fitme-${lang}.jpg`, body, jsonld });
 }
 
@@ -448,14 +448,14 @@ for (const lang of LANGS) {
   written.push(write(HUB[lang].path, hubPage(lang)));
   for (const r of RECIPES) written.push(write(url(lang, r[lang].slug), recipePage(r, lang)));
   written.push(write(GUIDE_HUB[lang].path, guideHubPage(lang)));
-  for (const g of GUIDES) written.push(write(guideUrl(lang, g[lang].slug), guidePage(g, lang)));
+  for (const g of GUIDES.filter((g) => g[lang])) written.push(write(guideUrl(lang, g[lang].slug), guidePage(g, lang)));
   written.push(write(ABOUT[lang].path, aboutPage(lang)));
   written.push(write(CALC[lang].path, calcPage(lang)));
 }
 
 // Sitemap: home pages + hubs + recipes, each with its language alternates.
 const groups = [LANGS.map((l) => HOME[l]), LANGS.map((l) => CALC[l].path), LANGS.map((l) => HUB[l].path), ...RECIPES.map((r) => LANGS.map((l) => url(l, r[l].slug))),
-  LANGS.map((l) => GUIDE_HUB[l].path), ...GUIDES.map((g) => LANGS.map((l) => guideUrl(l, g[l].slug))), LANGS.map((l) => ABOUT[l].path)];
+  LANGS.map((l) => GUIDE_HUB[l].path), ...GUIDES.map((g) => LANGS.filter((l) => g[l]).map((l) => guideUrl(l, g[l].slug))), LANGS.map((l) => ABOUT[l].path)];
 // Built pages: today if new or changed, else the old date. Home pages (not built here) keep any old date.
 const lastmod = (h) => { const out = HTML_OUT.get(h); if (!out) return prevMod.get(SITE + h); const was = prevHtml.get(h); return was === out && prevMod.get(SITE + h) ? prevMod.get(SITE + h) : TODAY; };
 const alts = (g) => g.map((h, i) => `<xhtml:link rel="alternate" hreflang="${HREFLANG[LANGS[i]]}" href="${SITE}${h}"/>`).join('');
