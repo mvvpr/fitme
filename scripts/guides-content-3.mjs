@@ -26,6 +26,12 @@ const NLW_SOURCES = [
   ['USDA FoodData Central (rice and olive oil values)', 'https://fdc.nal.usda.gov/'],
 ];
 
+const XMAS_SOURCES = [
+  ['Yanovski et al. (2000), A prospective study of holiday weight gain, New England Journal of Medicine', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4336296/'],
+  ['Díaz-Zavala et al. (2017), Effect of the holiday season on weight gain: a narrative review, Journal of Obesity', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5514330/'],
+  ['Heymsfield et al. (2012), Energy content of weight loss: kinetic features during voluntary caloric restriction, Metabolism', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3810417/'],
+];
+
 export const SPRINT_GUIDES = [
   {
     key: 'high-protein-breakfast',
@@ -700,6 +706,109 @@ Se você pesou e anotou tudo com honestidade por quatro semanas ou mais e nada m
 **Quanto devo perder por semana?** O NHS sugere mirar entre 0,5 e 1 kg por semana. Veja [quanto tempo leva para perder 10 kg](/br/guias/como-perder-10kg/) para saber o que isso dá em semanas.
 
 Para definir seu déficit desde o começo, leia o guia de [déficit calórico](/br/guias/deficit-calorico/). Para não deixar lanches e porções crescerem, veja os [lanches para emagrecer](/br/guias/lanches-para-emagrecer/) e a [marmita fit para emagrecer](/br/guias/marmita-fit-para-emagrecer/).
+
+*Este guia é informação geral, não é orientação médica. Se você tem algum problema de saúde, está grávida ou tem menos de 18 anos, fale com um médico antes de mudar a sua alimentação.*`,
+    },
+  },
+  {
+    key: 'christmas-without-weight-gain',
+    published: '2026-12-21', updated: '2026-12-21',
+    sources: XMAS_SOURCES,
+    en: {
+      slug: 'christmas-without-weight-gain',
+      title: 'How not to gain weight at Christmas (and still enjoy dinner) | FitMe',
+      description: 'Enjoy Christmas Eve and Christmas Day, then go back to your plan on the 26th. How much weight people really gain over the holidays, and why two days don\'t undo a deficit.',
+      h1: 'How not to gain weight at Christmas',
+      faqHeading: 'Questions people ask', sourcesLabel: 'Sources',
+      body: `My rule for Christmas is simple: enjoy the 24th and the 25th, and go back to your plan on the 26th. It doesn't matter what's on the table. What makes people gain weight isn't two days of celebrating, it's letting the rest of December look like them.
+
+[[cta:Work out my calories]]
+
+### How much weight people really gain over the holidays
+
+Less than you'd think. In a [study by the US National Institutes of Health](https://pmc.ncbi.nlm.nih.gov/articles/PMC4336296/), 195 adults gained 0.37 kg (under 1 lb) on average between late November and early January. A [2017 review](https://pmc.ncbi.nlm.nih.gov/articles/PMC5514330/) found gains of 0.4 to 0.9 kg (1 to 2 lb) in adults over the same period.
+
+The catch is that it tends to stay. In the NIH study, the holiday weight hadn't come off by the following spring and summer. That's why the days after Christmas matter more than Christmas itself.
+
+### Why two days don't undo your progress
+
+To gain 1 kg of fat you need to eat roughly 7,700 kcal more than you burn. A big Christmas dinner goes well over your number, but two days rarely get anywhere near that.
+
+What the scale shows on the 26th is largely water. Your body stores extra carbohydrate as glycogen, and glycogen holds water with it, as [this study](https://pmc.ncbi.nlm.nih.gov/articles/PMC3810417/) describes. That water goes again once you're back to eating normally.
+
+### The 26th: back to the plan
+
+- **Go back to your calorie number and your usual meals,** starting at breakfast. No detox, no skipped meals and no extra cuts to "make up for it".
+- **Leftovers go into the plan.** Roast meat makes the protein for tomorrow's lunch. Sweets get split into portions and counted, not finished in one go.
+- **Judge by the week, not the day.** If you weigh yourself, compare next week with this one, not with the 23rd.
+
+If you get the FitMe daily email, the 26th already comes with that day's menu. You don't have to decide anything.
+
+### And New Year?
+
+Same rule: enjoy the 31st and the 1st, and go back on the 2nd. The days in between are normal days.
+
+### Questions people ask
+
+**How much weight do you gain from one Christmas dinner?** Very little fat. You would need about 7,700 kcal above what you burn to gain 1 kg. Most of what the scale shows the next day is water.
+
+**Should I eat less before Christmas to make up for it?** There's no need. Keep your normal number in the days before, enjoy the two days, then go back to it.
+
+**How do I get back on track after Christmas?** Start on the 26th with your usual meals. Don't cut extra to compensate: a plan you can keep is what works.
+
+For the basics, read the [calorie deficit guide](/guides/calorie-deficit/), or take a full week ready-made from the [weekly meal plan](/guides/weight-loss-meal-plan/).
+
+[[cta:Get my free plan]]
+
+*This guide is general information, not medical advice. If you have a health condition, are pregnant or are under 18, talk to a doctor before changing how you eat.*`,
+    },
+    br: {
+      slug: 'natal-sem-engordar',
+      title: 'Como não engordar no Natal (sem abrir mão da ceia) | FitMe',
+      description: 'Como não engordar no Natal: aproveite a ceia do dia 24 e o almoço do dia 25 e volte ao plano no dia 26. Quanto se engorda de verdade nas festas e o que fazer depois.',
+      h1: 'Como não engordar no Natal',
+      faqHeading: 'Perguntas frequentes', sourcesLabel: 'Fontes',
+      body: `A minha regra para o Natal é simples: aproveite o dia 24 e o dia 25, e volte ao seu planejamento no dia 26. Não importa o que vai estar na mesa. O que engorda não são dois dias de festa, é deixar o resto de dezembro virar uma continuação deles.
+
+[[cta:Calcular minhas calorias]]
+
+### Quanto se engorda de verdade nas festas
+
+Bem menos do que se fala. Num [estudo dos Institutos Nacionais de Saúde dos EUA (NIH)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4336296/), 195 adultos ganharam em média 0,37 kg entre o fim de novembro e o começo de janeiro. Uma [revisão de 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5514330/) encontrou ganhos de 0,4 a 0,9 kg em adultos nesse período.
+
+O problema é que esse peso costuma ficar. No estudo do NIH, os quilos das festas não tinham ido embora nem na primavera e no verão seguintes. Por isso os dias depois do Natal pesam mais do que o próprio Natal.
+
+### Por que dois dias não estragam nada
+
+Para ganhar 1 kg de gordura, você precisa comer cerca de 7.700 kcal a mais do que gasta. Uma ceia farta passa bem do seu número, mas dois dias de festa dificilmente chegam perto disso.
+
+O que a balança mostra no dia 26 é, em boa parte, água. O corpo guarda o carboidrato a mais como glicogênio, e o glicogênio vem junto com água, como descreve [este estudo](https://pmc.ncbi.nlm.nih.gov/articles/PMC3810417/). Essa água vai embora quando você volta a comer normalmente.
+
+### Dia 26: de volta ao plano
+
+- **Volte ao seu número de calorias e às refeições de sempre,** já no café da manhã. Nada de detox, de pular refeição ou de cortar mais para "compensar".
+- **As sobras entram no plano.** A carne assada vira a proteína da marmita do dia seguinte. Panetone e doces, divida em porções e conte, em vez de acabar com tudo de uma vez.
+- **Olhe a semana, não o dia.** Se for se pesar, compare com a semana seguinte, não com o dia 23.
+
+Se você recebe o cardápio do FitMe por e-mail, o dia 26 já chega com o cardápio do dia. Não precisa decidir nada.
+
+### E o Ano Novo?
+
+A mesma regra: aproveite o dia 31 e o dia 1º, e volte no dia 2. Os dias entre o Natal e o Réveillon são dias normais.
+
+### Perguntas frequentes
+
+**Quanto engorda uma ceia de Natal?** Em gordura, muito pouco. Para ganhar 1 kg você precisaria de cerca de 7.700 kcal acima do que gasta. A maior parte do que a balança mostra no dia seguinte é água.
+
+**Devo comer menos antes do Natal para compensar?** Não precisa. Mantenha o seu número normal nos dias antes, aproveite os dois dias e depois volte a ele.
+
+**Como voltar à dieta depois do Natal?** Volte no dia 26, com as refeições de sempre. Sem cortes extras para compensar: o que funciona é um plano que você consegue manter.
+
+**Posso comer panetone fazendo dieta?** Pode. Uma fatia entra no seu número do dia como qualquer outra comida. O cuidado é não transformar o panetone em café da manhã até o fim de janeiro.
+
+Para entender a base, leia o guia do [déficit calórico](/br/guias/deficit-calorico/). Para voltar no dia 26 com a semana pronta, use o [cardápio semanal para emagrecer](/br/guias/cardapio-para-emagrecer/).
+
+[[cta:Quero o meu plano grátis]]
 
 *Este guia é informação geral, não é orientação médica. Se você tem algum problema de saúde, está grávida ou tem menos de 18 anos, fale com um médico antes de mudar a sua alimentação.*`,
     },
