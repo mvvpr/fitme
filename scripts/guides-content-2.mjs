@@ -1,4 +1,5 @@
 import { SPRINT_GUIDES } from './guides-content-3.mjs';
+import { SPRINT_GUIDES_2 } from './guides-content-4.mjs';
 // Supporting articles from the 12-week content calendar (https://claude.ai/artifact/59Q9eCP4yXgvp7ADqvRKSH).
 // Same format as guides-content.mjs; appended to GUIDES there. A language may carry its own `sources` list
 // (used instead of the guide's shared one). Slugs are permanent once live.
@@ -325,8 +326,8 @@ Para mais alimentos para montar seus lanches, veja a [lista de alimentos ricos e
     published: '2026-12-12', updated: '2026-12-12',
     sources: MEAL_PREP_SOURCES,
     en: {
-      slug: 'meal-prep-for-weight-loss',
-      title: 'Meal prep for weight loss: cook once, eat for 2–3 days | FitMe',
+      slug: 'meal-prep-for-weight-loss', updated: '2026-12-22',
+      title: 'High protein meal prep for weight loss: cook once, eat twice | FitMe',
       description: 'Batch cook for 2–3 days without a Sunday marathon: how to scale recipes, portion into containers you know, and how long cooked food keeps.',
       h1: 'Meal prep for weight loss: cook once, eat for 2–3 days',
       faqHeading: 'Questions people ask', sourcesLabel: 'Sources',
@@ -386,6 +387,20 @@ That's why two to three days works so well: the first portions stay well within 
 | [Chicken and egg fried rice](/recipes/high-protein-chicken-fried-rice/) | 595 | 46 g | Rice dish: eat by the next day |
 
 Numbers are per portion, from the recipe pages. In the FitMe plan, each portion is sized to your calories.
+
+### High protein meal prep: 5 meals to freeze
+
+If you want a stock of high protein meals for busy weeks, these are the FitMe recipes that take freezing best. Double or triple one, eat a portion today and freeze the rest the same day.
+
+| Meal to freeze | kcal | Protein | How to freeze it |
+| --- | --- | --- | --- |
+| [Chicken, chickpea and spinach curry](/recipes/high-protein-chicken-curry/) | 605 | 51 g | In portions, with the yogurt already stirred in |
+| [Turkey meatballs](/recipes/turkey-meatballs-wholewheat-spaghetti/) | 545 with spaghetti | 45 g | Meatballs and sauce only. Cook the spaghetti fresh |
+| [Lean beef and black bean chilli](/recipes/high-protein-beef-chilli/) | 595 | 44 g | In portions. Add the yogurt when you eat |
+| [Tofu, chickpea and spinach curry](/recipes/high-protein-tofu-curry/) | 665 | 44 g | In portions (vegetarian) |
+| [Black bean and lentil chilli](/recipes/black-bean-lentil-chilli/) | 595 | 31 g | In portions. Loosen with a splash of water (vegetarian) |
+
+Label each box with the date. For more dinners at 36 g of protein and up, see [15 low calorie, high protein meals](/guides/low-calorie-high-protein-meals/).
 
 ### A simple 2–3 day batch
 
@@ -597,4 +612,4 @@ Para ver como as marmitas entram numa semana inteira, abra o [cardápio semanal 
     },
   },
 ];
-MORE_GUIDES.push(...SPRINT_GUIDES);
+MORE_GUIDES.push(...SPRINT_GUIDES, ...SPRINT_GUIDES_2);
