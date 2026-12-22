@@ -16,7 +16,7 @@ export default async (req: Request) => {
   const rows = new Map<string, Row>();
   // Confirmation reminders: how many got each one, and which email the confirmed sign-ups clicked.
   const profiles = { filledIn: 0, withPhone: 0, interestedInCoach: 0, interestedInPersonalPlan: 0 };
-  const reminders = { pending: 0, sentReminder1: 0, sentReminder2: 0, confirmedFromFirstEmail: 0, confirmedFromReminder1: 0, confirmedFromReminder2: 0 };
+  const reminders = { pending: 0, sentReminder1: 0, sentReminder2: 0, confirmedFromFirstEmail: 0, confirmedWithGoogle: 0, confirmedFromReminder1: 0, confirmedFromReminder2: 0 };
   const { blobs } = await store.list({ prefix: "sub/" });
   for (const b of blobs) {
     const s = (await store.get(b.key, { type: "json" })) as Subscriber | null;
@@ -36,6 +36,7 @@ export default async (req: Request) => {
     else if (s.confirmedVia === "r1") reminders.confirmedFromReminder1++;
     else if (s.confirmedVia === "r2") reminders.confirmedFromReminder2++;
     else if (s.confirmedVia === "email") reminders.confirmedFromFirstEmail++;
+    else if (s.confirmedVia === "google") reminders.confirmedWithGoogle++;
     rows.set(k, row);
   }
 

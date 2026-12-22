@@ -34,8 +34,8 @@ export type Subscriber = {
   // Confirmation reminders to sign-ups that haven't confirmed (send-reminders): how many went out and when the last one did.
   reminders?: number;
   lastReminderAt?: string;
-  // Which email the confirm click came from: "email" (the first one), "r1" or "r2" (reminders).
-  confirmedVia?: "email" | "r1" | "r2";
+  // How the address was confirmed: a click in "email" (the first one), "r1" or "r2" (reminders), or signing up with "google".
+  confirmedVia?: "email" | "r1" | "r2" | "google";
   lastSentDate?: string;
   lastShopDate?: string;
   // Random code in the tracked links of the daily and Saturday emails (/api/go?c=…); maps back via clk/<token>.
