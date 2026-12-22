@@ -584,7 +584,7 @@ function hero(siteUrl: string, lang: Lang, o: { title: string; lead: string; btn
 <a href="${esc(sitePath(siteUrl, lang))}" style="text-decoration:none;color:#ffffff;"><img src="${esc(siteUrl)}/img/email/mark.png" width="36" height="36" alt="" style="vertical-align:middle;border:0;"><span style="font-size:24px;font-weight:700;letter-spacing:-0.5px;vertical-align:middle;margin-left:10px;">Fit<span style="color:${c.lime};">Me</span></span></a>
 <div style="height:32px;line-height:32px;font-size:1px;">&nbsp;</div>
 <!--greet--><h1 class="h1" style="margin:0 0 12px;font-size:38px;line-height:1.06;font-weight:800;letter-spacing:-1.3px;color:#ffffff;">${o.title}</h1>
-<p style="margin:0;font-size:18px;line-height:1.45;color:${c.onGreen};">${o.lead}</p>
+${o.lead ? `<p style="margin:0;font-size:18px;line-height:1.45;color:${c.onGreen};">${o.lead}</p>` : ""}
 ${o.btn ? `<div style="padding:24px 0 0;">${pill(o.btn.url, o.btn.label, c.lime, c.limeInk)}</div>` : ""}${o.note ? `<p style="margin:22px 0 0;font-size:15px;line-height:1.5;color:${c.onGreen};">${o.note}</p>` : ""}${o.plate ? `<div style="padding:32px 0 0;text-align:center;"><img src="${esc(siteUrl)}/img/email/plate-top.jpg" width="320" alt="" style="display:block;width:100%;max-width:320px;height:auto;margin:0 auto;border:0;"></div>` : ""}
 </td></tr>`;
 }
@@ -644,41 +644,38 @@ export const INVITE = {
   en: {
     subject: "Four meals a day, sized to your calories", pre: "Open your free FitMe account in one tap.",
     title: "Your meals are already sized to you",
-    lead: (k: string) => `You signed up at ${k} a day, but never confirmed your email. Here's what your day would look like.`,
-    btn: "Open my free account", note: "One tap confirms your email and logs you in. Then you get your four recipes by email every morning at 7:00.",
+    btn: "Open my free account",
     day: (k: string) => `A day at ${k}`,
     more: "Also in your account", items: ["A shopping list for the week that you tick off as you shop", "Your choice of proteins, so you only cook what you like"],
-    footer: (u: string) => `You're getting this one-off email because this address was entered on FitMe and never confirmed. If you do nothing, we won't write again. <a href="${u}" style="color:#4f5953;">Delete my details now</a>.`, textStop: "Delete my details now",
+    footer: (u: string) => `You're getting this one-off email because this address was entered on FitMe and never confirmed. Opening your account confirms it and starts your daily recipe email. If you do nothing, we won't write again. <a href="${u}" style="color:#4f5953;">Delete my details now</a>.`, textStop: "Delete my details now",
   },
   pt: {
     subject: "Quatro refeições por dia, à medida das tuas calorias", pre: "Abre a tua conta FitMe grátis com um toque.",
     title: "As tuas refeições já estão à tua medida",
-    lead: (k: string) => `Inscreveste-te com ${k} por dia, mas não chegaste a confirmar o email. O teu dia seria assim.`,
-    btn: "Abrir a minha conta grátis", note: "Um toque confirma o teu email e inicia a sessão. Depois recebes as tuas quatro receitas por email todas as manhãs às 7:00.",
+    btn: "Abrir a minha conta grátis",
     day: (k: string) => `Um dia com ${k}`,
     more: "Também na tua conta", items: ["A lista de compras da semana, para riscares no supermercado", "As proteínas à tua escolha, para cozinhares só o que gostas"],
-    footer: (u: string) => `Recebes este email único porque este endereço foi introduzido no FitMe e nunca foi confirmado. Se não fizeres nada, não voltamos a escrever. <a href="${u}" style="color:#4f5953;">Apagar já os meus dados</a>.`, textStop: "Apagar já os meus dados",
+    footer: (u: string) => `Recebes este email único porque este endereço foi introduzido no FitMe e nunca foi confirmado. Ao abrires a conta, confirmas o email e começas a receber as receitas diárias. Se não fizeres nada, não voltamos a escrever. <a href="${u}" style="color:#4f5953;">Apagar já os meus dados</a>.`, textStop: "Apagar já os meus dados",
   },
   br: {
     subject: "Quatro refeições por dia, na medida das suas calorias", pre: "Abra sua conta FitMe grátis com um toque.",
     title: "Suas refeições já estão na sua medida",
-    lead: (k: string) => `Você se inscreveu com ${k} por dia, mas não confirmou seu e-mail. Seu dia seria assim.`,
-    btn: "Abrir minha conta grátis", note: "Um toque confirma seu e-mail e já faz seu login. Depois você recebe suas quatro receitas por e-mail toda manhã às 7h.",
+    btn: "Abrir minha conta grátis",
     day: (k: string) => `Um dia com ${k}`,
     more: "Também na sua conta", items: ["A lista de compras da semana, para marcar no mercado", "As proteínas que você escolher, para cozinhar só o que gosta"],
-    footer: (u: string) => `Você está recebendo este e-mail único porque este endereço foi informado no FitMe e nunca foi confirmado. Se não fizer nada, não escrevemos mais. <a href="${u}" style="color:#4f5953;">Apagar meus dados agora</a>.`, textStop: "Apagar meus dados agora",
+    footer: (u: string) => `Você está recebendo este e-mail único porque este endereço foi informado no FitMe e nunca foi confirmado. Ao abrir a conta, você confirma o e-mail e começa a receber as receitas diárias. Se não fizer nada, não escrevemos mais. <a href="${u}" style="color:#4f5953;">Apagar meus dados agora</a>.`, textStop: "Apagar meus dados agora",
   },
 };
 
 export function renderInviteEmail(o: { siteUrl: string; confirmUrl: string; unsubUrl: string; dayIndex: number; intake: number; prot: number; lang?: Lang; diet?: "all" | "veg" | string[] }) {
   const c = COLORS, lang = asLang(o.lang), t = INVITE[lang], k = kcalL(o.intake, T[lang].locale);
   const meals = M.buildDay(o.dayIndex, o.intake, o.prot, lang, o.diet);
-  const top = hero(o.siteUrl, lang, { title: t.title, lead: t.lead(k), btn: { url: o.confirmUrl, label: t.btn }, note: t.note });
+  const top = hero(o.siteUrl, lang, { title: t.title, lead: "", btn: { url: o.confirmUrl, label: t.btn } });
   const h2 = (x: string) => `<h2 style="margin:0;font-size:28px;line-height:1.1;font-weight:800;letter-spacing:-0.8px;">${x}</h2>`;
   const more = `<tr><td class="b" style="padding:40px 20px 0;">${h2(t.more)}${t.items.map((x) => `<p style="margin:0;padding:14px 0;border-bottom:1px solid ${c.line};font-size:17px;line-height:1.45;">${x}</p>`).join("")}</td></tr>
 <tr><td class="b" style="padding:28px 20px 0;">${pill(o.confirmUrl, t.btn, c.accent, "#ffffff")}</td></tr>`;
   const inner = top + `<tr><td class="b" style="padding:36px 20px 0;">${h2(t.day(k))}</td></tr>` + dayMenu(meals, o.siteUrl, lang) + more;
-  const text = [t.title, "", t.lead(k), "", `${t.btn}: ${o.confirmUrl}`, t.note, "", t.day(k) + ":", ...meals.map((m: any) => `- ${slotName(m)}: ${m.rec.name} (${kcalL(m.n.k, T[lang].locale)})`), "", t.more + ":", ...t.items.map((x) => "- " + x), "", `${t.textStop}: ${o.unsubUrl}`].join("\n");
+  const text = [t.title, "", `${t.btn}: ${o.confirmUrl}`, "", t.day(k) + ":", ...meals.map((m: any) => `- ${slotName(m)}: ${m.rec.name} (${kcalL(m.n.k, T[lang].locale)})`), "", t.more + ":", ...t.items.map((x) => "- " + x), "", t.footer("").replace(/ <a.*$/, ""), `${t.textStop}: ${o.unsubUrl}`].join("\n");
   return { subject: t.subject, html: shell(inner, t.footer(esc(o.unsubUrl)), lang, t.pre), text };
 }
 
