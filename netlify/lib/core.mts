@@ -38,6 +38,7 @@ export type Subscriber = {
   confirmedVia?: "email" | "r1" | "r2" | "google" | "invite";
   // When the one-off account invite went out (send-invite); nobody gets it twice.
   inviteAt?: string;
+  inviteRemindedAt?: string; // the one reminder after it
   lastSentDate?: string;
   lastShopDate?: string;
   // Random code in the tracked links of the daily and Saturday emails (/api/go?c=…); maps back via clk/<token>.
@@ -682,6 +683,23 @@ export function renderInviteEmail(o: { siteUrl: string; confirmUrl: string; unsu
   const inner = top + `<tr><td class="b" style="padding:36px 20px 0;">${h2(t.day(k))}</td></tr>` + dayMenu(meals, o.siteUrl, lang) + more;
   const text = [t.title, "", t.lead, "", `${t.btn}: ${o.confirmUrl}`, "", t.day(k) + ":", ...meals.map((m: any) => `- ${slotName(m)}: ${m.rec.name} (${kcalL(m.n.k, T[lang].locale)})`), "", t.more + ":", ...t.items.map((x) => "- " + x), "", t.footer("").replace(/ <a.*$/, ""), `${t.textStop}: ${o.unsubUrl}`].join("\n");
   return { subject: t.subject, html: shell(inner, t.footer(esc(o.unsubUrl)), lang, t.pre), text };
+}
+
+// The one reminder, the day after the invite. Short on purpose: no meals, one button.
+export const INVITE_REMINDER = {
+  en: { subject: "Your meals are still waiting", title: "Your meals are still waiting", lead: "Open your account and get four recipes by email every morning at 7:00, sized to your calories.",
+    footer: (u: string) => `This is our last email to you unless you open your account, which confirms this address. <a href="${u}" style="color:#4f5953;">Delete my details now</a>.` },
+  pt: { subject: "As tuas refeições continuam à tua espera", title: "As tuas refeições continuam à tua espera", lead: "Abre a tua conta e recebe quatro receitas por email todas as manhãs às 7:00, à medida das tuas calorias.",
+    footer: (u: string) => `Este é o nosso último email, a não ser que abras a tua conta, o que confirma este endereço. <a href="${u}" style="color:#4f5953;">Apagar já os meus dados</a>.` },
+  br: { subject: "Suas refeições continuam te esperando", title: "Suas refeições continuam te esperando", lead: "Abra sua conta e receba quatro receitas por e-mail toda manhã às 7h, na medida das suas calorias.",
+    footer: (u: string) => `Este é nosso último e-mail, a não ser que você abra sua conta, o que confirma este endereço. <a href="${u}" style="color:#4f5953;">Apagar meus dados agora</a>.` },
+};
+
+export function renderInviteReminderEmail(o: { siteUrl: string; confirmUrl: string; unsubUrl: string; lang?: Lang }) {
+  const lang = asLang(o.lang), t = INVITE_REMINDER[lang], i = INVITE[lang];
+  const inner = hero(o.siteUrl, lang, { title: t.title, lead: t.lead, btn: { url: o.confirmUrl, label: i.btn }, plate: true });
+  const text = `${t.title}\n\n${t.lead}\n\n${i.btn}: ${o.confirmUrl}\n\n${t.footer("").replace(/ <a.*$/, "")}\n${i.textStop}: ${o.unsubUrl}`;
+  return { subject: t.subject, html: shell(inner, t.footer(esc(o.unsubUrl)), lang, t.lead), text };
 }
 
 export function renderDailyEmail(opts: { siteUrl: string; unsubUrl: string; clickToken?: string; dayIndex: number; dateLabel: string; intake: number; prot: number; imperial: boolean; lang?: Lang; diet?: "all" | "veg" | string[] }) {
