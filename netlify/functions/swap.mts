@@ -15,7 +15,7 @@ export default async (req: Request, context: Context) => {
   const sub = hash ? ((await store.get(subKey(hash), { type: "json" })) as Subscriber | null) : null;
   if (!hash || !sub || sub.status !== "active") {
     const t = T[lang];
-    return htmlPage(siteUrl, t.expiredTitle, `<p style="line-height:1.55;color:#6b655e;">${t.expiredBody(sitePath(siteUrl, lang))}</p>`, 410, lang);
+    return htmlPage(siteUrl, t.expiredTitle, `<p style="line-height:1.55;color:#4f5953;">${t.expiredBody(sitePath(siteUrl, lang))}</p>`, 410, lang);
   }
   lang = asLang(sub.lang || url.searchParams.get("l"));
   const local = localParts(new Date(), sub.tz, lang);

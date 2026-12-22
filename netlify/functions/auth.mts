@@ -12,14 +12,14 @@ export default async (req: Request, context: Context) => {
   const a = AUTH[lang];
   const store = subscribers();
   const login = TOKEN_RE.test(token) ? ((await store.get(loginKey(token), { type: "json" })) as { hash: string; exp: number } | null) : null;
-  const expired = () => htmlPage(siteUrl, a.expiredTitle, `<p style="line-height:1.55;color:#6b655e;">${a.expiredBody(loginPath(siteUrl, lang))}</p>`, 410, lang);
+  const expired = () => htmlPage(siteUrl, a.expiredTitle, `<p style="line-height:1.55;color:#4f5953;">${a.expiredBody(loginPath(siteUrl, lang))}</p>`, 410, lang);
 
   if (!login || login.exp < Date.now()) { if (login) await store.delete(loginKey(token)); return expired(); }
 
   if (req.method === "GET") {
     return htmlPage(siteUrl, a.pageTitle,
-      `<p style="line-height:1.55;color:#6b655e;margin:0 0 18px;">${a.pageBody}</p>
-<form method="post" action="/api/auth?t=${esc(token)}${lang !== "en" ? "&l=" + lang : ""}"><button type="submit" style="background:#2e6b4f;color:#fff;border:0;border-radius:8px;padding:11px 20px;font-size:15px;font-weight:600;cursor:pointer;">${a.pageBtn}</button></form>`, 200, lang);
+      `<p style="line-height:1.55;color:#4f5953;margin:0 0 18px;">${a.pageBody}</p>
+<form method="post" action="/api/auth?t=${esc(token)}${lang !== "en" ? "&l=" + lang : ""}"><button type="submit" style="background:#2e6b4f;color:#fff;border:0;border-radius:999px;padding:16px 30px;font-family:inherit;font-size:17px;font-weight:600;cursor:pointer;">${a.pageBtn}</button></form>`, 200, lang);
   }
 
   await store.delete(loginKey(token)); // one use only

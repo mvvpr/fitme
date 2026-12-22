@@ -15,10 +15,10 @@ export default async (req: Request, context: Context) => {
   const t = T[lang];
 
   if (req.method === "GET") {
-    if (!hash) return htmlPage(siteUrl, t.notSubTitle, `<p style="line-height:1.55;color:#6b655e;">${t.notSubBody}</p>`, 200, lang);
+    if (!hash) return htmlPage(siteUrl, t.notSubTitle, `<p style="line-height:1.55;color:#4f5953;">${t.notSubBody}</p>`, 200, lang);
     return htmlPage(siteUrl, t.stopTitle,
-      `<p style="line-height:1.55;color:#6b655e;margin:0 0 18px;">${t.stopBody}</p>
-<form method="post" action="/api/unsubscribe?u=${esc(token)}${lang !== "en" ? "&l=" + lang : ""}"><button type="submit" style="background:#2e6b4f;color:#fff;border:0;border-radius:8px;padding:11px 20px;font-size:15px;font-weight:600;cursor:pointer;">${t.stopBtn}</button></form>`, 200, lang);
+      `<p style="line-height:1.55;color:#4f5953;margin:0 0 18px;">${t.stopBody}</p>
+<form method="post" action="/api/unsubscribe?u=${esc(token)}${lang !== "en" ? "&l=" + lang : ""}"><button type="submit" style="background:#2e6b4f;color:#fff;border:0;border-radius:999px;padding:16px 30px;font-family:inherit;font-size:17px;font-weight:600;cursor:pointer;">${t.stopBtn}</button></form>`, 200, lang);
   }
 
   if (hash) {
@@ -35,7 +35,7 @@ export default async (req: Request, context: Context) => {
     const body = await req.text();
     if (body.includes("List-Unsubscribe=One-Click")) return new Response("Unsubscribed", { status: 200 });
   }
-  return htmlPage(siteUrl, t.doneTitle, `<p style="line-height:1.55;color:#6b655e;">${t.doneBody(sitePath(siteUrl, lang) + "#meals")}</p>`, 200, lang);
+  return htmlPage(siteUrl, t.doneTitle, `<p style="line-height:1.55;color:#4f5953;">${t.doneBody(sitePath(siteUrl, lang) + "#meals")}</p>`, 200, lang);
 };
 
 export const config: Config = { path: "/api/unsubscribe", method: ["GET", "POST"] };
