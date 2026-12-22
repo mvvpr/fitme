@@ -35,7 +35,9 @@ export type Subscriber = {
   reminders?: number;
   lastReminderAt?: string;
   // How the address was confirmed: a click in "email" (the first one), "r1" or "r2" (reminders), or signing up with "google".
-  confirmedVia?: "email" | "r1" | "r2" | "google";
+  confirmedVia?: "email" | "r1" | "r2" | "google" | "invite";
+  // When the one-off account invite went out (send-invite); nobody gets it twice.
+  inviteAt?: string;
   lastSentDate?: string;
   lastShopDate?: string;
   // Random code in the tracked links of the daily and Saturday emails (/api/go?c=…); maps back via clk/<token>.
@@ -638,12 +640,12 @@ export function renderReminderEmail(siteUrl: string, confirmUrl: string, unsubUr
 }
 
 // ---------- One-off account invite ----------
-// Sent once, by hand, to sign-ups that never confirmed. The button is the confirm link: it activates the emails, logs the
+// Sent once by send-invite to sign-ups that never confirmed. The button is the confirm link: it activates the emails, logs the
 // person in and opens the account. Shows a real day of meals at their own calories and proteins.
 export const INVITE = {
   en: {
     subject: "Four meals a day, sized to your calories", pre: "Open your free FitMe account in one tap.",
-    title: "Your meals are already sized to you",
+    title: "Your meals are ready",
     lead: "You're one step away from getting the ideal meals in your inbox. Sized to you, by you. Ready?",
     btn: "Open my free account",
     day: (k: string) => `A day at ${k}`,
@@ -652,7 +654,7 @@ export const INVITE = {
   },
   pt: {
     subject: "Quatro refeições por dia, à medida das tuas calorias", pre: "Abre a tua conta FitMe grátis com um toque.",
-    title: "As tuas refeições já estão à tua medida",
+    title: "As tuas refeições estão prontas",
     lead: "Estás a um passo de receber as refeições ideais no teu email. À tua medida, definidas por ti. Vamos a isso?",
     btn: "Abrir a minha conta grátis",
     day: (k: string) => `Um dia com ${k}`,
@@ -661,7 +663,7 @@ export const INVITE = {
   },
   br: {
     subject: "Quatro refeições por dia, na medida das suas calorias", pre: "Abra sua conta FitMe grátis com um toque.",
-    title: "Suas refeições já estão na sua medida",
+    title: "Suas refeições estão prontas",
     lead: "Você está a um passo de receber as refeições ideais no seu e-mail. Na sua medida, definidas por você. Vamos?",
     btn: "Abrir minha conta grátis",
     day: (k: string) => `Um dia com ${k}`,
