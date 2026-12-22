@@ -437,7 +437,7 @@ ${c.faq.map(([q, a]) => `<h3>${esc(q)}</h3>\n<p>${esc(a)}</p>`).join('\n')}
   if (!h.includes(`${SITE}${CALC.br.path}`)) throw new Error('calculator page: hreflang block not replaced');
   swap('<html lang="en">', `<html lang="${HTML_LANG[lang]}">`);
   swap('<body>', '<body class="calc">');
-  h = h.replace(/    <img class="plate"[^\n]*\n/, ''); // homepage only
+  h = h.replace(/    <div class="plate"[^\n]*\n/, ''); // homepage only
   swap('</head>', `${style}\n<script type="application/ld+json">${JSON.stringify(jsonld)}</script>\n</head>`);
   swap('<h1 id="h-welcome">Know exactly what to eat to lose weight.</h1>', `<h1 id="h-welcome">${esc(c.h1)}</h1>`);
   swap('<p class="lede">Your calories and a week of meals, planned for you.</p>', `<p class="lede">${esc(c.lede)}</p>`);
