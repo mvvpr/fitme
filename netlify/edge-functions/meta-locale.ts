@@ -64,13 +64,9 @@ export default async (req: Request, context: Context) => {
 <!--meta:end-->`;
   const STATIC = (globalThis as any).FITME_I18N?.STATIC;
   const html = translateBody((await res.text()), STATIC?.[lang]).replace(/<!--meta:start[\s\S]*?<!--meta:end-->/, block)
-    // Quiet homepage links: point them at this language's pages for crawlers that don't run the page script
-    // (the words stay English here; the page script translates them, and keeps them right when the visitor switches language).
-    .replace('href="/recipes/" data-href-en', `href="/${lang}/receitas/" data-href-en`)
-    .replace('href="/guides/calorie-deficit/" data-href-en', `href="/${lang}/guias/${lang === "br" ? "deficit-calorico" : "defice-calorico"}/" data-href-en`)
-    .replace('href="/guides/weight-loss-meal-plan/" data-href-en', `href="/${lang}/guias/${lang === "br" ? "cardapio-para-emagrecer" : "plano-alimentar-para-emagrecer"}/" data-href-en`)
-    .replace('href="/privacy.html" data-href-en', `href="/${lang}/privacy.html" data-href-en`)
-    .replace('href="/login/" data-href-en', `href="/${lang}/login/" data-href-en`)
+    // Links that carry their address per language (menu, homepage links, privacy): point them at this language's pages for
+    // crawlers that don't run the page script, which does the same in the browser.
+    .replace(/href="[^"]*"( data-href-en="[^"]*" data-href-pt="([^"]*)" data-href-br="([^"]*)")/g, (_m, attrs, pt, br) => `href="${lang === "br" ? br : pt}"${attrs}`)
     .replace(/<html lang="en">/, `<html lang="${lang === "br" ? "pt-BR" : "pt-PT"}">`);
   const headers = new Headers(res.headers);
   headers.delete("content-length");

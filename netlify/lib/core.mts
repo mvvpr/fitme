@@ -656,7 +656,7 @@ export function renderDailyEmail(opts: { siteUrl: string; unsubUrl: string; clic
     .concat(swapUrl ? [`${SWAP[lang].emailLead} ${SWAP[lang].emailLinkText}: ${swapUrl}`, ""] : [])
     .concat(meals.map((m: any) => {
       const ing = m.lines.map((l: any) => (l[0] === "~" ? `  - ${l[1]}` : `  - ${M.amountText(l, opts.imperial, lang).q} ${M.amountText(l, opts.imperial, lang).n}`)).join("\n");
-      const steps = m.rec.steps.map((s: string, i: number) => `  ${i + 1}. ${s}`).join("\n");
+      const steps = m.rec.steps.map((s: string, i: number) => `  ${i + 1}. ${M.stepText(s, opts.imperial)}`).join("\n");
       return `${m.slot.label.toUpperCase()}: ${m.rec.name} (${kcal(m.n.k)}, ${Math.round(m.n.p)} g ${t.protein.toLowerCase()})\n${t.ingredients}:\n${ing}\n${t.method}:\n${steps}\n`;
     }))
     .concat([`${t.textFull}: ${weekUrl}`, `${t.textAccount}: ${accountUrl}`, `${t.textUnsub}: ${opts.unsubUrl}`]).join("\n");
@@ -673,7 +673,7 @@ export function mealCards(meals: any[], siteUrl: string, imperial: boolean, lang
       const a = M.amountText(l, imperial, lang);
       return `<tr><td style="padding:3px 12px 3px 0;white-space:nowrap;font-family:Menlo,Consolas,monospace;font-size:13px;vertical-align:top;">${esc(a.q)}</td><td style="padding:3px 0;font-size:14px;">${esc(a.n)}</td></tr>`;
     }).join("");
-    const steps = m.rec.steps.map((st: string) => `<li style="margin:0 0 6px;">${esc(st)}</li>`).join("");
+    const steps = m.rec.steps.map((st: string) => `<li style="margin:0 0 6px;">${esc(M.stepText(st, imperial))}</li>`).join("");
     // Dish photo (JPEG, not WebP, so it shows in every mail app). Served from the site: public/img/email/<slug>.jpg.
     const photo = m.rec.img && !m.rec.noPhoto ? `<img src="${esc(siteUrl)}/img/email/${esc(m.rec.img)}.jpg" width="556" alt="${esc(m.rec.name)}" style="display:block;width:100%;max-width:100%;height:auto;border:0;border-radius:12px 12px 0 0;background:#e8e5df;">` : "";
     return `<tr><td style="height:14px;"></td></tr><tr><td style="background:${c.card};border:1px solid ${c.line};border-radius:12px;padding:0;overflow:hidden;">${photo}<div style="padding:18px 22px 20px;">
