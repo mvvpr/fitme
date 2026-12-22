@@ -76,26 +76,22 @@ export function cleanPlan(v: any): { plan?: Pick<Subscriber, "prots" | "diet">; 
 
 const PLAN_NOTICE = {
   en: { subject: "Your FitMe plan was updated", title: "Your meal plan was updated",
-    lead: (k: string, p: string) => `Your FitMe plan was just recalculated with this email: ${k} and ${p} protein a day. Your next email uses the new portions.`,
-    notYou: (u: string) => `Wasn't you? <a href="${u}" style="color:#2e6b4f;">Log in</a> to check your plan, or recalculate on FitMe to change it back.`, notYouText: "Wasn't you? Log in to check your plan" },
+    lead: (k: string, p: string) => `It's now ${k} and ${p} of protein a day. Your next email uses the new portions.`,
+    notYou: (u: string) => `Wasn't you? <a href="${u}" style="color:#ffffff;">Log in</a> to check your plan, or recalculate on FitMe to change it back.`, notYouText: "Wasn't you? Log in to check your plan" },
   pt: { subject: "O teu plano FitMe foi atualizado", title: "O teu plano de refeições foi atualizado",
-    lead: (k: string, p: string) => `O teu plano FitMe acabou de ser recalculado com este email: ${k} e ${p} de proteína por dia. O próximo email já usa as novas porções.`,
-    notYou: (u: string) => `Não foste tu? <a href="${u}" style="color:#2e6b4f;">Entra na tua conta</a> para veres o teu plano, ou recalcula no FitMe para o voltares a mudar.`, notYouText: "Não foste tu? Entra na tua conta para veres o teu plano" },
+    lead: (k: string, p: string) => `Tem agora ${k} e ${p} de proteína por dia. O próximo email já usa as novas porções.`,
+    notYou: (u: string) => `Não foste tu? <a href="${u}" style="color:#ffffff;">Entra na tua conta</a> para veres o teu plano, ou recalcula no FitMe para o voltares a mudar.`, notYouText: "Não foste tu? Entra na tua conta para veres o teu plano" },
   br: { subject: "Seu plano FitMe foi atualizado", title: "Seu plano de refeições foi atualizado",
-    lead: (k: string, p: string) => `Seu plano FitMe acabou de ser recalculado com este e-mail: ${k} e ${p} de proteína por dia. O próximo e-mail já usa as novas porções.`,
-    notYou: (u: string) => `Não foi você? <a href="${u}" style="color:#2e6b4f;">Entre na sua conta</a> para ver seu plano, ou recalcule no FitMe para mudar de volta.`, notYouText: "Não foi você? Entre na sua conta para ver seu plano" },
+    lead: (k: string, p: string) => `Agora são ${k} e ${p} de proteína por dia. O próximo e-mail já usa as novas porções.`,
+    notYou: (u: string) => `Não foi você? <a href="${u}" style="color:#ffffff;">Entre na sua conta</a> para ver seu plano, ou recalcule no FitMe para mudar de volta.`, notYouText: "Não foi você? Entre na sua conta para ver seu plano" },
 };
 
 export function renderPlanUpdatedEmail(siteUrl: string, st: { intake: number; prot: number; lang?: Lang }) {
-  const c = COLORS, lang = asLang(st.lang), t = PLAN_NOTICE[lang], loc = T[lang].locale;
+  const lang = asLang(st.lang), t = PLAN_NOTICE[lang], loc = T[lang].locale;
   const k = kcalL(st.intake, loc), p = `${st.prot.toLocaleString(loc)} g`;
   const login = `${siteUrl}${lang === "en" ? "" : "/" + lang}/login/`;
-  const inner = `<tr><td style="background:${c.card};border:1px solid ${c.line};border-radius:12px;padding:28px 24px;">
-<h1 style="margin:0 0 10px;font-size:22px;line-height:1.25;">${t.title}</h1>
-<p style="margin:0 0 14px;font-size:15px;line-height:1.55;color:${c.muted};">${t.lead(k, p)}</p>
-<p style="margin:0;font-size:14px;line-height:1.55;color:${c.muted};">${t.notYou(esc(login))}</p>
-</td></tr>`;
-  return { subject: t.subject, html: shell(siteUrl, inner, T[lang].confirmFooter, lang), text: `${t.title}\n\n${t.lead(k, p)}\n\n${t.notYouText}: ${login}` };
+  const inner = hero(siteUrl, lang, { title: t.title, lead: t.lead(k, p), note: t.notYou(esc(login)) });
+  return { subject: t.subject, html: shell(inner, T[lang].confirmFooter, lang, t.lead(k, p)), text: `${t.title}\n\n${t.lead(k, p)}\n\n${t.notYouText}: ${login}` };
 }
 
 export const INTEREST_TEXT = "Tick if you're interested and FitMe may email you about it. You can untick at any time.";
@@ -318,7 +314,7 @@ function addGreeting(mail: Mail) {
   const name = (mail.firstName || "").trim();
   if (!name) return { html: mail.html.replace("<!--greet-->", ""), text: mail.text };
   const hi = `${GREET[asLang(mail.lang)]} ${name},`;
-  const row = `<tr><td style="padding:0 4px 12px;font-size:17px;font-weight:600;color:${COLORS.ink};">${esc(hi)}</td></tr>`;
+  const row = `<p style="margin:0 0 6px;font-size:17px;line-height:1.4;color:#dcebe2;">${esc(hi)}</p>`;
   return { html: mail.html.replace("<!--greet-->", row), text: `${hi}\n\n${mail.text}` };
 }
 
@@ -482,107 +478,124 @@ export const sitePath = (siteUrl: string, lang?: Lang) => (lang === "pt" || lang
 export const T = {
   en: {
     htmlLang: "en", locale: "en-GB",
+    dayTitle: (d: string) => `Your ${d} meals`, dayLine: (k: string, p: string) => `${k} and ${p} of protein`, mealProt: (p: string) => `${p} protein`, dayRest: (cb: string, f: string) => `The day also has ${cb} of carbs and ${f} of fat.`, recipes: "Today's recipes", weekBtn: "See the full week",
     confirmTitle: "Confirm your daily meal plan", updateTitle: "Confirm your updated meal plan",
-    confirmLead: "Tap the button below to start getting your FitMe meal plan every morning at 7:00: four high-protein meals with ingredients and method, sized to your calories. Every Saturday you'll also get your shopping list for the week.",
-    updateLead: "You asked to update the calories behind your daily FitMe meal plan. Confirm to apply the new portions.",
-    confirmBtn: "Confirm subscription", updateBtn: "Confirm update",
+    confirmLead: "Four high-protein meals sized to your calories, in your inbox every morning at 7:00. On Saturdays, your shopping list too.",
+    updateLead: "You asked to change the calories behind your meal plan. Confirm to get the new portions.",
+    confirmBtn: "Confirm my email", updateBtn: "Confirm update",
     ignore: "If you didn't sign up, ignore this email and nothing will happen.", confirmFooter: "You're receiving this because this address was entered on FitMe.",
     yourDayPlan: (d: string) => `Your ${d} meal plan`, calories: "Calories", protein: "Protein", carbs: "Carbs", fat: "Fat", macro: ["P", "C", "F"],
     ingredients: "Ingredients", method: "Method", fullWeek: "See the full week and shopping list on FitMe →",
-    footer: (k: string, home: string, account: string, unsub: string) => `Portions are sized for your daily intake of ${k}. Nutrition is estimated from standard ingredient values, so check labels if you have allergies. This is not medical advice.<br>Change your proteins or details in <a href="${account}" style="color:#6b655e;">your account</a>. To change your calories, recalculate on <a href="${home}" style="color:#6b655e;">FitMe</a> with the same email. <a href="${unsub}" style="color:#6b655e;">Unsubscribe</a>.`,
+    footer: (k: string, home: string, account: string, unsub: string) => `Portions are sized for ${k} a day. Nutrition is estimated, so check labels if you have allergies. Not medical advice.<br><br><a href="${account}" style="color:#4f5953;">Change proteins or details</a> · <a href="${home}" style="color:#4f5953;">Change calories</a> (use this same email) · <a href="${unsub}" style="color:#4f5953;">Unsubscribe</a>`,
     subject: (d: string, lunch: string) => `Your ${d} meal plan: ${lunch} & more`,
     textFull: "Full week", textAccount: "Your account", textUnsub: "Unsubscribe", textConfirm: "Confirm",
     expiredTitle: "This link has expired", expiredBody: (u: string) => `It may have been used already or replaced by a newer email. You can <a href="${u}" style="color:#2e6b4f;">sign up again on FitMe</a>.`,
     notSubTitle: "You're not subscribed", notSubBody: "This address isn't on the FitMe daily email list anymore.",
     stopTitle: "Stop the daily meal plan?", stopBody: "You'll stop getting FitMe emails and we'll delete your email address and settings.", stopBtn: "Unsubscribe",
-    shopSubject: "Your shopping list for the week is ready", shopTitle: "Your shopping list for the week is ready",
-    shopIntro: (n: number, k: string) => `${n} items for the week's 28 meals, sized to your daily intake of ${k}.`,
-    shopTip: "Open it in the supermarket and tap items off as you go. Your ticks save as you shop, on any device.", shopBtn: "Open my list",
+    shopSubject: "Your shopping list for the week is ready", shopTitle: "Your shopping list is ready",
+    shopIntro: (n: number, k: string) => `${n} items for the whole week, sized to ${k} a day.`,
+    shopTip: "Tap items off as you shop. Your ticks are saved.", shopBtn: "Open my list",
     shopFallback: "Can't open it? Here's this week's list", shopFallbackText: "This week's list",
-    shopExtras: "Herbs, spices & extras (check your cupboard)", shopCta: "See this week's recipes on FitMe →",
-    shopFooter: (home: string, account: string, unsub: string) => `You get this list every Saturday as part of your FitMe meal plan. Change your proteins or details in <a href="${account}" style="color:#6b655e;">your account</a>. To change your calories, recalculate on <a href="${home}" style="color:#6b655e;">FitMe</a> with the same email. <a href="${unsub}" style="color:#6b655e;">Unsubscribe</a>.`,
+    shopExtras: "Herbs, spices & extras (check your cupboard)", shopCta: "See this week's recipes",
+    shopFooter: (home: string, account: string, unsub: string) => `<a href="${account}" style="color:#4f5953;">Change proteins or details</a> · <a href="${home}" style="color:#4f5953;">Change calories</a> (use this same email) · <a href="${unsub}" style="color:#4f5953;">Unsubscribe</a>`,
     doneTitle: "You're unsubscribed", doneBody: (u: string) => `Your email and settings have been deleted. You can <a href="${u}" style="color:#2e6b4f;">sign up again</a> any time.`,
   },
   pt: {
     htmlLang: "pt-PT", locale: "pt-PT",
+    dayTitle: (d: string) => `As tuas refeições de ${d}`, dayLine: (k: string, p: string) => `${k} e ${p} de proteína`, mealProt: (p: string) => `${p} de proteína`, dayRest: (cb: string, f: string) => `O dia tem ainda ${cb} de hidratos e ${f} de gordura.`, recipes: "As receitas de hoje", weekBtn: "Ver a semana completa",
     confirmTitle: "Confirma o teu plano de refeições diário", updateTitle: "Confirma o teu plano de refeições atualizado",
-    confirmLead: "Carrega no botão abaixo para começares a receber o teu plano de refeições FitMe todas as manhãs às 7:00: quatro refeições ricas em proteína, com ingredientes e preparação, ajustadas às tuas calorias. Ao sábado recebes também a lista de compras da semana.",
-    updateLead: "Pediste para atualizar as calorias do teu plano de refeições diário FitMe. Confirma para aplicar as novas porções.",
-    confirmBtn: "Confirmar subscrição", updateBtn: "Confirmar atualização",
+    confirmLead: "Quatro refeições ricas em proteína, ajustadas às tuas calorias, no teu email todas as manhãs às 7:00. Ao sábado, também a lista de compras.",
+    updateLead: "Pediste para mudar as calorias do teu plano de refeições. Confirma para receberes as novas porções.",
+    confirmBtn: "Confirmar o meu email", updateBtn: "Confirmar atualização",
     ignore: "Se não fizeste esta subscrição, ignora este email e nada acontecerá.", confirmFooter: "Recebes este email porque este endereço foi introduzido no FitMe.",
     yourDayPlan: (d: string) => `O teu plano de ${d}`, calories: "Calorias", protein: "Proteína", carbs: "Hidratos", fat: "Gordura", macro: ["P", "H", "G"],
     ingredients: "Ingredientes", method: "Preparação", fullWeek: "Vê a semana completa e a lista de compras no FitMe →",
-    footer: (k: string, home: string, account: string, unsub: string) => `As porções estão ajustadas à tua ingestão diária de ${k}. Os valores nutricionais são estimados a partir de valores-padrão dos ingredientes, por isso confirma os rótulos se tiveres alergias. Não é aconselhamento médico.<br>Muda as proteínas ou os teus dados na <a href="${account}" style="color:#6b655e;">tua conta</a>. Para mudar as calorias, recalcula no <a href="${home}" style="color:#6b655e;">FitMe</a> com o mesmo email. <a href="${unsub}" style="color:#6b655e;">Cancelar subscrição</a>.`,
+    footer: (k: string, home: string, account: string, unsub: string) => `Porções ajustadas a ${k} por dia. Os valores nutricionais são estimados, por isso confirma os rótulos se tiveres alergias. Não é aconselhamento médico.<br><br><a href="${account}" style="color:#4f5953;">Mudar proteínas ou dados</a> · <a href="${home}" style="color:#4f5953;">Mudar calorias</a> (usa este mesmo email) · <a href="${unsub}" style="color:#4f5953;">Cancelar subscrição</a>`,
     subject: (d: string, lunch: string) => `O teu plano de ${d}: ${lunch} ao almoço`,
     textFull: "Semana completa", textAccount: "A tua conta", textUnsub: "Cancelar subscrição", textConfirm: "Confirmar",
     expiredTitle: "Este link expirou", expiredBody: (u: string) => `Pode já ter sido usado ou substituído por um email mais recente. Podes <a href="${u}" style="color:#2e6b4f;">voltar a subscrever no FitMe</a>.`,
     notSubTitle: "Não tens subscrição ativa", notSubBody: "Este endereço já não está na lista do email diário do FitMe.",
     stopTitle: "Parar o plano de refeições diário?", stopBody: "Deixas de receber emails do FitMe e apagamos o teu endereço de email e as tuas definições.", stopBtn: "Cancelar subscrição",
-    shopSubject: "A tua lista de compras da semana está pronta", shopTitle: "A tua lista de compras da semana está pronta",
-    shopIntro: (n: number, k: string) => `${n} produtos para as 28 refeições da semana, ajustados à tua ingestão diária de ${k}.`,
-    shopTip: "Abre-a no supermercado e vai riscando os produtos. O que riscas fica guardado, em qualquer dispositivo.", shopBtn: "Abrir a minha lista",
+    shopSubject: "A tua lista de compras da semana está pronta", shopTitle: "A tua lista de compras está pronta",
+    shopIntro: (n: number, k: string) => `${n} produtos para a semana toda, ajustados a ${k} por dia.`,
+    shopTip: "Vai riscando os produtos no supermercado. O que riscas fica guardado.", shopBtn: "Abrir a minha lista",
     shopFallback: "Não consegues abrir? Aqui está a lista desta semana", shopFallbackText: "A lista desta semana",
-    shopExtras: "Ervas, especiarias e extras (confirma na despensa)", shopCta: "Vê as receitas desta semana no FitMe →",
-    shopFooter: (home: string, account: string, unsub: string) => `Recebes esta lista todos os sábados como parte do teu plano de refeições FitMe. Muda as proteínas ou os teus dados na <a href="${account}" style="color:#6b655e;">tua conta</a>. Para mudar as calorias, recalcula no <a href="${home}" style="color:#6b655e;">FitMe</a> com o mesmo email. <a href="${unsub}" style="color:#6b655e;">Cancelar subscrição</a>.`,
+    shopExtras: "Ervas, especiarias e extras (confirma na despensa)", shopCta: "Ver as receitas da semana",
+    shopFooter: (home: string, account: string, unsub: string) => `<a href="${account}" style="color:#4f5953;">Mudar proteínas ou dados</a> · <a href="${home}" style="color:#4f5953;">Mudar calorias</a> (usa este mesmo email) · <a href="${unsub}" style="color:#4f5953;">Cancelar subscrição</a>`,
     doneTitle: "Subscrição cancelada", doneBody: (u: string) => `O teu email e as tuas definições foram apagados. Podes <a href="${u}" style="color:#2e6b4f;">voltar a subscrever</a> quando quiseres.`,
   },
   br: {
     htmlLang: "pt-BR", locale: "pt-BR",
+    dayTitle: (d: string) => `Suas refeições de ${d}`, dayLine: (k: string, p: string) => `${k} e ${p} de proteína`, mealProt: (p: string) => `${p} de proteína`, dayRest: (cb: string, f: string) => `O dia tem ainda ${cb} de carboidratos e ${f} de gordura.`, recipes: "As receitas de hoje", weekBtn: "Ver a semana completa",
     confirmTitle: "Confirme seu plano de refeições diário", updateTitle: "Confirme seu plano de refeições atualizado",
-    confirmLead: "Toque no botão abaixo para começar a receber seu plano de refeições FitMe toda manhã às 7h: quatro refeições ricas em proteína, com ingredientes e modo de preparo, na medida das suas calorias. Aos sábados você também recebe a lista de compras da semana.",
-    updateLead: "Você pediu para atualizar as calorias do seu plano de refeições diário FitMe. Confirme para aplicar as novas porções.",
-    confirmBtn: "Confirmar inscrição", updateBtn: "Confirmar atualização",
+    confirmLead: "Quatro refeições ricas em proteína, na medida das suas calorias, no seu e-mail toda manhã às 7h. Aos sábados, a lista de compras também.",
+    updateLead: "Você pediu para mudar as calorias do seu plano de refeições. Confirme para receber as novas porções.",
+    confirmBtn: "Confirmar meu e-mail", updateBtn: "Confirmar atualização",
     ignore: "Se você não fez essa inscrição, ignore este e-mail e nada vai acontecer.", confirmFooter: "Você está recebendo este e-mail porque este endereço foi informado no FitMe.",
     yourDayPlan: (d: string) => `Seu plano de ${d}`, calories: "Calorias", protein: "Proteína", carbs: "Carboidratos", fat: "Gordura", macro: ["P", "C", "G"],
     ingredients: "Ingredientes", method: "Modo de preparo", fullWeek: "Veja a semana completa e a lista de compras no FitMe →",
-    footer: (k: string, home: string, account: string, unsub: string) => `As porções estão na medida da sua ingestão diária de ${k}. Os valores nutricionais são estimados a partir de valores-padrão dos ingredientes, então confira os rótulos se tiver alergias. Não é orientação médica.<br>Mude as proteínas ou seus dados na <a href="${account}" style="color:#6b655e;">sua conta</a>. Para mudar as calorias, recalcule no <a href="${home}" style="color:#6b655e;">FitMe</a> com o mesmo e-mail. <a href="${unsub}" style="color:#6b655e;">Cancelar inscrição</a>.`,
+    footer: (k: string, home: string, account: string, unsub: string) => `Porções na medida de ${k} por dia. Os valores nutricionais são estimados, então confira os rótulos se tiver alergias. Não é orientação médica.<br><br><a href="${account}" style="color:#4f5953;">Mudar proteínas ou dados</a> · <a href="${home}" style="color:#4f5953;">Mudar calorias</a> (use este mesmo e-mail) · <a href="${unsub}" style="color:#4f5953;">Cancelar inscrição</a>`,
     subject: (d: string, lunch: string) => `Seu plano de ${d}: ${lunch} no almoço`,
     textFull: "Semana completa", textAccount: "Sua conta", textUnsub: "Cancelar inscrição", textConfirm: "Confirmar",
     expiredTitle: "Este link expirou", expiredBody: (u: string) => `Ele pode já ter sido usado ou substituído por um e-mail mais recente. Você pode <a href="${u}" style="color:#2e6b4f;">se inscrever de novo no FitMe</a>.`,
     notSubTitle: "Você não está inscrito", notSubBody: "Este endereço não está mais na lista do e-mail diário do FitMe.",
     stopTitle: "Parar o plano de refeições diário?", stopBody: "Você deixa de receber os e-mails do FitMe e apagamos seu endereço de e-mail e suas configurações.", stopBtn: "Cancelar inscrição",
-    shopSubject: "Sua lista de compras da semana está pronta", shopTitle: "Sua lista de compras da semana está pronta",
-    shopIntro: (n: number, k: string) => `${n} itens para as 28 refeições da semana, na medida da sua ingestão diária de ${k}.`,
-    shopTip: "Abra no mercado e vá marcando os itens. O que você marca fica salvo, em qualquer aparelho.", shopBtn: "Abrir minha lista",
+    shopSubject: "Sua lista de compras da semana está pronta", shopTitle: "Sua lista de compras está pronta",
+    shopIntro: (n: number, k: string) => `${n} itens para a semana toda, na medida de ${k} por dia.`,
+    shopTip: "Vá marcando os itens no mercado. O que você marca fica salvo.", shopBtn: "Abrir minha lista",
     shopFallback: "Não consegue abrir? Aqui está a lista desta semana", shopFallbackText: "A lista desta semana",
-    shopExtras: "Ervas, temperos e extras (confira na despensa)", shopCta: "Veja as receitas desta semana no FitMe →",
-    shopFooter: (home: string, account: string, unsub: string) => `Você recebe esta lista todo sábado como parte do seu plano de refeições FitMe. Mude as proteínas ou seus dados na <a href="${account}" style="color:#6b655e;">sua conta</a>. Para mudar as calorias, recalcule no <a href="${home}" style="color:#6b655e;">FitMe</a> com o mesmo e-mail. <a href="${unsub}" style="color:#6b655e;">Cancelar inscrição</a>.`,
+    shopExtras: "Ervas, temperos e extras (confira na despensa)", shopCta: "Ver as receitas da semana",
+    shopFooter: (home: string, account: string, unsub: string) => `<a href="${account}" style="color:#4f5953;">Mudar proteínas ou dados</a> · <a href="${home}" style="color:#4f5953;">Mudar calorias</a> (use este mesmo e-mail) · <a href="${unsub}" style="color:#4f5953;">Cancelar inscrição</a>`,
     doneTitle: "Inscrição cancelada", doneBody: (u: string) => `Seu e-mail e suas configurações foram apagados. Você pode <a href="${u}" style="color:#2e6b4f;">se inscrever de novo</a> quando quiser.`,
   },
 };
-export const COLORS = { bg: "#f0eee9", card: "#fbfaf7", ink: "#1e1c1a", muted: "#6b655e", line: "#ddd8cf", accent: "#2e6b4f", matcha: "#8fb339" };
+export const COLORS = { bg: "#fbfbf8", card: "#ffffff", ink: "#1e1c1a", muted: "#4f5953", line: "#e2e5dc", accent: "#2e6b4f", matcha: "#8fb339", lime: "#c6e27a", limeInk: "#15291f", onGreen: "#dcebe2" };
 
 export function esc(t: unknown) {
   return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 const kcalL = (v: number, loc: string) => (Math.round(v / 10) * 10).toLocaleString(loc) + " kcal";
 
-function shell(siteUrl: string, inner: string, footer: string, lang: Lang = "en") {
+const FONT = "Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
+
+// Every email: a green block with the one thing that matters, plain content under it, small print at the end.
+// pre = the preview line mail apps show next to the subject.
+function shell(inner: string, footer: string, lang: Lang = "en", pre = "") {
   const c = COLORS;
-  return `<!doctype html><html lang="${T[lang].htmlLang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"></head>
-<body style="margin:0;padding:0;background:${c.bg};font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:${c.ink};">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${c.bg};"><tr><td align="center" style="padding:24px 12px;">
+  return `<!doctype html><html lang="${T[lang].htmlLang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light">
+<style>@media (min-width:640px){.w{padding:24px 0 !important}.hero{border-radius:24px !important;padding:32px 40px 36px !important}.hp{padding-bottom:0 !important}.b{padding-left:40px !important;padding-right:40px !important}.h1{font-size:46px !important}}</style></head>
+<body style="margin:0;padding:0;background:${c.bg};font-family:${FONT};color:${c.ink};-webkit-text-size-adjust:100%;">
+${pre ? `<div style="display:none;max-height:0;overflow:hidden;opacity:0;">${esc(pre)}${"&#8199;&#847; ".repeat(40)}</div>` : ""}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${c.bg}" style="background:${c.bg};"><tr><td class="w" align="center" style="padding:0;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;">
-<tr><td style="padding:0 4px 16px;"><a href="${esc(sitePath(siteUrl, lang))}" style="text-decoration:none;color:${c.ink};">
-<img src="${esc(siteUrl)}/brand/fitme-icon-512.png" width="36" height="36" alt="" style="vertical-align:middle;border-radius:9px;border:0;">
-<span style="font-size:24px;font-weight:700;letter-spacing:-0.5px;vertical-align:middle;margin-left:8px;">Fit<span style="color:${c.accent};">Me</span></span></a></td></tr>
-<!--greet-->${inner}
-<tr><td style="padding:18px 4px 0;font-size:12px;line-height:1.5;color:${c.muted};">${footer}</td></tr>
+${inner}
+<tr><td class="b" style="padding:28px 20px 36px;font-size:13px;line-height:1.6;color:${c.muted};">${footer}</td></tr>
 </table></td></tr></table></body></html>`;
 }
 
+// A pill button that also holds its shape in Outlook (the colour sits on the table cell).
+function pill(url: string, label: string, bg: string, ink: string) {
+  return `<table role="presentation" cellpadding="0" cellspacing="0"><tr><td bgcolor="${bg}" style="background:${bg};border-radius:999px;"><a href="${esc(url)}" style="display:inline-block;padding:16px 30px;font-size:17px;line-height:1.2;font-weight:600;color:${ink};text-decoration:none;border-radius:999px;">${label}</a></td></tr></table>`;
+}
+
+// The green block. lead and note are HTML; title is plain text from our own strings.
+function hero(siteUrl: string, lang: Lang, o: { title: string; lead: string; btn?: { url: string; label: string }; note?: string; plate?: boolean }) {
+  const c = COLORS;
+  return `<tr><td class="hero${o.plate ? " hp" : ""}" bgcolor="${c.accent}" style="background:${c.accent};padding:24px 20px ${o.plate ? 0 : 32}px;color:#ffffff;">
+<a href="${esc(sitePath(siteUrl, lang))}" style="text-decoration:none;color:#ffffff;"><img src="${esc(siteUrl)}/img/email/mark.png" width="36" height="36" alt="" style="vertical-align:middle;border:0;"><span style="font-size:24px;font-weight:700;letter-spacing:-0.5px;vertical-align:middle;margin-left:10px;">Fit<span style="color:${c.lime};">Me</span></span></a>
+<div style="height:32px;line-height:32px;font-size:1px;">&nbsp;</div>
+<!--greet--><h1 class="h1" style="margin:0 0 12px;font-size:38px;line-height:1.06;font-weight:800;letter-spacing:-1.3px;color:#ffffff;">${o.title}</h1>
+<p style="margin:0;font-size:18px;line-height:1.45;color:${c.onGreen};">${o.lead}</p>
+${o.btn ? `<div style="padding:24px 0 0;">${pill(o.btn.url, o.btn.label, c.lime, c.limeInk)}</div>` : ""}${o.note ? `<p style="margin:22px 0 0;font-size:15px;line-height:1.5;color:${c.onGreen};">${o.note}</p>` : ""}${o.plate ? `<div style="padding:32px 0 0;text-align:center;"><img src="${esc(siteUrl)}/img/email/plate-top.jpg" width="320" alt="" style="display:block;width:100%;max-width:320px;height:auto;margin:0 auto;border:0;"></div>` : ""}
+</td></tr>`;
+}
+
 export function renderConfirmEmail(siteUrl: string, confirmUrl: string, isUpdate: boolean, lang: Lang = "en") {
-  const c = COLORS, t = T[lang];
+  const t = T[lang];
   const title = isUpdate ? t.updateTitle : t.confirmTitle;
   const lead = isUpdate ? t.updateLead : t.confirmLead;
-  const inner = `<tr><td style="background:${c.card};border:1px solid ${c.line};border-radius:12px;padding:28px 24px;">
-<h1 style="margin:0 0 10px;font-size:22px;line-height:1.25;">${title}</h1>
-<p style="margin:0 0 22px;font-size:15px;line-height:1.55;color:${c.muted};">${lead}</p>
-<a href="${esc(confirmUrl)}" style="display:inline-block;background:${c.accent};color:#ffffff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 22px;border-radius:8px;">${isUpdate ? t.updateBtn : t.confirmBtn}</a>
-<p style="margin:22px 0 0;font-size:13px;line-height:1.5;color:${c.muted};">${t.ignore}</p>
-</td></tr>`;
+  const inner = hero(siteUrl, lang, { title, lead, btn: { url: confirmUrl, label: isUpdate ? t.updateBtn : t.confirmBtn }, plate: !isUpdate });
   const text = `${title}\n\n${lead}\n\n${t.textConfirm}: ${confirmUrl}\n\n${t.ignore}`;
-  return { subject: title, html: shell(siteUrl, inner, t.confirmFooter, lang), text };
+  return { subject: title, html: shell(inner, `${t.ignore} ${t.confirmFooter}`, lang, lead), text };
 }
 
 // ---------- Confirmation reminders ----------
@@ -590,42 +603,38 @@ export function renderConfirmEmail(siteUrl: string, confirmUrl: string, isUpdate
 export const REMINDER = {
   en: {
     1: { subject: "Your meal plan is one click away", title: "Your meal plan is one click away",
-      lead: "You signed up for FitMe but haven't confirmed your email yet. Tap below and your first high-protein meal plan arrives tomorrow morning at 7:00." },
+      lead: "Confirm your email and your first high-protein meal plan arrives tomorrow at 7:00." },
     2: { subject: "Last reminder: confirm to get your meal plan", title: "Last reminder",
-      lead: "This is the last reminder we'll send. Confirm your email to start getting your FitMe meal plan every morning at 7:00. If you've changed your mind, just ignore this email." },
+      lead: "Confirm your email to get your meal plan every morning at 7:00. Changed your mind? Ignore this email and we won't write again." },
     btn: "Confirm my email",
-    footer: (unsub: string) => `You're receiving this because this address was entered on FitMe and hasn't been confirmed. <a href="${unsub}" style="color:#6b655e;">Don't send me reminders</a>.`,
+    footer: (unsub: string) => `You're receiving this because this address was entered on FitMe and hasn't been confirmed. <a href="${unsub}" style="color:#4f5953;">Don't send me reminders</a>.`,
     textStop: "Don't send me reminders",
   },
   pt: {
     1: { subject: "O teu plano de refeições está a um clique", title: "O teu plano de refeições está a um clique",
-      lead: "Inscreveste-te no FitMe mas ainda não confirmaste o teu email. Carrega abaixo e o teu primeiro plano de refeições rico em proteína chega amanhã de manhã, às 7:00." },
+      lead: "Confirma o teu email e o teu primeiro plano de refeições rico em proteína chega amanhã às 7:00." },
     2: { subject: "Último lembrete: confirma para receberes o teu plano", title: "Último lembrete",
-      lead: "Este é o último lembrete que te enviamos. Confirma o teu email para começares a receber o teu plano de refeições FitMe todas as manhãs às 7:00. Se mudaste de ideias, basta ignorares este email." },
+      lead: "Confirma o teu email para receberes o teu plano de refeições todas as manhãs às 7:00. Mudaste de ideias? Ignora este email e não voltamos a escrever." },
     btn: "Confirmar o meu email",
-    footer: (unsub: string) => `Recebes este email porque este endereço foi introduzido no FitMe e ainda não foi confirmado. <a href="${unsub}" style="color:#6b655e;">Não quero receber lembretes</a>.`,
+    footer: (unsub: string) => `Recebes este email porque este endereço foi introduzido no FitMe e ainda não foi confirmado. <a href="${unsub}" style="color:#4f5953;">Não quero receber lembretes</a>.`,
     textStop: "Não quero receber lembretes",
   },
   br: {
     1: { subject: "Falta só 1 clique pro seu plano de refeições", title: "Falta só 1 clique pro seu plano de refeições",
-      lead: "Você se inscreveu no FitMe, mas ainda não confirmou seu e-mail. Toque abaixo e seu primeiro plano de refeições rico em proteína chega amanhã cedo, às 7h." },
+      lead: "Confirme seu e-mail e seu primeiro plano de refeições rico em proteína chega amanhã às 7h." },
     2: { subject: "Último lembrete: confirme pra receber seu plano", title: "Último lembrete",
-      lead: "Esse é o último lembrete que vamos te mandar. Confirme seu e-mail para começar a receber seu plano de refeições FitMe toda manhã às 7h. Se mudou de ideia, é só ignorar este e-mail." },
+      lead: "Confirme seu e-mail para receber seu plano de refeições toda manhã às 7h. Mudou de ideia? Ignore este e-mail e não escrevemos mais." },
     btn: "Confirmar meu e-mail",
-    footer: (unsub: string) => `Você está recebendo este e-mail porque este endereço foi informado no FitMe e ainda não foi confirmado. <a href="${unsub}" style="color:#6b655e;">Não quero receber lembretes</a>.`,
+    footer: (unsub: string) => `Você está recebendo este e-mail porque este endereço foi informado no FitMe e ainda não foi confirmado. <a href="${unsub}" style="color:#4f5953;">Não quero receber lembretes</a>.`,
     textStop: "Não quero receber lembretes",
   },
 };
 
 export function renderReminderEmail(siteUrl: string, confirmUrl: string, unsubUrl: string, n: 1 | 2, lang: Lang = "en") {
-  const c = COLORS, r = REMINDER[lang], m = r[n];
-  const inner = `<tr><td style="background:${c.card};border:1px solid ${c.line};border-radius:12px;padding:28px 24px;">
-<h1 style="margin:0 0 10px;font-size:22px;line-height:1.25;">${m.title}</h1>
-<p style="margin:0 0 22px;font-size:15px;line-height:1.55;color:${c.muted};">${m.lead}</p>
-<a href="${esc(confirmUrl)}" style="display:inline-block;background:${c.accent};color:#ffffff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 22px;border-radius:8px;">${r.btn}</a>
-</td></tr>`;
+  const r = REMINDER[lang], m = r[n];
+  const inner = hero(siteUrl, lang, { title: m.title, lead: m.lead, btn: { url: confirmUrl, label: r.btn }, plate: true });
   const text = `${m.title}\n\n${m.lead}\n\n${r.btn}: ${confirmUrl}\n\n${r.textStop}: ${unsubUrl}`;
-  return { subject: m.subject, html: shell(siteUrl, inner, r.footer(esc(unsubUrl)), lang), text };
+  return { subject: m.subject, html: shell(inner, r.footer(esc(unsubUrl)), lang, m.lead), text };
 }
 
 export function renderDailyEmail(opts: { siteUrl: string; unsubUrl: string; clickToken?: string; dayIndex: number; dateLabel: string; intake: number; prot: number; imperial: boolean; lang?: Lang; diet?: "all" | "veg" | string[] }) {
@@ -639,17 +648,9 @@ export function renderDailyEmail(opts: { siteUrl: string; unsubUrl: string; clic
   const meals = M.buildDay(opts.dayIndex, opts.intake, opts.prot, lang, opts.diet);
   const tot = M.dayTotals(meals);
   const dayName = lang === "en" ? M.DAY_NAMES[opts.dayIndex] : (globalThis as any)[lang === "br" ? "FITME_MEALS_BR" : "FITME_MEALS_PT"].days[opts.dayIndex].toLowerCase();
-  const swapRow = swapUrl ? `<tr><td style="padding:12px 4px 0;font-size:14px;color:${c.muted};">${SWAP[lang].emailLead} <a href="${esc(swapUrl)}" style="color:${c.accent};font-weight:600;">${SWAP[lang].emailLink}</a></td></tr>` : "";
-  const summary = `<tr><td style="background:${c.card};border:1px solid ${c.line};border-radius:12px;padding:20px 22px;">
-<div style="font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:${c.muted};">${esc(opts.dateLabel)}</div>
-<h1 style="margin:4px 0 12px;font-size:24px;line-height:1.2;">${t.yourDayPlan(dayName)}</h1>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:13px;color:${c.muted};"><tr>
-<td style="padding-right:10px;">${t.calories}<br><b style="font-size:16px;color:${c.ink};">${kcal(tot.k)}</b> <span>/ ${kcal(opts.intake)}</span></td>
-<td style="padding-right:10px;">${t.protein}<br><b style="font-size:16px;color:${c.ink};">${Math.round(tot.p)} g</b> <span>/ ${opts.prot} g</span></td>
-<td style="padding-right:10px;">${t.carbs}<br><b style="font-size:16px;color:${c.ink};">${Math.round(tot.c)} g</b></td>
-<td>${t.fat}<br><b style="font-size:16px;color:${c.ink};">${Math.round(tot.f)} g</b></td></tr></table></td></tr>`;
-  const cards = mealCards(meals, opts.siteUrl, opts.imperial, lang);
-  const cta = `<tr><td style="padding:18px 4px 0;font-size:14px;"><a href="${esc(weekUrl)}" style="color:${c.accent};font-weight:600;">${t.fullWeek}</a></td></tr>`;
+  const line = t.dayLine(kcal(tot.k), `${Math.round(tot.p)} g`);
+  const top = hero(opts.siteUrl, lang, { title: t.dayTitle(dayName), lead: line, note: swapUrl ? `<a href="${esc(swapUrl)}" style="color:${c.lime};font-weight:600;">${SWAP[lang].btn}</a>` : "" });
+  const cta = `<tr><td class="b" style="padding:32px 20px 4px;">${pill(weekUrl, t.weekBtn, c.accent, "#ffffff")}</td></tr>`;
   const footer = t.footer(kcal(opts.intake), esc(homeUrl), esc(accountUrl), esc(opts.unsubUrl));
   const subject = t.subject(dayName, meals[1].rec.name);
   const text = [`${t.yourDayPlan(dayName)} (${opts.dateLabel})`, `${t.calories} ${kcal(tot.k)} / ${kcal(opts.intake)} · ${t.protein} ${Math.round(tot.p)} g`, ""]
@@ -660,31 +661,41 @@ export function renderDailyEmail(opts: { siteUrl: string; unsubUrl: string; clic
       return `${m.slot.label.toUpperCase()}: ${m.rec.name} (${kcal(m.n.k)}, ${Math.round(m.n.p)} g ${t.protein.toLowerCase()})\n${t.ingredients}:\n${ing}\n${t.method}:\n${steps}\n`;
     }))
     .concat([`${t.textFull}: ${weekUrl}`, `${t.textAccount}: ${accountUrl}`, `${t.textUnsub}: ${opts.unsubUrl}`]).join("\n");
-  return { subject, html: shell(opts.siteUrl, summary + swapRow + cards + cta, footer, lang), text };
+  return { subject, html: shell(top + dayMenu(meals, opts.siteUrl, lang) + dayRecipes(meals, opts.imperial, lang) + cta, footer, lang, meals.map((m: any) => m.rec.name).join(", ")), text };
 }
 
-// The four meal cards of a day (photo, macros, ingredients, method), shared by the daily email and the swap page.
-export function mealCards(meals: any[], siteUrl: string, imperial: boolean, lang: Lang) {
+// "Snack · mid-afternoon or after dinner" -> "Snack"
+const slotName = (m: any) => String(m.slot.label).split(" · ")[0];
+
+// A day at a glance: four round plates with name, time, calories and protein. Shared by the daily email and the swap page.
+export function dayMenu(meals: any[], siteUrl: string, lang: Lang) {
+  const c = COLORS, t = T[lang], tot = M.dayTotals(meals), kcal = (v: number) => kcalL(v, t.locale);
+  const rows = meals.map((m: any) => {
+    // Square JPEGs rounded here (Outlook shows them square). Made from public/img/email/<slug>.jpg.
+    const photo = m.rec.img && !m.rec.noPhoto ? `<img src="${esc(siteUrl)}/img/email/round/${esc(m.rec.img)}.jpg" width="104" height="104" alt="" style="display:block;width:104px;height:104px;border:0;border-radius:52px;">` : `<div style="width:104px;height:104px;border-radius:52px;background:#eef5df;"></div>`;
+    return `<tr><td width="104" style="padding:12px 0;vertical-align:middle;">${photo}</td><td style="padding:12px 0 12px 18px;vertical-align:middle;">
+<div style="font-size:15px;line-height:1.4;color:${c.muted};">${esc(slotName(m))}, ${esc(m.rec.time)}</div>
+<div style="font-size:19px;line-height:1.22;font-weight:700;letter-spacing:-0.3px;padding:2px 0 4px;">${esc(m.rec.name)}</div>
+<div style="font-size:15px;line-height:1.4;"><b>${kcal(m.n.k)}</b>, ${t.mealProt(`${Math.round(m.n.p)} g`)}</div></td></tr>`;
+  }).join("");
+  return `<tr><td class="b" style="padding:20px 20px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rows}</table>
+<p style="margin:10px 0 0;font-size:15px;line-height:1.5;color:${c.muted};">${t.dayRest(`${Math.round(tot.c)} g`, `${Math.round(tot.f)} g`)}</p></td></tr>`;
+}
+
+// Ingredients and method of each meal, under the menu.
+export function dayRecipes(meals: any[], imperial: boolean, lang: Lang) {
   const c = COLORS, t = T[lang];
-  const kcal = (v: number) => kcalL(v, t.locale);
-  return meals.map((m: any) => {
+  return `<tr><td class="b" style="padding:40px 20px 0;"><h2 style="margin:0;font-size:28px;line-height:1.1;font-weight:800;letter-spacing:-0.8px;">${t.recipes}</h2></td></tr>` + meals.map((m: any) => {
     const ing = m.lines.map((l: any) => {
-      if (l[0] === "~") return `<tr><td></td><td style="padding:3px 0;color:${c.muted};font-size:13px;">${esc(l[1])}</td></tr>`;
+      if (l[0] === "~") return `<tr><td colspan="2" style="padding:9px 0;font-size:15px;line-height:1.45;color:${c.muted};">${esc(l[1])}</td></tr>`;
       const a = M.amountText(l, imperial, lang);
-      return `<tr><td style="padding:3px 12px 3px 0;white-space:nowrap;font-family:Menlo,Consolas,monospace;font-size:13px;vertical-align:top;">${esc(a.q)}</td><td style="padding:3px 0;font-size:14px;">${esc(a.n)}</td></tr>`;
+      return `<tr><td width="84" style="padding:9px 12px 9px 0;border-bottom:1px solid ${c.line};font-size:16px;font-weight:600;vertical-align:top;">${esc(a.q)}</td><td style="padding:9px 0;border-bottom:1px solid ${c.line};font-size:16px;line-height:1.4;">${esc(a.n)}</td></tr>`;
     }).join("");
-    const steps = m.rec.steps.map((st: string) => `<li style="margin:0 0 6px;">${esc(M.stepText(st, imperial))}</li>`).join("");
-    // Dish photo (JPEG, not WebP, so it shows in every mail app). Served from the site: public/img/email/<slug>.jpg.
-    const photo = m.rec.img && !m.rec.noPhoto ? `<img src="${esc(siteUrl)}/img/email/${esc(m.rec.img)}.jpg" width="556" alt="${esc(m.rec.name)}" style="display:block;width:100%;max-width:100%;height:auto;border:0;border-radius:12px 12px 0 0;background:#e8e5df;">` : "";
-    return `<tr><td style="height:14px;"></td></tr><tr><td style="background:${c.card};border:1px solid ${c.line};border-radius:12px;padding:0;overflow:hidden;">${photo}<div style="padding:18px 22px 20px;">
-<div style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:${c.accent};">${esc(m.slot.label)} · ${esc(m.rec.time)}</div>
-<h2 style="margin:4px 0 8px;font-size:19px;line-height:1.25;">${esc(m.rec.name)}</h2>
-<div style="font-size:12px;margin:0 0 12px;"><span style="background:${c.matcha};color:${c.ink};border-radius:20px;padding:2px 9px;font-weight:600;">${kcal(m.n.k)}</span>
-<span style="color:${c.muted};margin-left:6px;">${t.macro[0]} ${Math.round(m.n.p)} g · ${t.macro[1]} ${Math.round(m.n.c)} g · ${t.macro[2]} ${Math.round(m.n.f)} g</span></div>
-<div style="font-size:11px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:${c.muted};margin:0 0 4px;">${t.ingredients}</div>
-<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 12px;">${ing}</table>
-<div style="font-size:11px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:${c.muted};margin:0 0 4px;">${t.method}</div>
-<ol style="margin:0;padding-left:20px;font-size:14px;line-height:1.5;">${steps}</ol></div></td></tr>`;
+    const steps = m.rec.steps.map((st: string) => `<li style="margin:0 0 9px;">${esc(M.stepText(st, imperial))}</li>`).join("");
+    return `<tr><td class="b" style="padding:28px 20px 0;"><div style="font-size:15px;line-height:1.4;color:${c.muted};">${esc(slotName(m))}</div>
+<h3 style="margin:0 0 8px;font-size:21px;line-height:1.2;font-weight:700;letter-spacing:-0.4px;">${esc(m.rec.name)}</h3>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${ing}</table>
+<ol style="margin:14px 0 0;padding-left:22px;font-size:16px;line-height:1.5;">${steps}</ol></td></tr>`;
   }).join("");
 }
 
@@ -701,32 +712,25 @@ export function renderShoppingEmail(opts: { siteUrl: string; unsubUrl: string; c
   const list = M.shoppingList(opts.intake, opts.prot, lang, opts.imperial, opts.diet);
   const count = list.groups.reduce((n: number, g: any) => n + g.items.length, 0);
   const intro = t.shopIntro(count, kcalL(opts.intake, t.locale));
-  const head = `<tr><td style="background:${c.card};border:1px solid ${c.line};border-radius:12px;padding:22px 22px 24px;">
-<div style="font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:${c.muted};">${esc(opts.dateLabel)}</div>
-<h1 style="margin:4px 0 8px;font-size:24px;line-height:1.2;">${t.shopTitle}</h1>
-<p style="margin:0 0 6px;font-size:15px;line-height:1.55;">${esc(intro)}</p>
-<p style="margin:0 0 18px;font-size:14px;line-height:1.55;color:${c.muted};">${esc(t.shopTip)}</p>
-<a href="${esc(listUrl)}" style="display:inline-block;background:${c.accent};color:#ffffff;text-decoration:none;font-weight:600;font-size:16px;padding:13px 26px;border-radius:8px;">${t.shopBtn}</a></td></tr>`;
-  const fallback = !opts.fallback ? "" : `<tr><td style="padding:22px 4px 2px;font-size:13px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:${c.muted};">${t.shopFallback}</td></tr>` +
-    list.groups.map((g: any) => `<tr><td style="height:10px;"></td></tr><tr><td style="background:${c.card};border:1px solid ${c.line};border-radius:12px;padding:14px 20px;">
-<div style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:${c.accent};margin:0 0 4px;">${esc(g.aisle)}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${g.items.map((it: any) => `<tr><td style="padding:5px 0;border-bottom:1px solid ${c.line};font-size:14px;">&#9744;&nbsp; ${esc(it.n)}</td><td align="right" style="padding:5px 0 5px 12px;border-bottom:1px solid ${c.line};font-family:Menlo,Consolas,monospace;font-size:13px;color:${c.muted};white-space:nowrap;">${esc(it.q)}</td></tr>`).join("")}</table></td></tr>`).join("") +
-    `<tr><td style="height:10px;"></td></tr><tr><td style="background:${c.card};border:1px solid ${c.line};border-radius:12px;padding:14px 20px;">
-<div style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:${c.accent};margin:0 0 4px;">${t.shopExtras}</div>
-<p style="margin:0;font-size:13.5px;line-height:1.55;color:${c.muted};">${esc(list.extras)}</p></td></tr>`;
-  const cta = `<tr><td style="padding:18px 4px 0;font-size:14px;"><a href="${esc(weekUrl)}" style="color:${c.accent};font-weight:600;">${t.shopCta}</a></td></tr>`;
+  const head = hero(opts.siteUrl, lang, { title: t.shopTitle, lead: esc(intro), btn: { url: listUrl, label: t.shopBtn }, note: esc(t.shopTip) });
+  const h = (x: string) => `<h3 style="margin:0 0 4px;font-size:19px;line-height:1.25;font-weight:700;">${x}</h3>`;
+  const fallback = !opts.fallback ? "" : `<tr><td class="b" style="padding:32px 20px 0;font-size:16px;color:${c.muted};">${t.shopFallback}</td></tr>` +
+    list.groups.map((g: any) => `<tr><td class="b" style="padding:24px 20px 0;">${h(esc(g.aisle))}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${g.items.map((it: any) => `<tr><td style="padding:9px 0;border-bottom:1px solid ${c.line};font-size:16px;">${esc(it.n)}</td><td align="right" style="padding:9px 0 9px 12px;border-bottom:1px solid ${c.line};font-size:16px;font-weight:600;white-space:nowrap;">${esc(it.q)}</td></tr>`).join("")}</table></td></tr>`).join("") +
+    `<tr><td class="b" style="padding:24px 20px 0;">${h(t.shopExtras)}<p style="margin:0;font-size:15px;line-height:1.55;color:${c.muted};">${esc(list.extras)}</p></td></tr>`;
+  const cta = `<tr><td class="b" style="padding:28px 20px 0;font-size:16px;"><a href="${esc(weekUrl)}" style="color:${c.accent};font-weight:600;">${t.shopCta}</a></td></tr>`;
   const text = [t.shopTitle + ` (${opts.dateLabel})`, intro, t.shopTip, "", `${t.shopBtn}: ${listUrl}`, ""]
     .concat(opts.fallback ? [t.shopFallbackText.toUpperCase(), ""].concat(list.groups.map((g: any) => g.aisle.toUpperCase() + "\n" + g.items.map((it: any) => `  [ ] ${it.n}: ${it.q}`).join("\n") + "\n"), [t.shopExtras + ": " + list.extras, ""]) : [])
     .concat([`${t.textFull}: ${weekUrl}`, `${t.textAccount}: ${accountUrl}`, `${t.textUnsub}: ${opts.unsubUrl}`]).join("\n");
-  return { subject: t.shopSubject, html: shell(opts.siteUrl, head + fallback + cta, t.shopFooter(esc(homeUrl), esc(accountUrl), esc(opts.unsubUrl)), lang), text };
+  return { subject: t.shopSubject, html: shell(head + fallback + cta, t.shopFooter(esc(homeUrl), esc(accountUrl), esc(opts.unsubUrl)), lang, intro), text };
 }
 
 export function htmlPage(siteUrl: string, title: string, body: string, status = 200, lang: Lang = "en") {
   const c = COLORS;
   return new Response(`<!doctype html><html lang="${T[lang].htmlLang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · FitMe</title><link rel="icon" href="/favicon.svg"></head>
-<body style="margin:0;background:${c.bg};color:${c.ink};font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;">
-<main style="max-width:480px;margin:12vh auto;padding:0 18px;"><a href="${esc(sitePath(siteUrl, lang))}" style="text-decoration:none;color:${c.ink};font-size:26px;font-weight:700;">Fit<span style="color:${c.accent};">Me</span></a>
-<div style="background:${c.card};border:1px solid ${c.line};border-radius:12px;padding:24px;margin-top:16px;"><h1 style="margin:0 0 10px;font-size:21px;">${esc(title)}</h1>${body}</div></main></body></html>`,
+<body style="margin:0;background:${c.bg};color:${c.ink};font-family:${FONT};font-size:17px;">
+<main style="max-width:480px;margin:0 auto;padding:28px 20px;"><a href="${esc(sitePath(siteUrl, lang))}" style="text-decoration:none;color:${c.ink};font-size:26px;font-weight:700;letter-spacing:-0.5px;">Fit<span style="color:${c.accent};">Me</span></a>
+<h1 style="margin:48px 0 12px;font-size:36px;line-height:1.08;font-weight:800;letter-spacing:-1.2px;">${esc(title)}</h1>${body}</main></body></html>`,
     { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
 }
 
@@ -802,28 +806,18 @@ export function swapPage(siteUrl: string, lang: Lang, o: { token: string; dateLa
   const c = COLORS, s = SWAP[lang], t = T[lang];
   const kcal = (v: number) => kcalL(v, t.locale);
   const action = `/api/swap?c=${esc(o.token)}${lang !== "en" ? "&l=" + lang : ""}`;
-  const btn = (label: string, value: string, primary: boolean) => `<form method="post" action="${action}" style="display:inline-block;margin:0 8px 8px 0;"><input type="hidden" name="do" value="${value}"><button type="submit" style="background:${primary ? c.accent : "transparent"};color:${primary ? "#fff" : c.accent};border:${primary ? "0" : "1px solid " + c.accent};border-radius:8px;padding:11px 18px;font-size:15px;font-weight:600;cursor:pointer;">${label}</button></form>`;
+  const btn = (label: string, value: string, primary: boolean) => `<form method="post" action="${action}" style="display:inline-block;margin:0 8px 10px 0;"><input type="hidden" name="do" value="${value}"><button type="submit" style="background:${primary ? c.lime : "transparent"};color:${primary ? c.limeInk : "#ffffff"};border:1px solid ${primary ? c.lime : "rgba(255,255,255,.5)"};border-radius:999px;padding:15px 26px;font:600 16px ${FONT};cursor:pointer;">${label}</button></form>`;
   let inner: string;
   if (!o.meals) {
-    inner = `<tr><td style="background:${c.card};border:1px solid ${c.line};border-radius:12px;padding:22px;">
-<div style="font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:${c.muted};">${esc(o.dateLabel)}</div>
-<h1 style="margin:4px 0 10px;font-size:23px;line-height:1.2;">${s.introTitle}</h1>
-<p style="margin:0 0 18px;line-height:1.55;color:${c.muted};">${s.introBody}</p>${btn(s.btn, "swap", true)}</td></tr>`;
+    inner = hero(siteUrl, lang, { title: s.introTitle, lead: s.introBody, note: btn(s.btn, "swap", true) });
   } else {
     const tot = M.dayTotals(o.meals);
-    const miss = o.missing && o.missing.length ? s.notOnList(o.missing.map(esc).join(" · ")) : s.allOnList;
-    inner = `<tr><td style="background:${c.card};border:1px solid ${c.line};border-radius:12px;padding:20px 22px;">
-<div style="font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:${c.muted};">${esc(o.dateLabel)}</div>
-<h1 style="margin:4px 0 12px;font-size:23px;line-height:1.2;">${s.newTitle}</h1>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:13px;color:${c.muted};margin:0 0 14px;"><tr>
-<td style="padding-right:10px;">${t.calories}<br><b style="font-size:16px;color:${c.ink};">${kcal(tot.k)}</b> <span>/ ${kcal(o.sub.intake)}</span></td>
-<td style="padding-right:10px;">${t.protein}<br><b style="font-size:16px;color:${c.ink};">${Math.round(tot.p)} g</b> <span>/ ${o.sub.prot} g</span></td>
-<td style="padding-right:10px;">${t.carbs}<br><b style="font-size:16px;color:${c.ink};">${Math.round(tot.c)} g</b></td>
-<td>${t.fat}<br><b style="font-size:16px;color:${c.ink};">${Math.round(tot.f)} g</b></td></tr></table>
-<p style="margin:0 0 14px;font-size:14px;line-height:1.5;color:${c.muted};">${miss}</p>${btn(s.againBtn, "swap", true)}${btn(s.resetBtn, "reset", false)}</td></tr>` + mealCards(o.meals, siteUrl, o.sub.units === "imperial", lang);
+    const miss = o.missing && o.missing.length ? s.notOnList(o.missing.map(esc).join(", ")) : s.allOnList;
+    inner = hero(siteUrl, lang, { title: s.newTitle, lead: t.dayLine(kcal(tot.k), `${Math.round(tot.p)} g`), note: `${miss}<br><br>${btn(s.againBtn, "swap", true)}${btn(s.resetBtn, "reset", false)}` })
+      + dayMenu(o.meals, siteUrl, lang) + dayRecipes(o.meals, o.sub.units === "imperial", lang);
   }
   const footer = `<a href="${esc(accountPath(siteUrl, lang))}" style="color:${c.muted};">${s.account}</a>`;
-  const html = shell(siteUrl, inner, footer, lang).replace("<head>", `<head><title>${esc(s.pageTitle)} · FitMe</title><meta name="robots" content="noindex">`);
+  const html = shell(inner, footer, lang).replace("<head>", `<head><title>${esc(s.pageTitle)} · FitMe</title><meta name="robots" content="noindex">`);
   return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
 }
 
@@ -876,7 +870,7 @@ export async function currentUser(req: Request) {
 export const AUTH = {
   en: {
     mailSubject: "Your FitMe log-in link", mailTitle: "Log in to FitMe",
-    mailLead: "Tap the button below to log in to your FitMe account. The link works once and expires in 15 minutes.",
+    mailLead: "This link works once and expires in 15 minutes.",
     mailBtn: "Log in", mailIgnore: "If you didn't ask to log in, ignore this email. Nobody can log in without this link.",
     mailFooter: "You're receiving this because someone asked to log in to FitMe with this address.",
     pageTitle: "Log in to FitMe", pageBody: "Tap the button to finish logging in on this device.", pageBtn: "Log in",
@@ -884,7 +878,7 @@ export const AUTH = {
   },
   pt: {
     mailSubject: "O teu link de acesso ao FitMe", mailTitle: "Entrar no FitMe",
-    mailLead: "Carrega no botão abaixo para entrares na tua conta FitMe. O link só funciona uma vez e expira em 15 minutos.",
+    mailLead: "Este link só funciona uma vez e expira em 15 minutos.",
     mailBtn: "Entrar", mailIgnore: "Se não pediste para entrar, ignora este email. Ninguém consegue entrar sem este link.",
     mailFooter: "Recebes este email porque alguém pediu para entrar no FitMe com este endereço.",
     pageTitle: "Entrar no FitMe", pageBody: "Carrega no botão para terminares a entrada neste dispositivo.", pageBtn: "Entrar",
@@ -892,7 +886,7 @@ export const AUTH = {
   },
   br: {
     mailSubject: "Seu link de acesso ao FitMe", mailTitle: "Entrar no FitMe",
-    mailLead: "Toque no botão abaixo para entrar na sua conta FitMe. O link funciona uma vez só e expira em 15 minutos.",
+    mailLead: "Este link funciona uma vez só e expira em 15 minutos.",
     mailBtn: "Entrar", mailIgnore: "Se você não pediu para entrar, ignore este e-mail. Ninguém consegue entrar sem este link.",
     mailFooter: "Você está recebendo este e-mail porque alguém pediu para entrar no FitMe com este endereço.",
     pageTitle: "Entrar no FitMe", pageBody: "Toque no botão para terminar de entrar neste dispositivo.", pageBtn: "Entrar",
@@ -904,13 +898,8 @@ export const loginPath = (siteUrl: string, lang: Lang) => `${siteUrl}${lang === 
 export const accountPath = (siteUrl: string, lang: Lang) => `${siteUrl}${lang === "en" ? "" : "/" + lang}/account/`;
 
 export function renderLoginEmail(siteUrl: string, url: string, lang: Lang = "en") {
-  const c = COLORS, a = AUTH[lang];
-  const inner = `<tr><td style="background:${c.card};border:1px solid ${c.line};border-radius:12px;padding:28px 24px;">
-<h1 style="margin:0 0 10px;font-size:22px;line-height:1.25;">${a.mailTitle}</h1>
-<p style="margin:0 0 22px;font-size:15px;line-height:1.55;color:${c.muted};">${a.mailLead}</p>
-<a href="${esc(url)}" style="display:inline-block;background:${c.accent};color:#ffffff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 22px;border-radius:8px;">${a.mailBtn}</a>
-<p style="margin:22px 0 0;font-size:13px;line-height:1.5;color:${c.muted};">${a.mailIgnore}</p>
-</td></tr>`;
+  const a = AUTH[lang];
+  const inner = hero(siteUrl, lang, { title: a.mailTitle, lead: a.mailLead, btn: { url, label: a.mailBtn } });
   const text = `${a.mailTitle}\n\n${a.mailLead}\n\n${a.mailBtn}: ${url}\n\n${a.mailIgnore}`;
-  return { subject: a.mailSubject, html: shell(siteUrl, inner, a.mailFooter, lang), text };
+  return { subject: a.mailSubject, html: shell(inner, `${a.mailIgnore} ${a.mailFooter}`, lang, a.mailLead), text };
 }

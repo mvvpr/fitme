@@ -14,7 +14,7 @@ export default async (req: Request, context: Context) => {
 
   if (!sub || sub.confirmToken !== token) {
     const lang = asLang(new URL(req.url).searchParams.get("l"));
-    return htmlPage(siteUrl, T[lang].expiredTitle, `<p style="line-height:1.55;color:#6b655e;">${T[lang].expiredBody(sitePath(siteUrl, lang) + "#meals")}</p>`, 410, lang);
+    return htmlPage(siteUrl, T[lang].expiredTitle, `<p style="line-height:1.55;color:#4f5953;">${T[lang].expiredBody(sitePath(siteUrl, lang) + "#meals")}</p>`, 410, lang);
   }
 
   const updated: Subscriber = {

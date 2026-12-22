@@ -24,6 +24,7 @@ A calorie-deficit weight loss calculator. Enter your details and a daily deficit
 - Light and dark themes
 
 - Daily meal-plan email at 07:00 and a weekly shopping-list email on Saturdays at 08:00, in each subscriber's time zone and language; double opt-in, one-click unsubscribe
+- Email design (`shell`, `hero`, `dayMenu`, `dayRecipes` in `netlify/lib/core.mts`): every email opens with a green block holding one headline, one line and at most one lime button. The daily email then shows the four meals with round plates, and the recipes under them. The preview line next to the subject is set with `shell(…, pre)`. Round photos are `public/img/email/round/<slug>.jpg` (264 px centre crops of `public/img/email/<slug>.jpg`): make one for every new recipe photo
 - Confirmation reminders for sign-ups that haven't confirmed: reminder 1 at 24h, reminder 2 (the last) at 72h and at least 48h after the first, in the sign-up's language, by the hourly scheduled `send-reminders` (at :30 UTC). They reuse the current confirm link, add `v=r1`/`v=r2` so `/api/confirm` records which email the click came from (`confirmedVia`), and `/api/stats` reports them under `reminders`. Set `REMINDERS_OFF=1` to pause them
 
 ## Stack
