@@ -26,8 +26,8 @@ export const HUB = {
   br: {
     path: '/br/receitas/', title: 'Receitas fit fáceis para emagrecer, com calorias e proteína | FitMe',
     h1: 'Receitas fit fáceis e com bastante proteína',
-    description: '35 receitas fit para emagrecer: almoço, jantar, café da manhã e lanche, com calorias e proteína por porção. Muitas ficam prontas em até 20 minutos.',
-    intro: 'São 35 receitas fitness simples, feitas com ingredientes de supermercado. Cada uma mostra calorias, proteína, carboidratos e gordura por porção, e todas fazem parte do cardápio FitMe.',
+    description: '39 receitas fit para emagrecer: almoço, jantar, café da manhã e lanche, com calorias e proteína por porção. Muitas ficam prontas em até 20 minutos.',
+    intro: 'São 39 receitas fitness simples, feitas com ingredientes de supermercado, do almoço da semana ao bolo de banana fit. Cada uma mostra calorias, proteína, carboidratos e gordura por porção.',
     quick: ['Receitas fit rápidas: almoço ou jantar em até 20 minutos', 20], protein: 'de proteína', links: ['Por onde começar', [['ideias-de-marmita-fit', 'Quer cozinhar para a semana?'], ['cafe-da-manha-fit', 'Café da manhã com 24 g de proteína ou mais:'], ['jantar-para-emagrecer', 'Sem ideia para hoje à noite?'], ['lanches-para-emagrecer', 'Bateu fome à tarde?']]],
     breakfast: 'Café da manhã', main: 'Almoço e jantar', snack: 'Lanches',
     cta: 'Receba uma semana dessas refeições, ajustada ao seu objetivo', ctaHref: '/br/',

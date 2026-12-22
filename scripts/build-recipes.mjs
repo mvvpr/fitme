@@ -9,12 +9,17 @@ import { HUB, RECIPES as ALL_RECIPES, SCHEMA } from './recipes-content.mjs';
 import { GUIDES, GUIDE_HUB, ABOUT } from './guides-content.mjs';
 import { BR_EXTRA } from './recipes-br-extra.mjs';
 import { CALC } from './calculator-content.mjs';
+import { BR_ONLY } from './recipes-br-only.mjs';
 
 // Draft pages (draft: true) are left out of the live build. DRAFTS=1 node scripts/build-recipes.mjs --out=<dir>
 // builds everything, drafts included, into another folder for review; never commit that output.
 const DRAFTS = process.env.DRAFTS === '1';
 const OUT_ARG = process.argv.find((a) => a.startsWith('--out='));
-const RECIPES = ALL_RECIPES.filter((r) => DRAFTS || !r.draft);
+// Brazil-only recipes go last: they have r.br but no r.en / r.pt, and carry their own numbers in r.own.
+const RECIPES = [...ALL_RECIPES.filter((r) => DRAFTS || !r.draft), ...BR_ONLY];
+const OWN = Object.fromEntries(BR_ONLY.map((r) => [r.img, r.own]));
+for (const r of BR_ONLY) { BR_EXTRA[r.img] = r.extra; SCHEMA[r.img] = r.schema; }
+const inLang = (lang) => RECIPES.filter((r) => r[lang]);
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'public');
@@ -80,6 +85,7 @@ function source(img) {
   throw new Error('No recipe with img ' + img);
 }
 function data(img, lang) {
+  if (OWN[img]) return OWN[img];
   const { k, i, veg, trKey, menuB, t, rec } = source(img);
   const nu = M.nutrition(rec.ing);
   const tr = lang === 'en' ? null : menuB ? M.ptData(lang).menuB[menuB][t] : trKey ? M.ptData(lang)[trKey][t] : M.ptData(lang)[veg ? 'recipesVeg' : 'recipes'][k][i];
@@ -175,8 +181,8 @@ function shareBlock(r, lang, d) {
 }
 
 function recipePage(r, lang) {
-  const c = r[lang]; const d = data(r.img, lang); const t = L[lang];
-  const alternates = LANGS.map((l) => [l, url(l, r[l].slug)]);
+  const c = r[lang]; const d = data(r.img, lang); const t = { ...L[lang], ...(r.own ? r.own.txt : {}) };
+  const alternates = LANGS.filter((l) => r[l]).map((l) => [l, url(l, r[l].slug)]);
   const crumbs = `<nav class="crumbs" aria-label="breadcrumb"><a href="${HOME[lang]}">${t.home}</a> › <a href="${HUB[lang].path}">${t.recipes}</a></nav>`;
   // Brazilian pages carry their own intro, tips, storage note and FAQ (recipes-br-extra.mjs), so they don't read as copies of /pt/.
   const x = lang === 'br' ? BR_EXTRA[r.img] : null;
@@ -186,7 +192,7 @@ function recipePage(r, lang) {
   const store = x ? `<h2>${esc(x.store[0])}</h2>\n<p>${esc(x.store[1])}</p>` : '';
   const faqHtml = x ? `<section class="faq"><h2>Perguntas frequentes</h2>\n${x.faq.map(([q, a]) => `<h3>${esc(q)}</h3>\n<p>${esc(a)}</p>`).join('\n')}</section>` : '';
   // Related recipes: same course first (in content order, starting after this one), then the rest; 8 cards.
-  const others = RECIPES.filter((o) => o !== r), at = RECIPES.indexOf(r);
+  const others = inLang(lang).filter((o) => o !== r), at = RECIPES.indexOf(r);
   const rot = (a) => { const j = a.findIndex((o) => RECIPES.indexOf(o) > at); return j < 0 ? a : [...a.slice(j), ...a.slice(0, j)]; };
   const more = [...rot(others.filter((o) => o.course === r.course)), ...rot(others.filter((o) => o.course !== r.course))].slice(0, 8).map((o) => card(o, lang)).join('');
   // Guide links: each recipe points to the pillar guides it supports (meal plan, protein or snacks, calorie deficit).
@@ -233,7 +239,7 @@ ${guideLinks ? `<section class="guides-links"><h2>${READ[lang]}</h2><ul>${guideL
     '@context': 'https://schema.org', '@type': 'Recipe', name: d.name, description: c.description,
     ...(hasPhoto(r.img) ? { image: [`${SITE}/img/meals/${r.img}-1200.webp`] } : {}), author: { '@type': 'Organization', name: 'FitMe', url: SITE },
     inLanguage: HTML_LANG[lang], recipeCategory: t.category[r.course], recipeCuisine: sx.cuisine[lang], keywords: sx[lang], recipeYield: t.serving,
-    ...(/[+]/.test(source(r.img).rec.time) ? { prepTime: iso(d.time), cookTime: 'PT0M', totalTime: 'PT4H' + parseInt(d.time, 10) + 'M' } : { totalTime: iso(d.time) }),
+    ...(/[+]/.test(r.own ? r.own.time : source(r.img).rec.time) ? { prepTime: iso(d.time), cookTime: 'PT0M', totalTime: 'PT4H' + parseInt(d.time, 10) + 'M' } : { totalTime: iso(d.time) }),
     recipeIngredient: d.ing, recipeInstructions: d.steps.map((s, i) => ({ '@type': 'HowToStep', name: stepName(s), text: s, url: `${SITE}${url(lang, c.slug)}#step-${i + 1}` })),
     nutrition: { '@type': 'NutritionInformation', servingSize: t.serving, calories: d.kcal + ' kcal', proteinContent: d.p + ' g', carbohydrateContent: d.c + ' g', fatContent: d.f + ' g' },
   }, {
@@ -250,10 +256,10 @@ ${guideLinks ? `<section class="guides-links"><h2>${READ[lang]}</h2><ul>${guideL
 function hubPage(lang) {
   const h = HUB[lang];
   const alternates = LANGS.map((l) => [l, HUB[l].path]);
-  const group = (course) => `<h2>${h[course]}</h2><ul class="cards">${RECIPES.filter((r) => r.course === course).map((r) => card(r, lang)).join('')}</ul>`;
+  const group = (course) => `<h2>${h[course]}</h2><ul class="cards">${inLang(lang).filter((r) => r.course === course).map((r) => card(r, lang)).join('')}</ul>`;
   // Optional h.quick = [heading, max minutes] and h.links = [heading, [[guide slug, lead-in], ...]].
   const mins = (r) => { const t = data(r.img, lang).time; return /[+]/.test(t) ? 999 : parseInt(t, 10); };
-  const quick = h.quick ? `<h2>${esc(h.quick[0])}</h2>\n<ul class="quick">${RECIPES.filter((r) => r.course === 'main' && mins(r) <= h.quick[1]).sort((a, b) => mins(a) - mins(b)).map((r) => { const d = data(r.img, lang); return `<li><a href="${url(lang, r[lang].slug)}">${esc(d.name)}</a> · ${esc(d.time)} · ${d.kcal} kcal · ${d.p} g ${h.protein}</li>`; }).join('')}</ul>\n` : '';
+  const quick = h.quick ? `<h2>${esc(h.quick[0])}</h2>\n<ul class="quick">${inLang(lang).filter((r) => r.course === 'main' && mins(r) <= h.quick[1]).sort((a, b) => mins(a) - mins(b)).map((r) => { const d = data(r.img, lang); return `<li><a href="${url(lang, r[lang].slug)}">${esc(d.name)}</a> · ${esc(d.time)} · ${d.kcal} kcal · ${d.p} g ${h.protein}</li>`; }).join('')}</ul>\n` : '';
   const start = h.links ? `<h2>${esc(h.links[0])}</h2>\n<ul>${h.links[1].map(([s, tx]) => { const g = GUIDES.find((y) => y[lang] && y[lang].slug === s); if (!g) throw new Error('Hub link: no guide ' + s); return `<li>${esc(tx)} <a href="${GUIDE_HUB[lang].path}${s}/">${esc(g[lang].h1)}</a></li>`; }).join('')}</ul>\n` : '';
   const body = `<main>
 <h1>${esc(h.h1)}</h1>
@@ -264,7 +270,7 @@ ${group('snack')}
 ${start}<div class="cta"><p>${esc(h.cta)}</p><a class="btn" href="${h.ctaHref}">${L[lang].cta}</a></div>
 </main>`;
   const jsonld = { '@context': 'https://schema.org', '@type': 'ItemList', name: h.h1,
-    itemListElement: RECIPES.map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + url(lang, r[lang].slug) })) };
+    itemListElement: inLang(lang).map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + url(lang, r[lang].slug) })) };
   return page({ lang, title: h.title, description: h.description, canonical: h.path, alternates, ogImage: `/img/og/fitme-${lang}.jpg`, body, jsonld });
 }
 
@@ -461,7 +467,7 @@ for (const dir of ['recipes', 'pt/receitas', 'br/receitas', 'guides', 'pt/guias'
 const written = [];
 for (const lang of LANGS) {
   written.push(write(HUB[lang].path, hubPage(lang)));
-  for (const r of RECIPES) written.push(write(url(lang, r[lang].slug), recipePage(r, lang)));
+  for (const r of inLang(lang)) written.push(write(url(lang, r[lang].slug), recipePage(r, lang)));
   written.push(write(GUIDE_HUB[lang].path, guideHubPage(lang)));
   for (const g of GUIDES.filter((g) => g[lang])) written.push(write(guideUrl(lang, g[lang].slug), guidePage(g, lang)));
   written.push(write(ABOUT[lang].path, aboutPage(lang)));
@@ -469,7 +475,7 @@ for (const lang of LANGS) {
 }
 
 // Sitemap: home pages + hubs + recipes, each with its language alternates.
-const groups = [LANGS.map((l) => HOME[l]), LANGS.map((l) => CALC[l].path), LANGS.map((l) => HUB[l].path), ...RECIPES.map((r) => LANGS.map((l) => url(l, r[l].slug))),
+const groups = [LANGS.map((l) => HOME[l]), LANGS.map((l) => CALC[l].path), LANGS.map((l) => HUB[l].path), ...RECIPES.map((r) => LANGS.filter((l) => r[l]).map((l) => url(l, r[l].slug))),
   LANGS.map((l) => GUIDE_HUB[l].path), ...GUIDES.map((g) => LANGS.filter((l) => g[l]).map((l) => guideUrl(l, g[l].slug))), LANGS.map((l) => ABOUT[l].path)];
 // Built pages: today if new or changed, else the old date. Home pages (not built here) keep any old date.
 const lastmod = (h) => { const out = HTML_OUT.get(h); if (!out) return prevMod.get(SITE + h); const was = prevHtml.get(h); return was === out && prevMod.get(SITE + h) ? prevMod.get(SITE + h) : TODAY; };
