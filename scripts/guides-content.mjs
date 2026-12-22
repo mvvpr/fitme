@@ -171,7 +171,7 @@ If it hasn't moved for several weeks, see the [7 most common reasons you're not 
 
 ### How to lose belly fat (and why you can't target it)
 
-You can't lose fat from your belly alone. You can't choose where your body loses fat first, and belly fat is often the slowest to go. What speeds things up is moving more: walking, training, less time sitting.
+You can't lose fat from your belly alone. You can't choose where your body loses fat first, and belly fat is often the slowest to go. What speeds things up is moving more: walking, training, less time sitting. The full answer is in [how to lose belly fat](/guides/how-to-lose-belly-fat/).
 
 In the end, what you eat decides whether you lose weight. Your lifestyle is what makes the big changes possible.
 
@@ -363,7 +363,7 @@ Se ela não sai do lugar há várias semanas, veja [os 7 motivos mais comuns par
 
 ### Como perder barriga (e por que não dá para escolher onde)
 
-Não dá para perder gordura só na barriga. Você não escolhe onde o corpo perde gordura primeiro, e a barriga costuma ser a última a sair. O que acelera o processo é se movimentar mais: caminhar, treinar, passar menos tempo sentado.
+Não dá para perder gordura só na barriga. Você não escolhe onde o corpo perde gordura primeiro, e a barriga costuma ser a última a sair. O que acelera o processo é se movimentar mais: caminhar, treinar, passar menos tempo sentado. A resposta completa está em [como perder barriga](/br/guias/como-perder-barriga/).
 
 No fim das contas, é o que você come que decide se você emagrece. O seu estilo de vida é o que torna possíveis as grandes mudanças.
 
