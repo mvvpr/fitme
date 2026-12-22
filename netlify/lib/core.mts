@@ -644,6 +644,7 @@ export const INVITE = {
   en: {
     subject: "Four meals a day, sized to your calories", pre: "Open your free FitMe account in one tap.",
     title: "Your meals are already sized to you",
+    lead: "You're one step away from getting the ideal meals in your inbox. Sized to you, by you. Ready?",
     btn: "Open my free account",
     day: (k: string) => `A day at ${k}`,
     more: "Also in your account", items: ["A shopping list for the week that you tick off as you shop", "Your choice of proteins, so you only cook what you like"],
@@ -652,6 +653,7 @@ export const INVITE = {
   pt: {
     subject: "Quatro refeições por dia, à medida das tuas calorias", pre: "Abre a tua conta FitMe grátis com um toque.",
     title: "As tuas refeições já estão à tua medida",
+    lead: "Estás a um passo de receber as refeições ideais no teu email. À tua medida, definidas por ti. Vamos a isso?",
     btn: "Abrir a minha conta grátis",
     day: (k: string) => `Um dia com ${k}`,
     more: "Também na tua conta", items: ["A lista de compras da semana, para riscares no supermercado", "As proteínas à tua escolha, para cozinhares só o que gostas"],
@@ -660,6 +662,7 @@ export const INVITE = {
   br: {
     subject: "Quatro refeições por dia, na medida das suas calorias", pre: "Abra sua conta FitMe grátis com um toque.",
     title: "Suas refeições já estão na sua medida",
+    lead: "Você está a um passo de receber as refeições ideais no seu e-mail. Na sua medida, definidas por você. Vamos?",
     btn: "Abrir minha conta grátis",
     day: (k: string) => `Um dia com ${k}`,
     more: "Também na sua conta", items: ["A lista de compras da semana, para marcar no mercado", "As proteínas que você escolher, para cozinhar só o que gosta"],
@@ -670,12 +673,12 @@ export const INVITE = {
 export function renderInviteEmail(o: { siteUrl: string; confirmUrl: string; unsubUrl: string; dayIndex: number; intake: number; prot: number; lang?: Lang; diet?: "all" | "veg" | string[] }) {
   const c = COLORS, lang = asLang(o.lang), t = INVITE[lang], k = kcalL(o.intake, T[lang].locale);
   const meals = M.buildDay(o.dayIndex, o.intake, o.prot, lang, o.diet);
-  const top = hero(o.siteUrl, lang, { title: t.title, lead: "", btn: { url: o.confirmUrl, label: t.btn } });
+  const top = hero(o.siteUrl, lang, { title: t.title, lead: t.lead, btn: { url: o.confirmUrl, label: t.btn } });
   const h2 = (x: string) => `<h2 style="margin:0;font-size:28px;line-height:1.1;font-weight:800;letter-spacing:-0.8px;">${x}</h2>`;
   const more = `<tr><td class="b" style="padding:40px 20px 0;">${h2(t.more)}${t.items.map((x) => `<p style="margin:0;padding:14px 0;border-bottom:1px solid ${c.line};font-size:17px;line-height:1.45;">${x}</p>`).join("")}</td></tr>
 <tr><td class="b" style="padding:28px 20px 0;">${pill(o.confirmUrl, t.btn, c.accent, "#ffffff")}</td></tr>`;
   const inner = top + `<tr><td class="b" style="padding:36px 20px 0;">${h2(t.day(k))}</td></tr>` + dayMenu(meals, o.siteUrl, lang) + more;
-  const text = [t.title, "", `${t.btn}: ${o.confirmUrl}`, "", t.day(k) + ":", ...meals.map((m: any) => `- ${slotName(m)}: ${m.rec.name} (${kcalL(m.n.k, T[lang].locale)})`), "", t.more + ":", ...t.items.map((x) => "- " + x), "", t.footer("").replace(/ <a.*$/, ""), `${t.textStop}: ${o.unsubUrl}`].join("\n");
+  const text = [t.title, "", t.lead, "", `${t.btn}: ${o.confirmUrl}`, "", t.day(k) + ":", ...meals.map((m: any) => `- ${slotName(m)}: ${m.rec.name} (${kcalL(m.n.k, T[lang].locale)})`), "", t.more + ":", ...t.items.map((x) => "- " + x), "", t.footer("").replace(/ <a.*$/, ""), `${t.textStop}: ${o.unsubUrl}`].join("\n");
   return { subject: t.subject, html: shell(inner, t.footer(esc(o.unsubUrl)), lang, t.pre), text };
 }
 
