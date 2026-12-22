@@ -11,6 +11,7 @@
     'First, a little about you': 'Primeiro, um pouco sobre ti', 'This helps us work out your calories accurately.': 'Isto ajuda-nos a calcular as tuas calorias com precisão.', 'Woman': 'Mulher', 'Man': 'Homem', 'Your body today': 'O teu corpo hoje', 'No judgement, just numbers to plan with.': 'Sem julgamentos, só números para planear.', 'Continue': 'Continuar', 'Where do you want to get to?': 'Onde queres chegar?', 'Pick a goal that feels realistic. You can change it later.': 'Escolhe um objetivo realista. Podes mudá-lo mais tarde.', "What's a normal day like?": 'Como é um dia normal teu?', 'Be honest, most of us sit more than we think.': 'Sê honesto: a maioria de nós passa mais tempo sentado do que pensa.', 'Mostly sitting': 'Quase sempre sentado', 'Desk job, little exercise': 'Trabalho de secretária, pouco exercício', 'Lightly active': 'Pouco ativo', 'On my feet some of the day, or 1–3 workouts a week': 'De pé parte do dia, ou 1–3 treinos por semana', 'Active most days': 'Ativo quase todos os dias', 'Workouts 3–5 times a week': 'Treinos 3–5 vezes por semana', 'Very active': 'Muito ativo', 'Physical job or training almost every day': 'Trabalho físico ou treino quase todos os dias', 'e.g. 34': 'p. ex. 34', 'e.g. 175': 'p. ex. 175', 'e.g. 88': 'p. ex. 88', 'e.g. 78': 'p. ex. 78',
     'About you': 'Sobre ti', 'Your goal': 'O teu objetivo', 'Your plan': 'O teu plano', 'Your meals': 'As tuas refeições',
     'Know exactly what to eat to lose weight.': 'Descobre exatamente o que comer para perder peso.',
+    'Your calories and a week of meals, planned for you.': 'As tuas calorias e uma semana de refeições, planeadas para ti.', 'Free, takes about a minute': 'Grátis, demora cerca de um minuto', 'Salmon with roast potatoes and broccoli': 'Salmão com batatas assadas e brócolos',
     'Tell us your weight and your goal. We do the maths and plan your meals.': 'Diz-nos o teu peso e o teu objetivo. Nós fazemos as contas e planeamos as tuas refeições.',
     'Your goal date:': 'A data do teu objetivo:', "see when you'll get there": 'vê quando lá vais chegar',
     'Your daily calories and protein,': 'As tuas calorias e proteína diárias,', 'worked out for your body': 'calculadas para o teu corpo',
@@ -82,6 +83,7 @@
     'First, a little about you': 'Primeiro, um pouco sobre você', 'This helps us work out your calories accurately.': 'Isso nos ajuda a calcular suas calorias com precisão.', 'Woman': 'Mulher', 'Man': 'Homem', 'Your body today': 'Seu corpo hoje', 'No judgement, just numbers to plan with.': 'Sem julgamentos, só números para planejar.', 'Continue': 'Continuar', 'Where do you want to get to?': 'Aonde você quer chegar?', 'Pick a goal that feels realistic. You can change it later.': 'Escolha uma meta realista. Você pode mudar depois.', "What's a normal day like?": 'Como é um dia normal seu?', 'Be honest, most of us sit more than we think.': 'Seja sincero: a maioria de nós fica sentada mais do que imagina.', 'Mostly sitting': 'Quase sempre sentado', 'Desk job, little exercise': 'Trabalho de escritório, pouco exercício', 'Lightly active': 'Pouco ativo', 'On my feet some of the day, or 1–3 workouts a week': 'Em pé parte do dia, ou 1–3 treinos por semana', 'Active most days': 'Ativo quase todos os dias', 'Workouts 3–5 times a week': 'Treinos 3–5 vezes por semana', 'Very active': 'Muito ativo', 'Physical job or training almost every day': 'Trabalho físico ou treino quase todos os dias', 'e.g. 34': 'ex.: 34', 'e.g. 175': 'ex.: 175', 'e.g. 88': 'ex.: 88', 'e.g. 78': 'ex.: 78',
     'About you': 'Sobre você', 'Your goal': 'Seu objetivo', 'Your plan': 'Seu plano', 'Your meals': 'Suas refeições',
     'Know exactly what to eat to lose weight.': 'Saiba exatamente o que comer para emagrecer.',
+    'Your calories and a week of meals, planned for you.': 'Suas calorias e uma semana de refeições, planejadas para você.', 'Free, takes about a minute': 'Grátis, leva cerca de um minuto', 'Salmon with roast potatoes and broccoli': 'Salmão com batatas assadas e brócolis',
     'Tell us your weight and your goal. We do the maths and plan your meals.': 'Conte seu peso e seu objetivo. A gente faz as contas e monta suas refeições.',
     'Your goal date:': 'A data do seu objetivo:', "see when you'll get there": 'veja quando você vai chegar lá',
     'Your daily calories and protein,': 'Suas calorias e proteína diárias,', 'worked out for your body': 'calculadas para o seu corpo',
@@ -318,8 +320,8 @@
       var map = STATIC[lang], next = map && map[k] != null ? lead + map[k] + trail : en;
       if (node.nodeValue !== next) node.nodeValue = next;
     });
-    root.querySelectorAll('[placeholder],[aria-label],[title]').forEach(function (el) {
-      ['placeholder', 'aria-label', 'title'].forEach(function (a) {
+    root.querySelectorAll('[placeholder],[aria-label],[title],[alt]').forEach(function (el) {
+      ['placeholder', 'aria-label', 'title', 'alt'].forEach(function (a) {
         var store = 'i18nEn' + a.replace(/-./g, function (m) { return m[1].toUpperCase(); }).replace(/^./, function (c) { return c.toUpperCase(); });
         var en = el.dataset[store];
         if (en === undefined) { var v = el.getAttribute(a), kv = v && enKey(v); if (kv === undefined) return; en = kv; el.dataset[store] = en; }

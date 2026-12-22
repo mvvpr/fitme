@@ -436,9 +436,11 @@ ${c.faq.map(([q, a]) => `<h3>${esc(q)}</h3>\n<p>${esc(a)}</p>`).join('\n')}
   h = h.replace(/<link rel="alternate" hreflang="en"[^\n]*\n<link rel="alternate" hreflang="pt-PT"[^\n]*\n<link rel="alternate" hreflang="pt-BR"[^\n]*\n<link rel="alternate" hreflang="x-default"[^\n]*/, alts);
   if (!h.includes(`${SITE}${CALC.br.path}`)) throw new Error('calculator page: hreflang block not replaced');
   swap('<html lang="en">', `<html lang="${HTML_LANG[lang]}">`);
+  swap('<body>', '<body class="calc">');
+  h = h.replace(/    <img class="plate"[^\n]*\n/, ''); // homepage only
   swap('</head>', `${style}\n<script type="application/ld+json">${JSON.stringify(jsonld)}</script>\n</head>`);
   swap('<h1 id="h-welcome">Know exactly what to eat to lose weight.</h1>', `<h1 id="h-welcome">${esc(c.h1)}</h1>`);
-  swap('<p class="lede">Tell us your weight and your goal. We do the maths and plan your meals.</p>', `<p class="lede">${esc(c.lede)}</p>`);
+  swap('<p class="lede">Your calories and a week of meals, planned for you.</p>', `<p class="lede">${esc(c.lede)}</p>`);
   const startEnd = h.indexOf('</section>', h.indexOf('id="step-start"'));
   h = h.slice(0, startEnd) + info + '\n  ' + h.slice(startEnd);
   h = h.replace(/<script src="(?!\/|https?:)([^"]+)"/g, '<script src="/$1"');
