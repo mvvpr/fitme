@@ -30,7 +30,9 @@ export default async (req: Request, context: Context) => {
     while (queue.length && Date.now() - started < TIME_BUDGET_MS) {
       const { key } = queue.shift()!;
       let sub = (await store.get(key, { type: "json" })) as Subscriber | null;
-      if (sub && sub.status === "pending" && Date.now() - Date.parse(sub.lastConfirmMailAt || sub.createdAt) > PENDING_TTL_MS) {
+      // Someone just sent the account invite keeps a working button for 7 days before the clean-up.
+      const invited = !!sub?.inviteAt && Date.now() - Date.parse(sub.inviteAt) < 7 * 864e5;
+      if (sub && sub.status === "pending" && !invited && Date.now() - Date.parse(sub.lastConfirmMailAt || sub.createdAt) > PENDING_TTL_MS) {
         await store.delete(key);
         if (sub.confirmToken) await store.delete(tokKey(sub.confirmToken));
         if (sub.unsubToken) await store.delete(unsKey(sub.unsubToken));

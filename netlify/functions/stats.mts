@@ -16,7 +16,7 @@ export default async (req: Request) => {
   const rows = new Map<string, Row>();
   // Confirmation reminders: how many got each one, and which email the confirmed sign-ups clicked.
   const profiles = { filledIn: 0, withPhone: 0, interestedInCoach: 0, interestedInPersonalPlan: 0 };
-  const reminders = { pending: 0, sentReminder1: 0, sentReminder2: 0, confirmedFromFirstEmail: 0, confirmedWithGoogle: 0, confirmedFromReminder1: 0, confirmedFromReminder2: 0 };
+  const reminders = { pending: 0, sentReminder1: 0, sentReminder2: 0, confirmedFromFirstEmail: 0, confirmedWithGoogle: 0, sentInvite: 0, confirmedFromInvite: 0, confirmedFromReminder1: 0, confirmedFromReminder2: 0 };
   const { blobs } = await store.list({ prefix: "sub/" });
   for (const b of blobs) {
     const s = (await store.get(b.key, { type: "json" })) as Subscriber | null;
@@ -30,13 +30,15 @@ export default async (req: Request) => {
     row.signups++;
     if (s.status === "active") row.confirmed++;
     if (s.profile) { profiles.filledIn++; if (s.profile.phone) profiles.withPhone++; if (s.profile.coach) profiles.interestedInCoach++; if (s.profile.plan) profiles.interestedInPersonalPlan++; }
-    if ((s.reminders || 0) >= 1) reminders.sentReminder1++;
-    if ((s.reminders || 0) >= 2) reminders.sentReminder2++;
+    if (s.inviteAt) reminders.sentInvite++;
+    if ((s.reminders || 0) >= 1 && !s.inviteAt) reminders.sentReminder1++;
+    if ((s.reminders || 0) >= 2 && !s.inviteAt) reminders.sentReminder2++;
     if (s.status === "pending") reminders.pending++;
     else if (s.confirmedVia === "r1") reminders.confirmedFromReminder1++;
     else if (s.confirmedVia === "r2") reminders.confirmedFromReminder2++;
     else if (s.confirmedVia === "email") reminders.confirmedFromFirstEmail++;
     else if (s.confirmedVia === "google") reminders.confirmedWithGoogle++;
+    else if (s.confirmedVia === "invite") reminders.confirmedFromInvite++;
     rows.set(k, row);
   }
 
