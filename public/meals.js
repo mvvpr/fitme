@@ -190,29 +190,40 @@ function prefsOf(diet) {
 }
 // For a set of picked proteins, choose one version per template for the whole week (lunch and dinner share
 // templates, so a batch-cooked dinner stays the same dish for tomorrow's lunch). Spread the picks: each template
-// takes the picked protein used least so far. No picked protein fits a template: its meat-free version.
+// takes the picked protein used least so far. When none of a template's versions uses a picked protein (e.g. only beef
+// and eggs picked: the curry and the tray bake have neither), the slot is filled with a dish built on a picked protein
+// from another template or from the other menu, one not already in the week. A protein nobody picked is never served.
+// Returns, per template: { src: 'meat' | 'veg' | 'fish' | 'pork', t: template index, menu: 'A' | 'B' } of the dish to serve.
 var _choiceCache = {};
 function templateChoice(diet, menu) {
   var mm = menuOf(menu), p = prefsOf(diet), key = (menu === 'B' ? 'B:' : '') + p.slice().sort().join(',');
   if (_choiceCache[key]) return _choiceCache[key];
-  var used = {}, out = mm.variants.map(function (vars) {
-    var ok = vars.filter(function (v) { return p.indexOf(v[0]) >= 0; });
-    if (!ok.length) return 'veg';
-    ok.sort(function (a, b) { return (used[a[0]] || 0) - (used[b[0]] || 0); });
-    used[ok[0][0]] = (used[ok[0][0]] || 0) + 1;
-    return ok[0][1];
+  var own = menu === 'B' ? 'B' : 'A', used = {}, taken = {};
+  function take(c) { used[c.prot] = (used[c.prot] || 0) + 1; taken[c.menu + c.src + c.t] = 1; return { src: c.src, t: c.t, menu: c.menu }; }
+  function least(list) { return list.slice().sort(function (a, b) { return (used[a.prot] || 0) - (used[b.prot] || 0); })[0]; }
+  function options(name, t) {
+    return menuOf(name).variants[t].filter(function (v) { return p.indexOf(v[0]) >= 0; }).map(function (v) { return { prot: v[0], src: v[1], t: t, menu: name }; });
+  }
+  var out = mm.variants.map(function (vars, t) { var ok = options(own, t); return ok.length ? take(least(ok)) : null; });
+  var spare = [];
+  [own, own === 'A' ? 'B' : 'A'].forEach(function (name) { menuOf(name).variants.forEach(function (vars, t) { spare = spare.concat(options(name, t)); }); });
+  out = out.map(function (c, t) {
+    if (c) return c;
+    var fresh = spare.filter(function (x) { return !taken[x.menu + x.src + x.t]; });
+    var pick = least(fresh.length ? fresh : spare);
+    return pick ? take(pick) : { src: 'veg', t: t, menu: own };
   });
   return (_choiceCache[key] = out);
 }
 // The two weekly menus. A = POOL (the live week), B = MENU_B (defined further down; filled in there).
 // menu is optional everywhere: anything but 'B' means Menu A, so existing callers are unchanged.
-var MENUS = { A: { recipes: RECIPES, recipesVeg: RECIPES_VEG, main: POOL.main, variants: TEMPLATE_VARIANTS, fish: POOL_FISH, pork: POOL_PORK } };
+var MENUS = { A: { recipes: RECIPES, recipesVeg: RECIPES_VEG, main: POOL.main, vegMain: POOL_VEG.main, variants: TEMPLATE_VARIANTS, fish: POOL_FISH, pork: POOL_PORK } };
 function menuOf(menu) { return menu === 'B' && MENUS.B ? MENUS.B : MENUS.A; }
 function sourceFor(slotKey, i, diet, menu) {
   var p = prefsOf(diet), mm = menuOf(menu);
   if (slotKey === 'lunch' || slotKey === 'dinner') {
     var t = mm.main.indexOf(mm.recipes[slotKey][i]);
-    return { src: templateChoice(diet, menu)[t], t: t };
+    return templateChoice(diet, menu)[t];
   }
   var anyMeat = p.indexOf('chicken') >= 0 || p.indexOf('beef') >= 0 || p.indexOf('pork') >= 0 || p.indexOf('fish') >= 0;
   return { src: slotKey === 'breakfast' && !anyMeat ? 'veg' : 'meat', t: -1 }; // vegetarian cheese in the omelette
@@ -220,8 +231,7 @@ function sourceFor(slotKey, i, diet, menu) {
 function useVeg(slotKey, i, diet) { return sourceFor(slotKey, i, diet).src === 'veg'; }
 function recipeFor(slotKey, i, diet, menu) {
   var s = sourceFor(slotKey, i, diet, menu), mm = menuOf(menu);
-  if (s.src === 'fish') return mm.fish[s.t];
-  if (s.src === 'pork') return mm.pork[s.t];
+  if (s.t >= 0) { var from = menuOf(s.menu); return (s.src === 'fish' ? from.fish : s.src === 'pork' ? from.pork : s.src === 'veg' ? from.vegMain : from.main)[s.t]; }
   return (s.src === 'veg' ? mm.recipesVeg : mm.recipes)[slotKey][i];
 }
 
@@ -309,7 +319,7 @@ var MENU_B = {
 var MENU_B_PHOTOS = ['black-bean-sweetcorn-wraps', 'pesto-cod-traybake', 'creamy-tuna-pea-pasta', 'creamy-pea-pasta-eggs', 'roasted-veg-chickpea-couscous', 'rice-cakes-cottage-cucumber', 'tofu-egg-fried-rice', 'prawn-egg-fried-rice', 'pesto-pork-traybake', 'apple-peanut-butter-dip', 'yogurt-banana-oat-bowl', 'scrambled-egg-breakfast-wrap', 'apple-cinnamon-protein-porridge', 'chicken-egg-fried-rice', 'pesto-chicken-traybake', 'beef-sweetcorn-wraps', 'creamy-chicken-pea-pasta'];
 ['breakfast', 'main', 'snack', 'veg', 'fish', 'pork'].forEach(function (k) { MENU_B[k].forEach(function (r) { if (r && MENU_B_PHOTOS.indexOf(r.img) < 0) r.noPhoto = true; }); });
 // Menu B's week uses the same WEEK pattern as Menu A. Breakfasts and snacks are vegetarian, so both versions share them.
-MENUS.B = { recipes: weekPlan({ breakfast: MENU_B.breakfast, main: MENU_B.main, snack: MENU_B.snack }), recipesVeg: weekPlan({ breakfast: MENU_B.breakfast, main: MENU_B.veg, snack: MENU_B.snack }), main: MENU_B.main, variants: MENU_B.variants, fish: MENU_B.fish, pork: MENU_B.pork };
+MENUS.B = { recipes: weekPlan({ breakfast: MENU_B.breakfast, main: MENU_B.main, snack: MENU_B.snack }), recipesVeg: weekPlan({ breakfast: MENU_B.breakfast, main: MENU_B.veg, snack: MENU_B.snack }), main: MENU_B.main, vegMain: MENU_B.veg, variants: MENU_B.variants, fish: MENU_B.fish, pork: MENU_B.pork };
 
 /* Shared meal-plan logic: used by the FitMe page (classic script) and the Netlify Functions (side-effect import). */
 var SLOTS = [
@@ -342,7 +352,7 @@ function scaleLine(l, f) {
 // Locale data for the meal plan: European Portuguese (FITME_MEALS_PT, /pt/) or Brazilian Portuguese (FITME_MEALS_BR, /br/).
 function ptData(lang) {
   var pt = lang === 'pt' ? globalThis.FITME_MEALS_PT || null : lang === 'br' ? globalThis.FITME_MEALS_BR || null : null;
-  if (pt && pt.recipes.main) pt.recipes = weekPlan(pt.recipes); // the Portuguese pool follows the same weekly rotation
+  if (pt && pt.recipes.main) { pt.mainsA = { meat: pt.recipes.main, veg: pt.recipesVeg.main, fish: pt.recipesFish, pork: pt.recipesPork }; pt.recipes = weekPlan(pt.recipes); } // the Portuguese pool follows the same weekly rotation
   if (pt && pt.recipesVeg && pt.recipesVeg.main) pt.recipesVeg = weekPlan(pt.recipesVeg);
   // Menu B translations stay in pool form in pt.menuB (the recipe pages read them that way); the week view is kept beside it.
   if (pt && pt.menuB && !pt.menuBWeek) { var b = pt.menuB; pt.menuBWeek = { recipes: weekPlan({ breakfast: b.breakfast, main: b.main, snack: b.snack }), recipesVeg: weekPlan({ breakfast: b.breakfast, main: b.veg, snack: b.snack }), fish: b.fish, pork: b.pork }; }
@@ -361,6 +371,12 @@ function amountText(l, imperial, lang) {
     return { q: dec(q < 15 ? Math.round(q / 28.35 * 8) / 8 : Math.round(q / 28.35 * 4) / 4) + ' oz', n: name };
   }
   return { q: dec(Math.round(q)) + ' ' + u, n: name };
+}
+// Cooking steps in US units: oven temperatures, and the few metric amounts written in the text.
+function stepText(s, imperial) {
+  if (!imperial) return s;
+  return s.replace(/200°C \(180°C fan\)/g, '400°F (350°F fan)').replace(/(\d+) ml/g, function (m, v) { return (v >= 70 && v <= 90) ? '⅓ cup' : Math.round(v / 29.57 * 2) / 2 + ' fl oz'; })
+    .replace(/\b2 cm\b/g, '¾-inch').replace(/\b1 cm\b/g, '½-inch').replace(/(\d+) g\b/g, function (m, v) { return Math.round(v / 28.35 * 2) / 2 + ' oz'; });
 }
 function nutrition(lines) {
   var t = { k: 0, p: 0, c: 0, f: 0 };
@@ -408,8 +424,8 @@ function buildDay(i, T, P, lang, diet, menu) {
     var out = { slot: m.slot, rec: m.rec, lines: lines, n: nutrition(lines) };
     if (pt) {
       var srcI = sourceFor(m.slot.key, i, diet, menu), xi = 0, tr;
-      if (menu === 'B') { var pb = pt.menuBWeek; tr = srcI.src === 'fish' ? pb.fish[srcI.t] : srcI.src === 'pork' ? pb.pork[srcI.t] : (srcI.src === 'veg' ? pb.recipesVeg : pb.recipes)[m.slot.key][i]; }
-      else tr = srcI.src === 'fish' ? pt.recipesFish[srcI.t] : srcI.src === 'pork' ? pt.recipesPork[srcI.t] : (srcI.src === 'veg' ? pt.recipesVeg : pt.recipes)[m.slot.key][i];
+      if (srcI.t >= 0) { var mb = pt.menuB, mains = srcI.menu === 'B' ? { meat: mb.main, veg: mb.veg, fish: mb.fish, pork: mb.pork } : pt.mainsA; tr = mains[srcI.src][srcI.t]; }
+      else { var wk = menu === 'B' ? pt.menuBWeek : pt; tr = (srcI.src === 'veg' ? wk.recipesVeg : wk.recipes)[m.slot.key][i]; }
       out.rec = { name: tr.name, time: tr.time, steps: tr.steps, ing: m.rec.ing, img: m.rec.img, noPhoto: m.rec.noPhoto };
       out.slot = { key: m.slot.key, label: pt.slots[m.slot.key], share: m.slot.share };
       out.lines = lines.map(function (l) { return l[0] === '~' ? ['~', tr.x[xi++] || l[1]] : l; });
@@ -447,7 +463,7 @@ function shoppingList(T, P, lang, imperial, diet) {
       var unit = k === 'bread' ? ' ' + W.slice[n === 1 ? 0 : 1] : k === 'garlic' ? ' ' + W.clove[n === 1 ? 0 : 1] : '';
       parts.push(frac(n) + unit);
     }
-    if (t.g) parts.push(imperial ? num(Math.ceil(t.g / 28.35 * 2) / 2) + ' oz' : big(t.g, 'g', 'kg'));
+    if (t.g) parts.push(imperial ? (t.g >= 453 ? num(Math.ceil(t.g / 453.6 * 4) / 4) + ' lb' : num(Math.ceil(t.g / 28.35 * 2) / 2) + ' oz') : big(t.g, 'g', 'kg'));
     if (t.ml) parts.push(imperial ? num(Math.ceil(t.ml / 29.57 * 2) / 2) + ' fl oz' : big(t.ml, 'ml', 'l'));
     if (t.tsp) parts.push(t.tsp >= 3 ? frac(Math.ceil(t.tsp / 3 * 2) / 2) + ' ' + W.tbsp : frac(t.tsp) + ' ' + W.tsp);
     (byAisle[d[5]] || (byAisle[d[5]] = [])).push({ id: k, n: ingName(k, lang), q: parts.join(' + ') }); // id: stable ingredient key (shopping-list ticks)
@@ -474,4 +490,4 @@ function shoppingList(T, P, lang, imperial, diet) {
 function dayTotals(meals) {
   return meals.reduce(function (a, m) { a.k += m.n.k; a.p += m.n.p; a.c += m.n.c; a.f += m.n.f; return a; }, { k: 0, p: 0, c: 0, f: 0 });
 }
-globalThis.FITME_MEALS = { DB: DB, RECIPES: RECIPES, RECIPES_VEG: RECIPES_VEG, recipesFor: recipesFor, PROTEINS: PROTEINS, recipeFor: recipeFor, SLOTS: SLOTS, DAY_NAMES: DAY_NAMES, lineGrams: lineGrams, frac: frac, scaleLine: scaleLine, amountText: amountText, nutrition: nutrition, buildDay: buildDay, dayTotals: dayTotals, ingName: ingName, pieceLabels: pieceLabels, ptData: ptData, proteinTarget: proteinTarget, PROTEIN_PER_KG: PROTEIN_PER_KG, shoppingList: shoppingList, MENU_B: MENU_B };
+globalThis.FITME_MEALS = { DB: DB, RECIPES: RECIPES, RECIPES_VEG: RECIPES_VEG, recipesFor: recipesFor, PROTEINS: PROTEINS, recipeFor: recipeFor, SLOTS: SLOTS, DAY_NAMES: DAY_NAMES, lineGrams: lineGrams, frac: frac, scaleLine: scaleLine, amountText: amountText, stepText: stepText, nutrition: nutrition, buildDay: buildDay, dayTotals: dayTotals, ingName: ingName, pieceLabels: pieceLabels, ptData: ptData, proteinTarget: proteinTarget, PROTEIN_PER_KG: PROTEIN_PER_KG, shoppingList: shoppingList, MENU_B: MENU_B };

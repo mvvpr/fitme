@@ -57,6 +57,7 @@ const L = {
     cta: 'Quero meu plano grátis', ctaLead: 'Quer uma semana inteira de refeições assim, ajustada ao seu objetivo? Monte seu plano grátis no FitMe e veja quando você chega ao seu peso.',
     more: 'Mais receitas', privacy: 'Política de privacidade', g: 'g', serving: '1 porção', category: { breakfast: 'Café da manhã', main: 'Prato principal', snack: 'Lanche' }, imgAlt: (n) => n },
 };
+const NAV_CALC = { en: 'Calculator', pt: 'Calculadora', br: 'Calculadora' };
 const HOME = { en: '/', pt: '/pt/', br: '/br/' };
 const PRIVACY = { en: '/privacy.html', pt: '/pt/privacy.html', br: '/br/privacy.html' };
 
@@ -142,6 +143,7 @@ ${alt}
 <div class="wrap">
 <header>
   <a class="brand" href="${HOME[lang]}"><img src="/brand/fitme-icon-512.png" alt="" width="34" height="34"><b>Fit<span>Me</span></b></a>
+  <nav class="site-nav" aria-label="${lang === 'en' ? 'Main menu' : 'Menu principal'}">${[[CALC[lang].path, NAV_CALC[lang]], [HUB[lang].path, L[lang].recipes], [GUIDE_HUB[lang].path, GUIDE_HUB[lang].label]].map(([h, n]) => `<a href="${h}"${canonical === h ? ' aria-current="page"' : canonical.startsWith(h) ? ' aria-current="true"' : ''}>${n}</a>`).join('')}</nav>
 </header>
 ${body}
 <footer><a href="${HUB[lang].path}">${L[lang].recipes}</a> · <a href="${GUIDE_HUB[lang].path}">${GUIDE_HUB[lang].label}</a> · <a href="${ABOUT[lang].path}">${ABOUT[lang].label}</a> · <a href="${PRIVACY[lang]}">${L[lang].privacy}</a></footer>
@@ -162,9 +164,11 @@ function picture(img, alt, eager) {
   return `<img class="hero" src="/img/meals/${img}-720.webp" srcset="/img/meals/${img}-720.webp 720w, /img/meals/${img}-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 720px" width="1200" height="750" alt="${esc(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
 }
 
-function card(r, lang) {
+// Cards use the 480 px photo where it is sharp enough. eager = a card near the top of a hub page, loaded straight away.
+function card(r, lang, eager) {
   const d = data(r.img, lang);
-  const thumb = hasPhoto(r.img) ? `<img src="/img/meals/${r.img}-720.webp" width="1200" height="750" loading="lazy" alt="">` : '<span class="card-ph" aria-hidden="true"></span>';
+  const small = fs.existsSync(path.join(SRC, 'img', 'meals', r.img + '-480.webp')) ? `/img/meals/${r.img}-480.webp 480w, ` : '';
+  const thumb = hasPhoto(r.img) ? `<img src="/img/meals/${r.img}-720.webp" srcset="${small}/img/meals/${r.img}-720.webp 720w" sizes="(max-width: 480px) calc(100vw - 36px), 240px" width="1200" height="750"${eager ? '' : ' loading="lazy"'} decoding="async" alt="">` : '<span class="card-ph" aria-hidden="true"></span>';
   return `<li><a href="${url(lang, r[lang].slug)}">${thumb}<span class="card-name">${esc(d.name)}</span><span class="card-meta">${d.kcal} ${L[lang].kcal} · ${d.p} ${L[lang].g} ${L[lang].protein} · ${esc(d.time)}</span></a></li>`;
 }
 
@@ -256,7 +260,7 @@ ${guideLinks ? `<section class="guides-links"><h2>${READ[lang]}</h2><ul>${guideL
 function hubPage(lang) {
   const h = HUB[lang];
   const alternates = LANGS.map((l) => [l, HUB[l].path]);
-  const group = (course) => `<h2>${h[course]}</h2><ul class="cards">${inLang(lang).filter((r) => r.course === course).map((r) => card(r, lang)).join('')}</ul>`;
+  const group = (course) => `<h2>${h[course]}</h2><ul class="cards">${inLang(lang).filter((r) => r.course === course).map((r, i) => card(r, lang, course === 'main' && i < 6)).join('')}</ul>`;
   // Optional h.quick = [heading, max minutes] and h.links = [heading, [[guide slug, lead-in], ...]].
   const mins = (r) => { const t = data(r.img, lang).time; return /[+]/.test(t) ? 999 : parseInt(t, 10); };
   const quick = h.quick ? `<h2>${esc(h.quick[0])}</h2>\n<ul class="quick">${inLang(lang).filter((r) => r.course === 'main' && mins(r) <= h.quick[1]).sort((a, b) => mins(a) - mins(b)).map((r) => { const d = data(r.img, lang); return `<li><a href="${url(lang, r[lang].slug)}">${esc(d.name)}</a> · ${esc(d.time)} · ${d.kcal} kcal · ${d.p} g ${h.protein}</li>`; }).join('')}</ul>\n` : '';

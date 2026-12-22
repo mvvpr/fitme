@@ -406,6 +406,19 @@ tbody tr.goal td { font-weight: 500; color: var(--accent); }
 .hdr-links a { color: var(--accent); font-weight: 600; text-decoration: none; }
 .hdr-links a:hover { text-decoration: underline; }
 /* ---- Staged journey ---- */
+.site-nav { display: flex; gap: 4px; margin-left: auto; }
+.site-nav[hidden] { display: none; }
+.site-nav a { color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 600; padding: 10px 10px; border-radius: 999px; white-space: nowrap; }
+.site-nav a:hover { color: var(--accent); }
+.site-nav a[aria-current="page"] { color: var(--accent); }
+.site-nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 480px) { .site-nav { gap: 0; margin-right: -8px; } .site-nav a { font-size: 14px; padding: 12px 7px; } }
+.unit-switch { display: inline-flex; align-self: flex-start; padding: 3px; border-radius: 999px; background: var(--start-card); border: 1px solid var(--start-card-line); }
+.unit-switch[hidden] { display: none; }
+.unit-switch button { font: inherit; font-size: 14px; font-weight: 600; border: 0; border-radius: 999px; min-height: 40px; padding: 8px 18px; background: none; color: var(--start-muted); cursor: pointer; }
+.unit-switch button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.unit-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ft-in { display: flex; gap: 10px; } .ft-in[hidden] { display: none; } .ft-in .box { flex: 1; min-width: 0; }
 header.topbar { flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
 .topbar .brand { text-decoration: none; color: var(--ink); margin: 0; }
 .wordmark { font-family: var(--font-display); font-weight: 700; font-size: 26px; letter-spacing: -0.02em; }
@@ -446,7 +459,8 @@ body:has(#step-start:not([hidden]))::after { content: ''; position: fixed; z-ind
 .welcome .big-btn:active { animation-play-state: paused; }
 @keyframes fmUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes fmPulse { 0%, 100% { transform: scale(1); box-shadow: 0 10px 24px -10px rgba(46,107,79,.6), 0 0 0 0 rgba(143,179,57,.45); } 50% { transform: scale(1.025); box-shadow: 0 14px 28px -10px rgba(46,107,79,.6), 0 0 0 10px rgba(143,179,57,0); } }
-.welcome h1, .welcome .lede, .welcome .perks, .welcome .hint { animation: fmUp .5s cubic-bezier(.2,.7,.2,1) both; }
+/* The headline and intro show at once; only what follows fades up. */
+.welcome .perks, .welcome .hint { animation: fmUp .5s cubic-bezier(.2,.7,.2,1) both; }
 .welcome .lede { animation-delay: .06s; } .welcome .perks { animation-delay: .14s; } .welcome .hint { animation-delay: .3s; }
 @media (max-width: 640px) {
   .welcome { min-height: calc(100svh - 150px); padding: 2vh 0 0; }
@@ -674,6 +688,7 @@ thead th { background: var(--start-card); }
 <div class="wrap">
   <header class="topbar">
     <a class="brand" href="#start" aria-label="FitMe home"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="var(--accent)"/><path d="M13 19 C22 19 24 41 33 41 L51 21" fill="none" stroke="var(--mark-line)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13" cy="19" r="3.5" fill="#f0eee9"/></svg><span class="wordmark">Fit<span>Me</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main menu"><a href="/calorie-deficit-calculator/" data-href-en="/calorie-deficit-calculator/" data-href-pt="/pt/calculadora-defice-calorico/" data-href-br="/br/calculadora-deficit-calorico/">Calculator</a><a href="/recipes/" data-href-en="/recipes/" data-href-pt="/pt/receitas/" data-href-br="/br/receitas/">Recipes</a><a href="/guides/" data-href-en="/guides/" data-href-pt="/pt/guias/" data-href-br="/br/guias/">Guides</a></nav>
     <div class="qbar" id="qbar" hidden><span class="qbar-track" aria-hidden="true"><span class="qbar-fill" id="qbar-fill"></span></span><span class="qbar-txt" id="qbar-txt"></span></div>
     <nav class="progress" id="progress" aria-label="Steps" hidden>
       <ol>
@@ -756,9 +771,13 @@ thead th { background: var(--start-card); }
       <label class="field"><span class="lbl">Age</span>
         <span class="box"><input id="age" type="number" inputmode="numeric" min="18" max="90" step="1" placeholder="e.g. 34"><span class="unit">yrs</span><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
       </label>
-      <label class="field"><span class="lbl">Height</span>
+      <div class="unit-switch" id="unit-switch" role="group" aria-label="Units" hidden><button type="button" data-units="metric" aria-pressed="true">kg, cm</button><button type="button" data-units="imperial" aria-pressed="false">lb, ft</button></div>
+      <label class="field" id="f-cm"><span class="lbl">Height</span>
         <span class="box"><input id="hcm" type="number" inputmode="numeric" min="120" max="230" step="1" placeholder="e.g. 175"><span class="unit">cm</span><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
       </label>
+      <div class="field" id="f-ft" role="group" aria-labelledby="ft-lbl" hidden><span class="lbl" id="ft-lbl">Height</span>
+        <span class="ft-in"><span class="box"><input id="hft" type="number" inputmode="numeric" min="3" max="7" step="1" placeholder="5" aria-label="Height, feet"><span class="unit">ft</span></span><span class="box"><input id="hin" type="number" inputmode="numeric" min="0" max="11" step="1" placeholder="9" aria-label="Height, inches"><span class="unit">in</span><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span></span>
+      </div>
       <label class="field"><span class="lbl">Current weight</span>
         <span class="box"><input id="w0" type="number" inputmode="decimal" step="0.1" placeholder="e.g. 88"><span class="unit" data-wu>kg</span><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
       </label>
@@ -912,7 +931,7 @@ thead th { background: var(--start-card); }
               <button type="submit" class="sub-btn"><span class="when-new">Subscribe</span><span class="when-known">Update my plan</span></button>
             </div>
             <label class="hp" aria-hidden="true">Website <input class="sub-web" tabindex="-1" autocomplete="off"></label>
-            <label class="consent"><input type="checkbox" class="sub-consent"> <span>I agree to receive a daily meal-plan email from FitMe. We store your email, time zone and calorie settings to send it, and you can unsubscribe at any time. <a class="privacy-link" href="/privacy.html" target="_blank" rel="noopener">Privacy policy</a></span></label>
+            <label class="consent"><input type="checkbox" class="sub-consent"> <span>I agree to receive a daily meal-plan email from FitMe. We store your email, time zone and calorie settings to send it, and you can unsubscribe at any time. <a class="privacy-link" href="/privacy.html" data-href-en="/privacy.html" data-href-pt="/pt/privacy.html" data-href-br="/br/privacy.html" target="_blank" rel="noopener">Privacy policy</a></span></label>
             <label class="consent sub-measure" hidden><input type="checkbox" class="sub-ads"> <span>Optional: allow cookies that measure our ads. Same as accepting the cookie banner; you can change it anytime in Cookie settings.</span></label>
             <div class="sub-msg" role="status" aria-live="polite"></div>
           </form>
@@ -935,7 +954,7 @@ thead th { background: var(--start-card); }
               <button type="submit" class="sub-btn"><span class="when-new">Subscribe</span><span class="when-known">Update my plan</span></button>
             </div>
             <label class="hp" aria-hidden="true">Website <input class="sub-web" tabindex="-1" autocomplete="off"></label>
-            <label class="consent"><input type="checkbox" class="sub-consent"> <span>I agree to receive a daily meal-plan email from FitMe. We store your email, time zone and calorie settings to send it, and you can unsubscribe at any time. <a class="privacy-link" href="/privacy.html" target="_blank" rel="noopener">Privacy policy</a></span></label>
+            <label class="consent"><input type="checkbox" class="sub-consent"> <span>I agree to receive a daily meal-plan email from FitMe. We store your email, time zone and calorie settings to send it, and you can unsubscribe at any time. <a class="privacy-link" href="/privacy.html" data-href-en="/privacy.html" data-href-pt="/pt/privacy.html" data-href-br="/br/privacy.html" target="_blank" rel="noopener">Privacy policy</a></span></label>
             <label class="consent sub-measure" hidden><input type="checkbox" class="sub-ads"> <span>Optional: allow cookies that measure our ads. Same as accepting the cookie banner; you can change it anytime in Cookie settings.</span></label>
             <div class="sub-msg" role="status" aria-live="polite"></div>
           </form>
@@ -982,14 +1001,16 @@ thead th { background: var(--start-card); }
   function canPushPath() { return location.protocol !== 'file:' && !/claude|artifact/.test(location.hostname); }
   function markLangSwitch() {
     document.querySelectorAll('.lang-switch a').forEach(function (a) { a.setAttribute('aria-current', String(a.dataset.lang === LANG)); });
-    document.querySelectorAll('.site-links a').forEach(function (a) { var h = a.getAttribute('data-href-' + LANG); if (h) a.setAttribute('href', h); });
+    document.querySelectorAll('a[data-href-en]').forEach(function (a) { var h = a.getAttribute('data-href-' + LANG); if (h) a.setAttribute('href', h); });
   }
   markLangSwitch();
+  if (window.FITME_PAGES) document.querySelector('#site-nav a').setAttribute('aria-current', 'page');
   function switchLang(lang, fromHistory) {
     if (lang === LANG) return;
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     function apply() {
-      L = I18N.setLang(lang); LANG = lang;
+      if (imp()) setUnits('metric'); // the other languages are metric only
+      L = I18N.setLang(lang); LANG = lang; showUnits();
       applyLangGlobals();
       document.documentElement.lang = L.htmlLang;
       if (!window.FITME_PAGES) document.title = L.title; // calculator pages keep their own title
@@ -1009,7 +1030,7 @@ thead th { background: var(--start-card); }
   var MAX_WEEKS = 104;
 
   // Internal state is always metric.
-  var DEFAULTS = { units: 'metric', sex: 'f', age: 35, h: 168, w0: 82, goal: 72, act: '1.55', diet: 'all', prots: null, deficit: 500, pace: 1, mode: 'intake', day: 0, done: false, answered: false };
+  var DEFAULTS = { units: 'metric', unitsPicked: false, sex: 'f', age: 35, h: 168, w0: 82, goal: 72, act: '1.55', diet: 'all', prots: null, deficit: 500, pace: 1, mode: 'intake', day: 0, done: false, answered: false };
   // pace: 0 slow, 1 recommended, 2 faster, -1 a deficit typed in Advanced settings. New visitors start on recommended.
   var LIMITS = { age: [18, 90], h: [120, 230], w0: [35, 300], goal: [35, 300], deficit: [0, 1500] };
   var state = Object.assign({}, DEFAULTS);
@@ -1023,11 +1044,17 @@ thead th { background: var(--start-card); }
   } catch (e) {}
 
   state.mode = 'intake';
-  state.units = 'metric'; // imperial was removed from the steps
+  // Pounds and feet: English only. New visitors in the US start on them; everyone else starts on metric. A tap on the
+  // switch is remembered. Numbers saved before the switch came back are metric and stay metric until it is tapped.
+  if (!state.unitsPicked) {
+    var tzName = ''; try { tzName = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    var inUS = /^en-US$/i.test(navigator.language || '') && /^(America\/|Pacific\/Honolulu|US\/)/.test(tzName);
+    if (!(state.done || state.answered)) state.units = inUS ? 'imperial' : 'metric';
+  }
 
   function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
   function num(id, fallback) { var v = parseFloat($(id).value); return Number.isFinite(v) ? v : fallback; }
-  var imp = function () { return state.units === 'imperial'; };
+  var imp = function () { return state.units === 'imperial' && LANG === 'en'; };
 
   function todayISO() {
     var d = new Date();
@@ -1043,10 +1070,43 @@ thead th { background: var(--start-card); }
     // New visitors start with empty fields (each fills in and gets its tick); returning visitors see their numbers.
     var known = state.done || state.answered;
     $('age').value = known ? state.age : '';
-    $('hcm').value = known ? Math.round(state.h) : '';
-    $('w0').value = known ? +state.w0.toFixed(1) : '';
-    $('goal-w').value = known ? +state.goal.toFixed(1) : '';
+    var f = imp() ? LB : 1;
+    writeHeight(known ? state.h : null);
+    $('w0').value = known ? showNum(state.w0 / f) : '';
+    $('goal-w').value = known ? showNum(state.goal / f) : '';
+    showUnits();
     markChoices();
+  }
+  // One decimal, or none when it is only rounding noise (lb to kg and back).
+  function showNum(v) { return Math.abs(v - Math.round(v)) < 0.06 ? Math.round(v) : +v.toFixed(1); }
+  // #hcm always holds the height in cm; the feet and inches boxes write to it.
+  function writeHeight(cm) {
+    $('hcm').value = cm == null ? '' : imp() ? +cm.toFixed(1) : Math.round(cm);
+    var t = cm == null ? null : Math.round(cm / 2.54);
+    $('hft').value = t == null ? '' : Math.floor(t / 12);
+    $('hin').value = t == null ? '' : t % 12;
+  }
+  function readFeet() {
+    var ft = parseFloat($('hft').value), inch = $('hin').value === '' ? 0 : parseFloat($('hin').value);
+    $('hcm').value = ft > 0 && inch >= 0 && inch < 12 ? +((ft * 12 + inch) * 2.54).toFixed(1) : '';
+  }
+  function showUnits() {
+    var us = imp();
+    $('unit-switch').hidden = LANG !== 'en';
+    document.querySelectorAll('#unit-switch button').forEach(function (b) { b.setAttribute('aria-pressed', String((b.dataset.units === 'imperial') === us)); });
+    $('f-cm').hidden = us; $('f-ft').hidden = !us;
+    if (LANG === 'en') { $('w0').placeholder = us ? 'e.g. 194' : 'e.g. 88'; $('goal-w').placeholder = us ? 'e.g. 172' : 'e.g. 78'; }
+  }
+  // Change units and keep what is already typed, converted.
+  function setUnits(u) {
+    if (u === state.units) return;
+    var f0 = imp() ? LB : 1, h = rawNum('hcm'), w = rawNum('w0') * f0, g = rawNum('goal-w') * f0;
+    state.units = u;
+    var f1 = imp() ? LB : 1;
+    writeHeight(Number.isFinite(h) ? h : null);
+    $('w0').value = Number.isFinite(w) ? showNum(w / f1) : '';
+    $('goal-w').value = Number.isFinite(g) ? showNum(g / f1) : '';
+    showUnits();
   }
 
   function readInputs() {
@@ -1290,7 +1350,7 @@ thead th { background: var(--start-card); }
     $('days').innerHTML = DAYS.map(function (d, i) { return '<button type="button" data-d="' + i + '" aria-pressed="' + (i === day) + '" aria-label="' + DAY_NAMES[i] + '">' + d + '</button>'; }).join('');
     var protTarget = M.proteinTarget(s.goal);
     $('meals-sub').innerHTML = L.mealsSub(kcal(T)) +
-      L.protGoal(protTarget, nf1.format(M.PROTEIN_PER_KG));
+      (imp() ? L.protGoalLb(protTarget, nf1.format(M.PROTEIN_PER_KG * LB)) : L.protGoal(protTarget, nf1.format(M.PROTEIN_PER_KG)));
     var meals = buildDay(day, T, protTarget, LANG, prefs());
     var tot = M.dayTotals(meals);
     $('daytot').innerHTML =
@@ -1298,14 +1358,14 @@ thead th { background: var(--start-card); }
       '<div><span class="k">' + L.protein + '</span><span class="v">' + Math.round(tot.p) + ' g<small>/' + protTarget + '</small></span></div>' +
       '<div><span class="k">' + L.carbs + '</span><span class="v">' + Math.round(tot.c) + ' g</span></div>' +
       '<div><span class="k">' + L.fat + '</span><span class="v">' + Math.round(tot.f) + ' g</span></div>';
-    $('meal-grid').innerHTML = meals.map(function (m) {
+    $('meal-grid').innerHTML = meals.map(function (m, mi) {
       var ing = m.lines.map(function (l) {
         if (l[0] === '~') return '<li class="x"><span class="q"></span><span>' + esc(l[1]) + '</span></li>';
         var a = amountText(l);
         return '<li><span class="q">' + esc(a.q) + '</span><span>' + esc(a.n) + '</span></li>';
       }).join('');
-      var steps = m.rec.steps.map(function (st) { return '<li>' + esc(st) + '</li>'; }).join('');
-      var img = m.rec.img ? '<img class="meal-img" src="/img/meals/' + m.rec.img + '-720.webp" srcset="/img/meals/' + m.rec.img + '-720.webp 720w, /img/meals/' + m.rec.img + '-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 560px" width="1200" height="750" loading="lazy" decoding="async" alt="' + esc(m.rec.name) + '">' : '';
+      var steps = m.rec.steps.map(function (st) { return '<li>' + esc(M.stepText(st, imp())) + '</li>'; }).join('');
+      var img = m.rec.img ? '<img class="meal-img" src="/img/meals/' + m.rec.img + '-720.webp" srcset="/img/meals/' + m.rec.img + '-720.webp 720w, /img/meals/' + m.rec.img + '-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 560px" width="1200" height="750"' + (mi ? ' loading="lazy"' : '') + ' decoding="async" alt="' + esc(m.rec.name) + '">' : '';
       return '<article class="meal">' + img + '<div class="meal-body"><div class="meal-top"><span class="slot">' + m.slot.label + '</span><span class="time">' + m.rec.time + '</span></div>' +
         '<h3>' + esc(m.rec.name) + '</h3>' +
         '<div class="macros"><span class="kc">' + kcal(m.n.k) + '</span><span>' + L.macro[0] + ' ' + Math.round(m.n.p) + ' g</span><span>' + L.macro[1] + ' ' + Math.round(m.n.c) + ' g</span><span>' + L.macro[2] + ' ' + Math.round(m.n.f) + ' g</span></div>' +
@@ -1314,7 +1374,7 @@ thead th { background: var(--start-card); }
         '<div><h4>' + L.method + '</h4><ol>' + steps + '</ol></div></div></details></div></article>';
     }).join('');
     renderShop(T, protTarget);
-    subState = { intake: Math.round(T), prot: protTarget, units: state.units, lang: LANG, diet: state.diet };
+    subState = { intake: Math.round(T), prot: protTarget, units: imp() ? 'imperial' : 'metric', lang: LANG, diet: state.diet };
     var pp = prefs(); document.querySelectorAll('.prot-chips [data-prot]').forEach(function (b) { if (!b.disabled) b.setAttribute('aria-pressed', String(pp.indexOf(b.dataset.prot) >= 0)); });
     document.querySelectorAll('.sub-kcal').forEach(function (el) { el.textContent = kcal(T) + L.aDay; });
     syncSaved();
@@ -1353,6 +1413,8 @@ thead th { background: var(--start-card); }
   writeInputs();
   ['age', 'hcm', 'w0', 'goal-w', 'start-date'].forEach(function (id) { $(id).addEventListener('input', render); });
   $('deficit').addEventListener('input', function () { state.pace = -1; render(); });
+  ['hft', 'hin'].forEach(function (id) { $(id).addEventListener('input', function () { readFeet(); render(); }); });
+  $('unit-switch').addEventListener('click', function (e) { var b = e.target.closest('[data-units]'); if (b) { setUnits(b.dataset.units); state.unitsPicked = true; render(); } });
   ['sex', 'act'].forEach(function (id) { $(id).addEventListener('change', render); });
   // Protein picks: at least 2. Older saved states only have diet ('all' | 'veg'), which maps to a default set.
   function prefs() { return Array.isArray(state.prots) && state.prots.length ? state.prots : (state.diet === 'veg' ? ['eggs', 'tofu', 'beans'] : ['chicken', 'beef', 'eggs']); }
@@ -1444,7 +1506,7 @@ thead th { background: var(--start-card); }
       if (window.FITME_TRACK && q('.sub-ads') && q('.sub-ads').checked) FITME_TRACK.grantFromForm();
       var meta = window.FITME_TRACK ? FITME_TRACK.leadContext() : null;
       var box = form.closest('.sub-box'); if (meta && box) meta.placement = box.getAttribute('data-box');
-      var payload = { email: email, consent: q('.sub-consent').checked, website: q('.sub-web').value, tz: tz, intake: subState ? subState.intake : 0, prot: subState ? subState.prot : 0, units: state.units, lang: LANG, diet: state.diet, prots: prefs(), meta: meta, src: adSource(), typoOk: form.dataset.keep === email };
+      var payload = { email: email, consent: q('.sub-consent').checked, website: q('.sub-web').value, tz: tz, intake: subState ? subState.intake : 0, prot: subState ? subState.prot : 0, units: imp() ? 'imperial' : 'metric', lang: LANG, diet: state.diet, prots: prefs(), meta: meta, src: adSource(), typoOk: form.dataset.keep === email };
       q('.sub-btn').disabled = true; subMsg(MSG.sending);
       fetch('/api/subscribe', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
         .then(function (res) { return res.json().catch(function () { return { ok: false, error: res.status === 429 ? 'rate' : 'unknown' }; }); })
@@ -1464,10 +1526,11 @@ thead th { background: var(--start-card); }
   function reduced() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
   function rawNum(id) { var v = parseFloat($(id).value); return Number.isFinite(v) ? v : NaN; }
   function ageOk() { var a = rawNum('age'); return a >= LIMITS.age[0] && a <= LIMITS.age[1]; }
+  function rawKg(id) { return rawNum(id) * (imp() ? LB : 1); }
   function heightOk() { var h = rawNum('hcm'); return h >= LIMITS.h[0] && h <= LIMITS.h[1]; }
-  function weightOk() { var w = rawNum('w0'); return w >= LIMITS.w0[0] && w <= LIMITS.w0[1]; }
+  function weightOk() { var w = rawKg('w0'); return w >= LIMITS.w0[0] && w <= LIMITS.w0[1]; }
   function bodyOk() { return ageOk() && heightOk() && weightOk(); }
-  function goalOk() { var g = rawNum('goal-w'); return weightOk() && g >= LIMITS.goal[0] && g < rawNum('w0'); }
+  function goalOk() { var g = rawKg('goal-w'); return weightOk() && g >= LIMITS.goal[0] && g < rawKg('w0'); }
   function setValid(id, ok) { $(id).closest('.box').classList.toggle('valid', ok); }
   function setReady(btn, ok) { btn.disabled = !ok; btn.classList.toggle('ready', ok); }
   // A card shows as picked once the questions have been answered (returning visitors), or right after the tap.
@@ -1477,12 +1540,12 @@ thead th { background: var(--start-card); }
     document.querySelectorAll('#act-cards .choice').forEach(function (b) { b.setAttribute('aria-pressed', String(known && b.dataset.act === state.act)); });
   }
   function renderQuestions(s) {
-    setValid('age', ageOk()); setValid('hcm', heightOk()); setValid('w0', weightOk()); setValid('goal-w', goalOk());
+    setValid('age', ageOk()); setValid('hcm', heightOk()); setValid('hin', heightOk() && $('hin').value !== ''); setValid('w0', weightOk()); setValid('goal-w', goalOk());
     setReady($('to-goal'), bodyOk()); setReady($('to-day'), goalOk());
     $('goal-err').hidden = !($('goal-w').value !== '' && weightOk() && rawNum('goal-w') >= rawNum('w0'));
     var est = $('goal-est'), sim = goalOk() ? simulate(s, s.deficit) : null;
     if (sim && sim.reach) {
-      var lose = s.w0 - s.goal, l = Math.abs(lose - Math.round(lose)) < 0.05 ? nf0.format(lose) : nf1.format(lose);
+      var lose = (s.w0 - s.goal) / (imp() ? LB : 1), l = Math.abs(lose - Math.round(lose)) < 0.05 ? nf0.format(lose) : nf1.format(lose);
       est.innerHTML = L.goalEst(l + ' ' + wu(), weeksText(sim.reach));
       est.hidden = false;
     } else est.hidden = true;
@@ -1500,9 +1563,11 @@ thead th { background: var(--start-card); }
   $('sex-cards').addEventListener('click', function (e) { var b = e.target.closest('.choice'); if (b) pickCard('sex-cards', b, 'sex', b.dataset.sex, 'body'); });
   $('act-cards').addEventListener('click', function (e) { var b = e.target.closest('.choice'); if (b) pickCard('act-cards', b, 'act', b.dataset.act, 'plan'); });
   // The cursor moves on by itself once age (2 digits) and height (3 digits) are complete (at once, so fast typing never lands in the old field); Enter moves to the next step.
-  $('age').addEventListener('input', function () { if (this.value.length === 2 && ageOk()) $('hcm').focus(); });
+  $('age').addEventListener('input', function () { if (this.value.length === 2 && ageOk()) $(imp() ? 'hft' : 'hcm').focus(); });
+  $('hft').addEventListener('input', function () { if (/^[4-7]$/.test(this.value)) $('hin').focus(); });
+  $('hin').addEventListener('input', function () { if (/^([2-9]|1[01])$/.test(this.value) && heightOk()) $('w0').focus(); });
   $('hcm').addEventListener('input', function () { if (this.value.length === 3 && heightOk()) $('w0').focus(); });
-  ['age', 'hcm', 'w0'].forEach(function (id) { $(id).addEventListener('keydown', function (e) { if (e.key === 'Enter' && bodyOk()) { e.preventDefault(); go('goal'); } }); });
+  ['age', 'hcm', 'hft', 'hin', 'w0'].forEach(function (id) { $(id).addEventListener('keydown', function (e) { if (e.key === 'Enter' && bodyOk()) { e.preventDefault(); go('goal'); } }); });
   $('goal-w').addEventListener('keydown', function (e) { if (e.key === 'Enter' && goalOk()) { e.preventDefault(); go('day'); } });
   // Plan numbers count up the first time the plan is shown.
   var countRaf = 0;
@@ -1537,6 +1602,7 @@ thead th { background: var(--start-card); }
     document.querySelectorAll('.step').forEach(function (el) { el.hidden = el.dataset.step !== name; });
     var qn = QNUM[name];
     $('qbar').hidden = !qn;
+    $('site-nav').hidden = name !== 'start'; // the menu makes way for the step bar
     if (qn) { $('qbar-fill').style.width = (qn * 25) + '%'; $('qbar-txt').textContent = L.stepOf(qn, 4); }
     $('progress').hidden = name === 'start' || !!qn;
     document.querySelectorAll('#progress a').forEach(function (a) {
@@ -1563,7 +1629,7 @@ thead th { background: var(--start-card); }
     if (name === 'plan') FITME_TRACK.trackOnce('ViewContent', { content_name: 'Weight loss plan', content_category: 'plan' });
   }
   function go(name) {
-    if (name === 'goal' && !bodyOk()) { var bad = !ageOk() ? 'age' : !heightOk() ? 'hcm' : 'w0'; $(bad).focus(); return; }
+    if (name === 'goal' && !bodyOk()) { var bad = !ageOk() ? 'age' : !heightOk() ? (imp() ? 'hft' : 'hcm') : 'w0'; $(bad).focus(); return; }
     if (name === 'goal' && !state.answered) { state.answered = true; save(); }
     if (name === 'day' && !goalOk()) { $('goal-w').focus(); return; }
     if (name === 'plan') {

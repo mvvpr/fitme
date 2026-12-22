@@ -10,6 +10,13 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
 
+# Recipe photos and icons: keep them in the browser for a week, then refresh quietly in the background.
+# A replaced photo that must show at once needs a new file name.
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=2592000"
+
 # No country routing: logged-out visitors get the homepage language from their browser (index.html: pt-BR -> /br/,
 # other pt -> /pt/), and a logged-in user's account language (fm_lang cookie, see track.js) overrides it.
 # The language only changes when the user picks one on /account/. Direct links to /pt/ or /br/ are never redirected.

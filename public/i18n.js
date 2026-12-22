@@ -15,7 +15,7 @@
     'Your goal date:': 'A data do teu objetivo:', "see when you'll get there": 'vê quando lá vais chegar',
     'Your daily calories and protein,': 'As tuas calorias e proteína diárias,', 'worked out for your body': 'calculadas para o teu corpo',
     '7 days of easy meals': '7 dias de refeições fáceis', 'with recipes and a shopping list': 'com receitas e lista de compras',
-    'Start': 'Começar', 'Get my free plan': 'Quero o meu plano grátis', 'High protein recipes': 'Receitas saudáveis', 'Calorie deficit guide': 'Guia do défice calórico', 'Weekly meal plan': 'Plano alimentar semanal', 'Privacy': 'Privacidade', 'Log in': 'Entrar', 'About 1 minute · Free · No sign-up needed': 'Cerca de 1 minuto · Grátis · Sem registo',
+    'Start': 'Começar', 'Get my free plan': 'Quero o meu plano grátis', 'High protein recipes': 'Receitas saudáveis', 'Calculator': 'Calculadora', 'Recipes': 'Receitas', 'Guides': 'Guias', 'Main menu': 'Menu principal', 'Calorie deficit guide': 'Guia do défice calórico', 'Weekly meal plan': 'Plano alimentar semanal', 'Privacy': 'Privacidade', 'Log in': 'Entrar', 'About 1 minute · Free · No sign-up needed': 'Cerca de 1 minuto · Grátis · Sem registo',
     'Metric': 'Métrico', 'Imperial': 'Imperial', 'Diet': 'Alimentação', 'Everything': 'Tudo', 'Vegetarian': 'Vegetariana',
     'Which proteins do you like?': 'Que proteínas gostas de comer?', 'Every lunch and dinner is built around the proteins you pick.': 'Cada almoço e jantar é feito com as proteínas que escolheres.', 'Pick 2 or more.': 'Escolhe 2 ou mais.', 'Choose my proteins': 'Escolher proteínas', 'Proteins': 'Proteínas',
     'Your proteins': 'As tuas proteínas', 'Pick 2 or more': 'Escolhe 2 ou mais', 'Chicken': 'Frango', 'Beef': 'Vaca', 'Pork': 'Porco', 'Fish': 'Peixe', 'Soon': 'Em breve', 'Eggs': 'Ovos', 'Tofu': 'Tofu', 'Beans': 'Leguminosas',
@@ -86,7 +86,7 @@
     'Your goal date:': 'A data do seu objetivo:', "see when you'll get there": 'veja quando você vai chegar lá',
     'Your daily calories and protein,': 'Suas calorias e proteína diárias,', 'worked out for your body': 'calculadas para o seu corpo',
     '7 days of easy meals': '7 dias de refeições fáceis', 'with recipes and a shopping list': 'com receitas e lista de compras',
-    'Start': 'Começar', 'Get my free plan': 'Quero meu plano grátis', 'High protein recipes': 'Receitas fit', 'Calorie deficit guide': 'Guia do déficit calórico', 'Weekly meal plan': 'Cardápio semanal para emagrecer', 'Privacy': 'Privacidade', 'Log in': 'Entrar', 'About 1 minute · Free · No sign-up needed': 'Cerca de 1 minuto · Grátis · Sem cadastro',
+    'Start': 'Começar', 'Get my free plan': 'Quero meu plano grátis', 'High protein recipes': 'Receitas fit', 'Calculator': 'Calculadora', 'Recipes': 'Receitas', 'Guides': 'Guias', 'Main menu': 'Menu principal', 'Calorie deficit guide': 'Guia do déficit calórico', 'Weekly meal plan': 'Cardápio semanal para emagrecer', 'Privacy': 'Privacidade', 'Log in': 'Entrar', 'About 1 minute · Free · No sign-up needed': 'Cerca de 1 minuto · Grátis · Sem cadastro',
     'Metric': 'Métrico', 'Imperial': 'Imperial', 'Diet': 'Alimentação', 'Everything': 'Tudo', 'Vegetarian': 'Vegetariana',
     'Which proteins do you like?': 'Quais proteínas você gosta de comer?', 'Every lunch and dinner is built around the proteins you pick.': 'Cada almoço e jantar é montado com as proteínas que você escolher.', 'Pick 2 or more.': 'Escolha 2 ou mais.', 'Choose my proteins': 'Escolher proteínas', 'Proteins': 'Proteínas',
     'Your proteins': 'Suas proteínas', 'Pick 2 or more': 'Escolha 2 ou mais', 'Chicken': 'Frango', 'Beef': 'Carne', 'Pork': 'Porco', 'Fish': 'Peixe', 'Soon': 'Em breve', 'Eggs': 'Ovos', 'Tofu': 'Tofu', 'Beans': 'Feijão',
@@ -159,7 +159,7 @@
   var STR = {
     en: {
       locale: undefined, htmlLang: 'en',
-      title: 'FitMe: when you’ll reach your goal, and what to eat to get there',
+      title: 'FitMe: know exactly what to eat to lose weight',
       weeks: function (n) { return n + (n === 1 ? ' week' : ' weeks'); },
       notWithin: 'not within 2 years',
       tipWeek: function (i, d) { return 'Week ' + i + ' · ' + d; }, tipWeight: 'Weight', tipLost: 'Lost', tipIntake: 'Intake', tipBasal: 'Basal', tipRange: 'Range',
@@ -185,6 +185,7 @@
       daysShort: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
       mealsSub: function (t) { return 'Four high-protein meals a day, with portions scaled to your daily intake of <strong>' + t + '</strong>. '; },
       protGoal: function (p, k) { return 'Protein goal: about ' + p + ' g a day (' + k + ' g per kg of goal weight).'; },
+      protGoalLb: function (p, k) { return 'Protein goal: about ' + p + ' g a day (' + k + ' g per lb of goal weight).'; },
       dayTotal: function (d) { return d + ' total'; }, carbs: 'Carbs', fat: 'Fat', protein: 'Protein', macro: ['P', 'C', 'F'],
       ingredients: 'Ingredients · 1 serving', method: 'Method',
       nextDay: function (d) { return 'Next: ' + d + ' →'; },
@@ -206,7 +207,7 @@
     },
     pt: {
       locale: 'pt-PT', htmlLang: 'pt-PT',
-      title: 'FitMe: quando vais atingir o teu objetivo e o que comer para lá chegar',
+      title: 'FitMe: descobre exatamente o que comer para perder peso',
       weeks: function (n) { return n + (n === 1 ? ' semana' : ' semanas'); },
       notWithin: 'não em 2 anos',
       tipWeek: function (i, d) { return 'Semana ' + i + ' · ' + d; }, tipWeight: 'Peso', tipLost: 'Perdido', tipIntake: 'Ingestão', tipBasal: 'Basal', tipRange: 'Margem',
