@@ -650,7 +650,7 @@ export const INVITE = {
     btn: "Open my free account",
     day: (k: string) => `A day at ${k}`,
     more: "Also in your account", items: ["A shopping list for the week that you tick off as you shop", "Your choice of proteins, so you only cook what you like"],
-    footer: (u: string) => `You're getting this one-off email because this address was entered on FitMe and never confirmed. Opening your account confirms it and starts your daily recipe email. If you do nothing, we won't write again. <a href="${u}" style="color:#4f5953;">Delete my details now</a>.`, textStop: "Delete my details now",
+    footer: (u: string) => `You're getting this because this address was entered on FitMe and never confirmed. Opening your account confirms it and starts your daily recipe email. If you do nothing, we'll remind you once and then stop. <a href="${u}" style="color:#4f5953;">Delete my details now</a>.`, textStop: "Delete my details now",
   },
   pt: {
     subject: "Quatro refeições por dia, à medida das tuas calorias", pre: "Abre a tua conta FitMe grátis com um toque.",
@@ -659,7 +659,7 @@ export const INVITE = {
     btn: "Abrir a minha conta grátis",
     day: (k: string) => `Um dia com ${k}`,
     more: "Também na tua conta", items: ["A lista de compras da semana, para riscares no supermercado", "As proteínas à tua escolha, para cozinhares só o que gostas"],
-    footer: (u: string) => `Recebes este email único porque este endereço foi introduzido no FitMe e nunca foi confirmado. Ao abrires a conta, confirmas o email e começas a receber as receitas diárias. Se não fizeres nada, não voltamos a escrever. <a href="${u}" style="color:#4f5953;">Apagar já os meus dados</a>.`, textStop: "Apagar já os meus dados",
+    footer: (u: string) => `Recebes este email porque este endereço foi introduzido no FitMe e nunca foi confirmado. Ao abrires a conta, confirmas o email e começas a receber as receitas diárias. Se não fizeres nada, lembramos-te só mais uma vez. <a href="${u}" style="color:#4f5953;">Apagar já os meus dados</a>.`, textStop: "Apagar já os meus dados",
   },
   br: {
     subject: "Quatro refeições por dia, na medida das suas calorias", pre: "Abra sua conta FitMe grátis com um toque.",
@@ -668,7 +668,7 @@ export const INVITE = {
     btn: "Abrir minha conta grátis",
     day: (k: string) => `Um dia com ${k}`,
     more: "Também na sua conta", items: ["A lista de compras da semana, para marcar no mercado", "As proteínas que você escolher, para cozinhar só o que gosta"],
-    footer: (u: string) => `Você está recebendo este e-mail único porque este endereço foi informado no FitMe e nunca foi confirmado. Ao abrir a conta, você confirma o e-mail e começa a receber as receitas diárias. Se não fizer nada, não escrevemos mais. <a href="${u}" style="color:#4f5953;">Apagar meus dados agora</a>.`, textStop: "Apagar meus dados agora",
+    footer: (u: string) => `Você está recebendo este e-mail porque este endereço foi informado no FitMe e nunca foi confirmado. Ao abrir a conta, você confirma o e-mail e começa a receber as receitas diárias. Se não fizer nada, lembramos você só mais uma vez. <a href="${u}" style="color:#4f5953;">Apagar meus dados agora</a>.`, textStop: "Apagar meus dados agora",
   },
 };
 

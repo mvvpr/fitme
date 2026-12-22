@@ -1,16 +1,16 @@
-// One-off account invite to sign-ups that never confirmed (23 Dec 2026). Runs hourly at :45 UTC and does nothing outside its window.
+// One-off account invite to sign-ups that never confirmed (22 Dec 2026). Runs hourly at :45 UTC and does nothing outside its window.
 // LIVE = false: only logs how many people are in each group. Nothing is sent until it is set to true.
 // GROUP "recent": signed up in the 14 days before the send. "all": everyone still unconfirmed.
-// Each person gets it once, between 10:00 and 18:00 their own time, and no automatic reminders after it.
+// Each person gets it once, between 10:00 and 21:00 their own time, and no automatic reminders after it.
 // Emergency stop without a deploy: environment variable INVITE_OFF=1. Delete this file once the send is finished.
 import type { Config, Context } from "@netlify/functions";
 import { subscribers, tokKey, newToken, mailConfig, sendMail, renderInviteEmail, asLang, planDiet, localParts, type Subscriber } from "../lib/core.mts";
 
-export const LIVE: boolean = false;
+export const LIVE: boolean = true;
 export const GROUP: "recent" | "all" = "all";
-const DATES = ["2026-12-23"]; // local date; before Christmas Eve, and before the 30-day clean-up reaches most November sign-ups
+const DATES = ["2026-12-22", "2026-12-23"]; // local dates; the second day only catches people whose day was over already
 const RECENT_FROM = Date.parse("2026-12-09T00:00:00Z");
-const FROM_HOUR = 10, TO_HOUR = 18;
+const FROM_HOUR = 10, TO_HOUR = 21;
 const QUIET = 48 * 36e5;    // nobody who had a confirmation or reminder email in the last 48 hours
 const MAX_PER_RUN = 50;     // small batches, so a problem can be stopped early
 const TIME_BUDGET_MS = 22_000;
