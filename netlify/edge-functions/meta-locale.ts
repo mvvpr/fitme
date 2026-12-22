@@ -29,7 +29,7 @@ export function translateBody(html: string, map: Record<string, string>): string
   const i = html.search(/<body[\s>]/);
   if (i < 0 || !map) return html;
   const body = html.slice(i).replace(
-    /(<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>|<!--[\s\S]*?-->)|(\s(?:placeholder|aria-label|title)=")([^"]*)(")|>([^<]+)(?=<)/g,
+    /(<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>|<!--[\s\S]*?-->)|(\s(?:placeholder|aria-label|title|alt)=")([^"]*)(")|>([^<]+)(?=<)/g,
     (m, keep, attrA, attrV, attrB, text) => {
       if (keep) return m;
       if (attrA) { const k = decode(attrV); return has(map, k) ? attrA + esc(map[k]) + attrB : m; }
