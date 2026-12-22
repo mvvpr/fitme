@@ -102,8 +102,9 @@ const iso = (t) => 'PT' + parseInt(t, 10) + 'M';
 const url = (lang, slug) => (lang === 'en' ? '/recipes/' : HUB[lang].path) + slug + '/';
 
 function page({ lang, title, description, canonical, alternates, ogImage, body, jsonld, ogType = 'website' }) {
+  const xDefault = (alternates.find((a) => a[0] === 'en') || alternates[0])[1];
   const alt = alternates.map(([l, h]) => `<link rel="alternate" hreflang="${HREFLANG[l]}" href="${SITE}${h}">`).join('\n') +
-    `\n<link rel="alternate" hreflang="x-default" href="${SITE}${alternates.find((a) => a[0] === 'en')[1]}">`;
+    `\n<link rel="alternate" hreflang="x-default" href="${SITE}${xDefault}">`;
   // No language switch in the header: the language is an account setting (see track.js); hreflang links stay in <head>.
   return `<!DOCTYPE html>
 <html lang="${HTML_LANG[lang]}">
@@ -189,10 +190,15 @@ function recipePage(r, lang) {
   const rot = (a) => { const j = a.findIndex((o) => RECIPES.indexOf(o) > at); return j < 0 ? a : [...a.slice(j), ...a.slice(0, j)]; };
   const more = [...rot(others.filter((o) => o.course === r.course)), ...rot(others.filter((o) => o.course !== r.course))].slice(0, 8).map((o) => card(o, lang)).join('');
   // Guide links: each recipe points to the pillar guides it supports (meal plan, protein or snacks, calorie deficit).
-  const GK = ['weight-loss-meal-plan', r.course === 'snack' ? 'low-calorie-snacks' : 'high-protein-foods', r.course === 'main' ? 'meal-prep-for-weight-loss' : 'calorie-deficit'];
+  // Mains alternate between the lunch and dinner guides, so each gets a share of the links. Guides missing in a language are skipped.
+  const GK = { main: ['weight-loss-meal-plan', at % 2 ? 'healthy-lunches-for-weight-loss' : 'healthy-dinners-for-weight-loss', lang === 'br' ? 'ideias-de-marmita-fit' : 'low-calorie-high-protein-meals', at % 2 ? 'high-protein-foods' : 'meal-prep-for-weight-loss'],
+    breakfast: ['high-protein-breakfast', 'weight-loss-meal-plan', 'how-long-to-lose-10kg', 'whey-protein-for-weight-loss'],
+    snack: ['low-calorie-snacks', 'weight-loss-meal-plan', 'high-protein-low-fat-foods', 'not-losing-weight-calorie-deficit'] }[r.course];
   const READ = { en: 'Keep reading', pt: 'Continua a ler', br: 'Continue lendo' };
-  const guideLinks = GK.map((k) => GUIDES.find((g) => g.key === k)).filter(Boolean)
+  const guideLinks = GK.map((k) => GUIDES.find((g) => g.key === k)).filter((g) => g && g[lang])
     .map((g) => `<li><a href="${GUIDE_HUB[lang].path}${g[lang].slug}/">${esc(g[lang].h1)}</a></li>`).join('');
+  // Optional c.also = [heading, [[recipe img, text], ...]]: a short list of sister recipes.
+  const alsoHtml = c.also ? `\n<h2>${esc(c.also[0])}</h2>\n<ul>${c.also[1].map(([img, tx]) => { const o = RECIPES.find((y) => y.img === img); return `<li><a href="${url(lang, o[lang].slug)}">${esc(data(img, lang).name)}</a>: ${esc(tx)}</li>`; }).join('')}</ul>` : '';
   const body = `<main>
 ${crumbs}
 <article>
@@ -214,7 +220,7 @@ ${picture(r.img, d.name, true)}
 <ol class="steps">${d.steps.map((x, i) => `<li id="step-${i + 1}">${esc(x)}</li>`).join('')}</ol>
 ${tips}${store ? '\n' + store : ''}
 <h2>${t.fits}</h2>
-<p>${esc(c.fits)}</p>${faqHtml ? '\n' + faqHtml : ''}
+<p>${esc(c.fits)}</p>${alsoHtml}${faqHtml ? '\n' + faqHtml : ''}
 ${shareBlock(r, lang, d)}
 <div class="cta"><p>${esc(t.ctaLead)}</p><a class="btn" href="${HOME[lang]}">${t.cta}</a></div>
 ${guideLinks ? `<section class="guides-links"><h2>${READ[lang]}</h2><ul>${guideLinks}</ul></section>` : ''}
@@ -245,13 +251,17 @@ function hubPage(lang) {
   const h = HUB[lang];
   const alternates = LANGS.map((l) => [l, HUB[l].path]);
   const group = (course) => `<h2>${h[course]}</h2><ul class="cards">${RECIPES.filter((r) => r.course === course).map((r) => card(r, lang)).join('')}</ul>`;
+  // Optional h.quick = [heading, max minutes] and h.links = [heading, [[guide slug, lead-in], ...]].
+  const mins = (r) => { const t = data(r.img, lang).time; return /[+]/.test(t) ? 999 : parseInt(t, 10); };
+  const quick = h.quick ? `<h2>${esc(h.quick[0])}</h2>\n<ul class="quick">${RECIPES.filter((r) => r.course === 'main' && mins(r) <= h.quick[1]).sort((a, b) => mins(a) - mins(b)).map((r) => { const d = data(r.img, lang); return `<li><a href="${url(lang, r[lang].slug)}">${esc(d.name)}</a> · ${esc(d.time)} · ${d.kcal} kcal · ${d.p} g ${h.protein}</li>`; }).join('')}</ul>\n` : '';
+  const start = h.links ? `<h2>${esc(h.links[0])}</h2>\n<ul>${h.links[1].map(([s, tx]) => { const g = GUIDES.find((y) => y[lang] && y[lang].slug === s); if (!g) throw new Error('Hub link: no guide ' + s); return `<li>${esc(tx)} <a href="${GUIDE_HUB[lang].path}${s}/">${esc(g[lang].h1)}</a></li>`; }).join('')}</ul>\n` : '';
   const body = `<main>
 <h1>${esc(h.h1)}</h1>
 <p class="lead">${esc(h.intro)}</p>
-${group('main')}
+${quick}${group('main')}
 ${group('breakfast')}
 ${group('snack')}
-<div class="cta"><p>${esc(h.cta)}</p><a class="btn" href="${h.ctaHref}">${L[lang].cta}</a></div>
+${start}<div class="cta"><p>${esc(h.cta)}</p><a class="btn" href="${h.ctaHref}">${L[lang].cta}</a></div>
 </main>`;
   const jsonld = { '@context': 'https://schema.org', '@type': 'ItemList', name: h.h1,
     itemListElement: RECIPES.map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + url(lang, r[lang].slug) })) };
@@ -260,9 +270,9 @@ ${group('snack')}
 
 // ---------- Guides (pillar articles) and About ----------
 const GUIDE_TXT = {
-  en: { home: 'Home', hubH1: 'Weight loss guides', hubTitle: 'Weight loss guides: calorie deficit, protein and meal plans | FitMe', hubDesc: 'Plain guides to losing weight with a calorie deficit: how it works, how fast to go and what to eat. Written from experience, with sources.', hubIntro: 'Guides to losing weight without guessing, written from experience and backed by public health guidance.', updated: 'Updated', read: 'Read the guide' },
-  pt: { home: 'Início', hubH1: 'Guias para emagrecer', hubTitle: 'Guias para emagrecer: défice calórico, proteína e planos | FitMe', hubDesc: 'Guias simples para emagrecer com um défice calórico: como funciona, a que ritmo ir e o que comer. Escritos a partir da experiência, com fontes.', hubIntro: 'Guias para emagrecer sem adivinhar, escritos a partir da experiência e apoiados nas recomendações de saúde pública.', updated: 'Atualizado a', read: 'Ler o guia' },
-  br: { home: 'Início', hubH1: 'Guias para emagrecer', hubTitle: 'Guias para emagrecer: déficit calórico, proteína e cardápios | FitMe', hubDesc: 'Guias simples para emagrecer com déficit calórico: como funciona, em que ritmo ir e o que comer. Escritos a partir da experiência, com fontes.', hubIntro: 'Guias para emagrecer sem chutar, escritos a partir da experiência e apoiados nas recomendações de saúde pública.', updated: 'Atualizado em', read: 'Ler o guia' },
+  en: { home: 'Home', hubH1: 'Weight loss guides', hubTitle: 'Weight loss guides: calorie deficit, protein and meal plans | FitMe', hubDesc: 'Plain guides to losing weight with a calorie deficit: how it works, how fast to go and what to eat. Written from experience, with sources.', hubIntro: 'Guides to losing weight without guessing, written from experience and backed by public health guidance.', more: 'More guides', updated: 'Updated', read: 'Read the guide' },
+  pt: { home: 'Início', hubH1: 'Guias para emagrecer', hubTitle: 'Guias para emagrecer: défice calórico, proteína e planos | FitMe', hubDesc: 'Guias simples para emagrecer com um défice calórico: como funciona, a que ritmo ir e o que comer. Escritos a partir da experiência, com fontes.', hubIntro: 'Guias para emagrecer sem adivinhar, escritos a partir da experiência e apoiados nas recomendações de saúde pública.', more: 'Mais guias', updated: 'Atualizado a', read: 'Ler o guia' },
+  br: { home: 'Início', hubH1: 'Guias para emagrecer', hubTitle: 'Guias para emagrecer: déficit calórico, proteína e cardápios | FitMe', hubDesc: 'Guias simples para emagrecer com déficit calórico: como funciona, em que ritmo ir e o que comer. Escritos a partir da experiência, com fontes.', hubIntro: 'Guias para emagrecer sem chutar, escritos a partir da experiência e apoiados nas recomendações de saúde pública.', more: 'Mais guias', updated: 'Atualizado em', read: 'Ler o guia' },
 };
 const DATE_FMT = { en: 'en-GB', pt: 'pt-PT', br: 'pt-BR' };
 const fmtDate = (d, lang) => new Date(d + 'T12:00:00Z').toLocaleDateString(DATE_FMT[lang], { day: 'numeric', month: 'long', year: 'numeric' });
@@ -306,6 +316,10 @@ function guidePage(g, lang) {
   const alternates = LANGS.filter((l) => g[l]).map((l) => [l, guideUrl(l, g[l].slug)]);
   const { html, faq } = renderMd(c.body, lang, c.faqHeading);
   const crumbs = `<nav class="crumbs" aria-label="breadcrumb"><a href="${HOME[lang]}">${t.home}</a> › <a href="${GUIDE_HUB[lang].path}">${GUIDE_HUB[lang].label}</a></nav>`;
+  // Related guides: the next 6 in the list, wrapping round, so every guide gets the same number of links from the others.
+  const same = GUIDES.filter((o) => o[lang]), pos = same.indexOf(g);
+  const next = Array.from({ length: Math.min(6, same.length - 1) }, (_, i) => same[(pos + 1 + i) % same.length]);
+  const related = `<section class="more"><h2>${t.more}</h2><ul class="guide-list">${next.map((o) => `<li><a href="${guideUrl(lang, o[lang].slug)}"><span class="card-name">${esc(o[lang].h1)}</span></a></li>`).join('')}</ul></section>`;
   const src = c.sources || g.sources;
   const sources = src.length ? `<h2>${esc(c.sourcesLabel)}</h2>\n<ul class="sources">${src.map(([n, u]) => `<li><a href="${u}" rel="noopener">${esc(n)}</a></li>`).join('')}</ul>` : '';
   const body = `<main>
@@ -316,6 +330,7 @@ ${crumbs}
 ${html}
 ${sources}
 </article>
+${related}
 </main>`;
   const link = SITE + guideUrl(lang, c.slug);
   const jsonld = [{
@@ -458,7 +473,9 @@ const groups = [LANGS.map((l) => HOME[l]), LANGS.map((l) => CALC[l].path), LANGS
   LANGS.map((l) => GUIDE_HUB[l].path), ...GUIDES.map((g) => LANGS.filter((l) => g[l]).map((l) => guideUrl(l, g[l].slug))), LANGS.map((l) => ABOUT[l].path)];
 // Built pages: today if new or changed, else the old date. Home pages (not built here) keep any old date.
 const lastmod = (h) => { const out = HTML_OUT.get(h); if (!out) return prevMod.get(SITE + h); const was = prevHtml.get(h); return was === out && prevMod.get(SITE + h) ? prevMod.get(SITE + h) : TODAY; };
-const alts = (g) => g.map((h, i) => `<xhtml:link rel="alternate" hreflang="${HREFLANG[LANGS[i]]}" href="${SITE}${h}"/>`).join('');
+// Language comes from the path, not the position: a page may exist in only one or two languages.
+const langOf = (h) => (h.startsWith('/pt/') ? 'pt' : h.startsWith('/br/') ? 'br' : 'en');
+const alts = (g) => g.map((h) => `<xhtml:link rel="alternate" hreflang="${HREFLANG[langOf(h)]}" href="${SITE}${h}"/>`).join('');
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${groups.flatMap((g) => g.map((h) => `  <url><loc>${SITE}${h}</loc>${lastmod(h) ? `<lastmod>${lastmod(h)}</lastmod>` : ''}${alts(g)}</url>`)).join('\n')}

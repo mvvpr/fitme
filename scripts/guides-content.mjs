@@ -125,6 +125,8 @@ UK health guidance points to a deficit of about 600 calories a day, and a loss o
 | Recommended | about 500–600 kcal | about 0.5–1 kg | Most people |
 | Faster | above 750 kcal | about 1 kg or more | Short periods only, and not for everyone |
 
+Tempted to go straight to a very low number? Read [is 1,200 calories a day enough?](/guides/1200-calorie-diet/) first.
+
 ### Calorie deficit calculator
 
 The FitMe calorie deficit calculator works out your maintenance from your age, height, weight and daily activity, including your job. It then suggests a pace for your age and weight and shows the week you could reach your goal. It flags it if your intake gets too low or the pace too fast.
@@ -211,6 +213,8 @@ As recomendações de saúde apontam para um défice de cerca de 600 calorias po
 | Recomendado | cerca de 500–600 kcal | cerca de 0,5–1 kg | A maioria das pessoas |
 | Mais rápido | acima de 750 kcal | cerca de 1 kg ou mais | Só por períodos curtos, e não para toda a gente |
 
+Estás a pensar ir logo para um número muito baixo? Lê primeiro se a [dieta de 1200 calorias](/pt/guias/dieta-1200-calorias/) chega.
+
 ### Calculadora de défice calórico
 
 A calculadora de défice calórico do FitMe calcula a tua manutenção a partir da idade, altura, peso e atividade do dia a dia, incluindo o teu trabalho. Depois sugere um ritmo para a tua idade e o teu peso e mostra a semana em que podes chegar ao teu objetivo. Avisa-te se as calorias ficarem demasiado baixas ou o ritmo demasiado rápido.
@@ -296,6 +300,8 @@ As recomendações de saúde apontam para um déficit de cerca de 600 calorias p
 | Lento | cerca de 300–400 kcal | cerca de 0,25–0,5 kg | Metas pequenas, ou quando você já está perto do peso que quer |
 | Recomendado | cerca de 500–600 kcal | cerca de 0,5–1 kg | A maioria das pessoas |
 | Mais rápido | acima de 750 kcal | cerca de 1 kg ou mais | Só por períodos curtos, e não para todo mundo |
+
+Está pensando em ir direto para um número muito baixo? Leia antes se a [dieta de 1200 calorias](/br/guias/dieta-1200-calorias/) é suficiente.
 
 ### Como fazer déficit calórico em 5 passos
 
@@ -437,7 +443,7 @@ The last column is the one that matters when you're cutting calories: grams of p
 | Rolled oats | 13 g | 379 | 3.4 g |
 | Wholewheat couscous (dry) | 12 g | 362 | 3.3 g |
 
-Spinach and broccoli score well per calorie, but you'd need a lot of them to make a difference. Their job is volume and fibre. Your protein comes from the top of the list.
+Spinach and broccoli score well per calorie, but you'd need a lot of them to make a difference. Their job is volume and fibre. Your protein comes from the top of the list. For the leanest options, and the fruits with the most protein, see [high protein, low fat foods](/guides/high-protein-low-fat-foods/).
 
 ### My five weekly protein staples
 
@@ -538,7 +544,7 @@ A última coluna é a que conta quando estás a cortar calorias: gramas de prote
 | Flocos de aveia | 13 g | 379 | 3,4 g |
 | Cuscuz integral (cru) | 12 g | 362 | 3,3 g |
 
-Os espinafres e os brócolos têm boa nota por caloria, mas era preciso comer muito para fazerem diferença. O papel deles é dar volume e fibra. A proteína vem do topo da lista.
+Os espinafres e os brócolos têm boa nota por caloria, mas era preciso comer muito para fazerem diferença. O papel deles é dar volume e fibra. A proteína vem do topo da lista. Para as opções mais magras, vê a lista de [fontes de proteína com pouca gordura](/pt/guias/fontes-de-proteina/).
 
 ### As minhas cinco fontes de proteína da semana
 
@@ -585,7 +591,7 @@ A manteiga de amendoim, as amêndoas e o parmesão têm bastante proteína, mas 
 *Este guia é informação geral e não substitui aconselhamento médico. Se tens alguma doença, estás grávida ou tens menos de 18 anos, fala com um médico antes de mudares a alimentação.*`,
     },
     br: {
-      slug: 'alimentos-ricos-em-proteina',
+      slug: 'alimentos-ricos-em-proteina', updated: '2026-12-22',
       title: 'Alimentos ricos em proteína: a lista para emagrecer sem passar fome | FitMe',
       description: '28 alimentos ricos em proteína em ordem de proteína por 100 kcal, quanta proteína você precisa para emagrecer e um dia com 128 g.',
       h1: 'Alimentos ricos em proteína: a lista para emagrecer sem passar fome',
@@ -639,7 +645,21 @@ A última coluna é a que importa quando você está cortando calorias: gramas d
 | Aveia em flocos | 13 g | 379 | 3,4 g |
 | Cuscuz marroquino integral (cru) | 12 g | 362 | 3,3 g |
 
-Espinafre e brócolis vão bem por caloria, mas você teria que comer muito para fazer diferença. O papel deles é dar volume e fibra. A proteína vem do topo da lista.
+Espinafre e brócolis vão bem por caloria, mas você teria que comer muito para fazer diferença. O papel deles é dar volume e fibra. A proteína vem do topo da lista. E as frutas? Veja [quais frutas são ricas em proteína](/br/guias/frutas-ricas-em-proteinas/).
+
+### Alimentos que ajudam a emagrecer
+
+Nenhum alimento emagrece sozinho: quem faz isso é o déficit calórico. Mas alguns deixam o déficit bem mais fácil, porque enchem o prato e seguram a fome com poucas calorias. São de três tipos:
+
+| Tipo | Exemplos | Por que ajudam |
+| --- | --- | --- |
+| Proteína magra | Frango, atum em água, claras, iogurte grego desnatado, patinho moído | Dão saciedade e protegem o músculo |
+| Volume com poucas calorias | Folhas, brócolis, pepino, tomate, abobrinha | Enchem o prato: o espinafre tem 23 kcal por 100 g, o brócolis 34 |
+| Fruta inteira | Maçã, mamão, morango, melancia, laranja | Doce, com água e fibra, no lugar da sobremesa |
+
+Feijão, lentilha e aveia também ajudam, porque juntam fibra e proteína, mas têm mais calorias: pese a porção.
+
+O que mais atrapalha costuma ser o contrário: comida pequena e muito calórica, como castanhas, granola e óleo sem medir. Não precisa cortar, só medir. Eu preferia aumentar a porção de fruta a colocar castanhas.
 
 ### Minhas cinco fontes de proteína da semana
 
@@ -691,8 +711,8 @@ Pasta de amendoim, amêndoas e parmesão têm bastante proteína, mas trazem mui
     published: '2026-11-27', updated: '2026-12-04',
     sources: [],
     en: {
-      slug: 'weight-loss-meal-plan',
-      title: 'A 7-day meal plan for weight loss (free, high protein) | FitMe',
+      slug: 'weight-loss-meal-plan', updated: '2026-12-22',
+      title: '7-day calorie deficit meal plan for weight loss (free) | FitMe',
       description: 'A free weekly meal plan for weight loss: 7 days at 1,600 kcal and 110–135 g of protein a day, with the shopping list, snacks and meal prep tips.',
       h1: 'A 7-day meal plan for weight loss (free, high protein)',
       faqHeading: 'Questions people ask', sourcesLabel: 'Sources',
@@ -714,7 +734,13 @@ Every day has four meals: breakfast, lunch, an afternoon snack and dinner. The n
 | Saturday | Banana protein pancakes | Beef and black bean chilli | Chocolate protein yogurt | Lemon-garlic chicken traybake | 1,570 | 126 g |
 | Sunday | Berry overnight oats | Lemon-garlic chicken traybake | Boiled eggs and cucumber | Creamy tomato and spinach spaghetti | 1,560 | 117 g |
 
-Look at the pattern: tonight's dinner is tomorrow's lunch. You cook once and eat twice, which is what makes this plan easy to keep up.
+Look at the pattern: tonight's dinner is tomorrow's lunch. You cook once and eat twice, which is what makes this plan easy to keep up. For more options to swap in, see the [healthy dinners for weight loss](/guides/healthy-dinners-for-weight-loss/).
+
+### Is this a calorie deficit meal plan?
+
+For most people, yes. A calorie deficit meal plan is any plan that adds up to less than your body uses in a day, and 1,600 kcal is below maintenance for most adults. The NHS puts average needs at [about 2,000 calories a day for women and 2,500 for men](https://www.nhs.uk/better-health/lose-weight/calorie-counting/), so this week would leave a gap of around 400 to 900 kcal a day.
+
+That range is wide, which is why a fixed diet plan suits some people and leaves others hungry. Work out your own number with the [calorie deficit calculator](/calorie-deficit-calculator/), aim for a gap of 400 to 600 kcal, and scale the portions to match. The food stays the same; only the amounts change.
 
 The nine recipes in the week, each with ingredients and method:
 
@@ -801,7 +827,7 @@ Cada dia tem quatro refeições: pequeno-almoço, almoço, lanche e jantar. Os n
 | Sábado | Panquecas proteicas de banana | Chili de vaca com feijão preto | Iogurte proteico de chocolate | Frango com limão e alho no forno | 1570 | 126 g |
 | Domingo | Aveia de véspera com frutos vermelhos | Frango com limão e alho no forno | Ovos cozidos com pepino | Esparguete cremoso de tomate e espinafres | 1560 | 117 g |
 
-Repara no padrão: o jantar de hoje é o almoço de amanhã. Cozinhas uma vez e comes duas, e é isso que torna o plano fácil de cumprir.
+Repara no padrão: o jantar de hoje é o almoço de amanhã. Cozinhas uma vez e comes duas, e é isso que torna o plano fácil de cumprir. Para variares, vê os [jantares saudáveis para emagrecer](/pt/guias/jantares-saudaveis-para-emagrecer/).
 
 As nove receitas da semana, com ingredientes e preparação:
 
@@ -865,7 +891,7 @@ As 1600 calorias são um exemplo. O teu número depende da idade, altura, peso, 
 *Este guia é informação geral e não substitui aconselhamento médico. Se tens alguma doença, estás grávida ou tens menos de 18 anos, fala com um médico antes de mudares a alimentação.*`,
     },
     br: {
-      slug: 'cardapio-para-emagrecer', updated: '2026-12-20',
+      slug: 'cardapio-para-emagrecer', updated: '2026-12-22',
       title: 'Cardápio semanal para emagrecer grátis, simples e barato | FitMe',
       description: 'Cardápio semanal para emagrecer grátis: 7 dias simples e baratos, ricos em proteína (1.600 kcal), com lista de compras e marmitas. O cardápio que me fez perder 12 kg.',
       h1: 'Cardápio semanal para emagrecer (grátis)',
@@ -888,7 +914,7 @@ Cada dia tem quatro refeições: café da manhã, almoço, lanche e jantar. Os n
 | Sábado | Panqueca de banana proteica | Chili de carne com feijão preto | Iogurte proteico de chocolate | Frango com limão e alho | 1.570 | 126 g |
 | Domingo | Overnight oats com frutas vermelhas | Frango com limão e alho | Ovos cozidos com pepino | Espaguete cremoso de tomate com espinafre | 1.560 | 117 g |
 
-Repare no padrão: o jantar de hoje vira a marmita de amanhã. Você cozinha uma vez e come duas, e é isso que deixa o cardápio fácil de seguir.
+Repare no padrão: o jantar de hoje vira a marmita de amanhã. Você cozinha uma vez e come duas, e é isso que deixa o cardápio fácil de seguir. Para variar, veja mais opções de [jantar fitness](/br/guias/jantar-para-emagrecer/) e 30 [ideias de marmita fit](/br/guias/ideias-de-marmita-fit/).
 
 ### Um cardápio fit semanal simples e barato
 
