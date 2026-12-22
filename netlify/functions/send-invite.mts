@@ -9,7 +9,7 @@ import { subscribers, tokKey, newToken, mailConfig, sendMail, renderInviteEmail,
 export const LIVE: boolean = true;
 export const GROUP: "recent" | "all" = "all";
 // The one reminder, to people who got the invite and still haven't confirmed.
-export const REMIND_LIVE: boolean = false;
+export const REMIND_LIVE: boolean = true;
 const REMIND_DATE = "2026-12-23", REMIND_GAP = 15 * 36e5;
 const DATES = ["2026-12-22"]; // local date
 const RECENT_FROM = Date.parse("2026-12-09T00:00:00Z");
