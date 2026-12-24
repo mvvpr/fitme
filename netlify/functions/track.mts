@@ -4,7 +4,7 @@ import type { Config, Context } from "@netlify/functions";
 import { sendMetaEvents, sendPinterestEvents, requestUser, FBP_RE, FBC_RE, EPIK_RE, EVENT_ID_RE } from "../lib/core.mts";
 
 // Standard events plus one custom event per step of the journey.
-const ALLOWED = new Set(["PageView", "ViewContent", "Share", "Step1_About", "Step2_Goal", "Step3_Plan", "Step4_Meals", "Step4_Proteins"]);
+const ALLOWED = new Set(["PageView", "ViewContent", "Share", "SubmitApplication", "Step1_About", "Step2_Goal", "Step3_Plan", "Step4_Meals", "Step4_Proteins"]);
 
 export default async (req: Request, context: Context) => {
   let input: any;

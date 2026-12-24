@@ -162,7 +162,7 @@
     window.fbq('init', PIXEL_ID);
   }
 
-  var STANDARD = { PageView: 1, ViewContent: 1, Lead: 1, CompleteRegistration: 1 };
+  var STANDARD = { PageView: 1, ViewContent: 1, Lead: 1, CompleteRegistration: 1, SubmitApplication: 1 };
   // Browser event + matching server event with the same id.
   function track(name, custom) {
     if (!granted()) return null;

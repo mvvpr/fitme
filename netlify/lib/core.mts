@@ -310,7 +310,7 @@ export function mailConfig() {
 }
 
 // firstName: from the account profile; when set, the email opens with "Hi <name>," in the subscriber's language.
-type Mail = { to: string; subject: string; html: string; text: string; unsubUrl?: string; tag: string; trackClicks?: boolean; firstName?: string; lang?: Lang };
+type Mail = { to: string; subject: string; html: string; text: string; unsubUrl?: string; tag: string; trackClicks?: boolean; firstName?: string; lang?: Lang; replyTo?: string };
 
 const GREET = { en: "Hi", pt: "Olá", br: "Oi" };
 function addGreeting(mail: Mail) {
@@ -330,6 +330,7 @@ export async function sendMail(cfg: NonNullable<ReturnType<typeof mailConfig>>, 
   body.set("html", g.html);
   body.set("text", g.text);
   body.set("o:tag", mail.tag);
+  if (mail.replyTo) body.set("h:Reply-To", mail.replyTo);
   // Open tracking stays on. Click tracking is OFF: Mailgun rewrites links through email.mg.fitmeplan.com, which serves
   // plain http, so Chrome warns "This site doesn't support a secure connection" before confirm/log-in links open.
   // Links with one-time tokens (confirm, log in) should never go through a tracker anyway. Once HTTPS tracking is on
@@ -967,4 +968,50 @@ export function renderLoginEmail(siteUrl: string, url: string, lang: Lang = "en"
   const inner = hero(siteUrl, lang, { title: a.mailTitle, lead: a.mailLead, btn: { url, label: a.mailBtn } });
   const text = `${a.mailTitle}\n\n${a.mailLead}\n\n${a.mailBtn}: ${url}\n\n${a.mailIgnore}`;
   return { subject: a.mailSubject, html: shell(inner, `${a.mailIgnore} ${a.mailFooter}`, lang, a.mailLead), text };
+}
+
+// ---------- Nutritionist applications (/workwithus/nutri/) ----------
+// Kept apart from the subscribers so the daily emails never touch them. Deleted after APPLICATION_KEEP_DAYS.
+export function applications() {
+  return getStore({ name: "fitme-applications", region: "eu-central-1", consistency: "strong" });
+}
+export const APPLICATION_KEEP_DAYS = 180;
+export type Application = {
+  firstName: string; lastName: string; email: string; phone: string; crn: string; qualifications: string;
+  createdAt: string; updatedAt?: string; consentAt: string; consentText: string;
+  src?: Subscriber["src"]; country?: string;
+};
+
+export async function purgeApplications(now = Date.now()) {
+  const store = applications();
+  const { blobs } = await store.list({ prefix: "app/" });
+  let n = 0;
+  for (const { key } of blobs) {
+    const a = (await store.get(key, { type: "json" })) as Application | null;
+    if (a && now - Date.parse(a.updatedAt || a.createdAt) > APPLICATION_KEEP_DAYS * 864e5) { await store.delete(key); n++; }
+  }
+  return n;
+}
+
+// To the applicant: we got it, and what happens next.
+export function renderApplicationReply(siteUrl: string) {
+  const title = "Recebi sua candidatura";
+  const lead = "Obrigado por querer melhorar o conteúdo do FitMe. Vou ler com calma e, se fizer sentido para nós dois, falo com você por WhatsApp ou e-mail.";
+  const c = COLORS;
+  const inner = hero(siteUrl, "br", { title, lead })
+    + `<tr><td class="b" style="padding:28px 20px 0;font-size:17px;line-height:1.55;color:${c.ink};">Enquanto isso, dê uma olhada no que já está no site: <a href="${esc(siteUrl)}/br/guias/" style="color:${c.accent};">os guias</a> e <a href="${esc(siteUrl)}/br/receitas/" style="color:${c.accent};">as receitas</a>. Se quiser mandar um texto seu ou contar mais alguma coisa, é só responder este e-mail. Ele chega direto para mim.<br><br>Moreno</td></tr>`;
+  const footer = `Você recebeu este e-mail porque se candidatou em fitmeplan.com. Não foi você? Responda este e-mail e apagamos os dados.`;
+  return { subject: title, html: shell(inner, footer, "br", lead), text: `${title}\n\n${lead}\n\nGuias: ${siteUrl}/br/guias/\nReceitas: ${siteUrl}/br/receitas/\n\nMoreno\n\n${footer}` };
+}
+
+// To FitMe: everything the applicant wrote. Reply-To is the applicant.
+export function renderApplicationNotice(siteUrl: string, a: Application) {
+  const c = COLORS, name = `${a.firstName} ${a.lastName}`;
+  const wa = a.phone.replace(/\D/g, "");
+  const from = a.src ? [a.src.source, a.src.campaign, a.src.content].filter(Boolean).join(" / ") : "";
+  const rows: [string, string, string?][] = [["Email", a.email, `mailto:${a.email}`], ["Phone / WhatsApp", a.phone, `https://wa.me/${wa.length <= 11 ? "55" + wa : wa}`], ["CRN", a.crn], ["Came from", from || "no campaign label"]];
+  const inner = hero(siteUrl, "en", { title: esc(name), lead: "New nutritionist application. Reply to this email to answer directly." })
+    + `<tr><td class="b" style="padding:28px 20px 0;font-size:17px;line-height:1.55;color:${c.ink};">${rows.map(([k, v, u]) => `<p style="margin:0 0 12px;"><span style="color:${c.muted};">${k}</span><br>${u ? `<a href="${esc(u)}" style="color:${c.accent};">${esc(v)}</a>` : esc(v)}</p>`).join("")}<p style="margin:0;"><span style="color:${c.muted};">Qualifications</span><br>${esc(a.qualifications).replace(/\n/g, "<br>")}</p></td></tr>`;
+  const footer = `Check the registration on the CRN's public register before you agree anything. Applications are deleted after ${APPLICATION_KEEP_DAYS} days.`;
+  return { subject: `Nutritionist application: ${name}`, html: shell(inner, footer, "en"), text: `${name}\n\n${rows.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\nQualifications:\n${a.qualifications}\n\n${footer}` };
 }

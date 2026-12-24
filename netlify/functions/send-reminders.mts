@@ -4,7 +4,7 @@
 // Reuses the subscriber's current confirm token, so the link in the first email keeps working too.
 // Nothing is deleted here.
 import type { Config, Context } from "@netlify/functions";
-import { subscribers, subKey, tokKey, newToken, mailConfig, sendMail, renderReminderEmail, asLang, type Subscriber } from "../lib/core.mts";
+import { subscribers, subKey, tokKey, newToken, mailConfig, sendMail, renderReminderEmail, purgeApplications, asLang, type Subscriber } from "../lib/core.mts";
 
 const H = 36e5;
 const R1_AFTER = 24 * H;   // since sign-up
@@ -24,6 +24,7 @@ export function dueReminder(sub: Subscriber, now: number): 1 | 2 | null {
 
 export default async (req: Request, context: Context) => {
   const started = Date.now();
+  if (new Date(started).getUTCHours() === 3) await purgeApplications().then((n) => n && console.log(`old applications deleted: ${n}`)).catch((err) => console.error("application purge failed", err));
   const cfg = mailConfig();
   if (!cfg) { console.log("Mailgun not configured; skipping run"); return; }
   if (Netlify.env.get("REMINDERS_OFF") === "1") { console.log("Reminders switched off (REMINDERS_OFF=1)"); return; }
