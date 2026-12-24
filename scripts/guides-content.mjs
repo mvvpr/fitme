@@ -77,7 +77,7 @@ Tudo começou com uma experiência pessoal. Eu perdi 12 kg com déficit calóric
 
 - Uma calculadora que mostra de quantas calorias você precisa e quando pode chegar ao seu peso.
 - Receitas ricas em proteína, com ingredientes de qualquer mercado, com calorias e macros por porção.
-- Um cardápio grátis, ajustado às suas calorias, enviado por e-mail toda manhã, com a lista de compras da semana.
+- Receitas grátis, ajustadas às suas calorias, enviadas por e-mail toda manhã, com a lista de compras da semana.
 
 ### Como escrevemos
 
@@ -701,7 +701,7 @@ Pasta de amendoim, amêndoas e parmesão têm bastante proteína, mas trazem mui
 
 **Dá para comer proteína suficiente sendo vegetariano?** Dá. Iogurte grego, queijo cottage, ovos, tofu, lentilha e feijão resolvem. Todas as refeições principais do FitMe têm versão vegetariana, como o [curry de tofu](/br/receitas/curry-de-tofu-fit/).
 
-[[cta:Receber meu cardápio proteico grátis]]
+[[cta:Receber receitas proteicas grátis]]
 
 *Este guia é informação geral e não substitui orientação médica. Se você tem alguma doença, está grávida ou tem menos de 18 anos, converse com um médico antes de mudar a alimentação.*`,
     },
@@ -898,7 +898,7 @@ As 1600 calorias são um exemplo. O teu número depende da idade, altura, peso, 
       faqHeading: 'Perguntas frequentes', sourcesLabel: 'Fontes',
       body: `Este é um cardápio semanal para emagrecer, grátis, com cerca de 1.600 calorias e 110 a 135 g de proteína por dia. É a mesma semana que um assinante do FitMe recebe, com a lista de compras e as dicas que funcionaram comigo quando perdi 12 kg. Se for testar só duas receitas, comece pelas minhas favoritas: a [panqueca de banana proteica](/br/receitas/panqueca-de-banana-proteica/) e o [overnight oats proteico](/br/receitas/overnight-oats-proteico/).
 
-[[cta:Receber este cardápio ajustado às minhas calorias]]
+[[cta:Receber estas receitas nas minhas calorias]]
 
 ### Cardápio para emagrecer: a semana completa
 
@@ -983,7 +983,7 @@ As 1.600 calorias são um exemplo. O seu número depende de idade, altura, peso,
 
 **Tem versão vegetariana?** Tem. Todos os pratos principais do cardápio têm versão vegetariana, e você escolhe as suas fontes de proteína ao se cadastrar.
 
-[[cta:Receber o meu cardápio semanal grátis]]
+[[cta:Receber minhas receitas da semana grátis]]
 
 *Este guia é informação geral e não substitui orientação médica. Se você tem alguma doença, está grávida ou tem menos de 18 anos, fale com um médico antes de mudar a alimentação.*`,
     },

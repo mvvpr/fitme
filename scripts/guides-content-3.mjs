@@ -258,7 +258,7 @@ Escolha uma combinação e repita durante a semana. Foi o que mais me ajudou: o 
 
 Para mais alimentos com proteína, veja os [alimentos ricos em proteína](/br/guias/alimentos-ricos-em-proteina/). Para o lanche da tarde, veja os [lanches para emagrecer](/br/guias/lanches-para-emagrecer/).
 
-[[cta:Quero o meu cardápio grátis]]
+[[cta:Quero minhas receitas grátis]]
 
 *Este guia é informação geral, não é orientação médica. Se você tem algum problema de saúde, está grávida ou tem menos de 18 anos, fale com um médico antes de mudar a sua alimentação.*`,
     },

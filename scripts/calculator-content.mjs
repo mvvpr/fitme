@@ -82,10 +82,10 @@ export const CALC = {
   br: {
     path: '/br/calculadora-deficit-calorico/',
     title: 'Calculadora de déficit calórico: calorias, proteína e a data da sua meta | FitMe',
-    description: 'Calculadora de déficit calórico grátis. Veja suas calorias e proteína por dia, a data em que você chega ao seu peso e receba um cardápio de 7 dias rico em proteína.',
-    share: 'Suas calorias, proteína e a data da sua meta, com um cardápio de 7 dias nesse número. Grátis, em cerca de 1 minuto.',
+    description: 'Calculadora de déficit calórico grátis. Veja suas calorias e proteína por dia, a data em que você chega ao seu peso e receba receitas para 7 dias, ricas em proteína.',
+    share: 'Suas calorias, proteína e a data da sua meta, com receitas para 7 dias na sua medida. Grátis, em cerca de 1 minuto.',
     h1: 'Calculadora de déficit calórico',
-    lede: 'Suas calorias e proteína por dia, a data em que você chega ao seu peso e um cardápio de 7 dias nesse número.',
+    lede: 'Suas calorias e proteína por dia, a data em que você chega ao seu peso e receitas para 7 dias na sua medida.',
     appName: 'Calculadora de déficit calórico FitMe',
     body: `<h2>Como a calculadora funciona</h2>
 <ol>
@@ -97,7 +97,7 @@ export const CALC = {
 <ul>
 <li><b>A data da sua meta, já contando com a desaceleração.</b> Conforme você fica mais leve, gasta menos, e os últimos quilos demoram mais. A data já leva isso em conta.</li>
 <li><b>Sua meta de proteína:</b> 1,5 g por kg do seu peso-meta, para manter músculo e segurar a fome.</li>
-<li><b>Um cardápio de 7 dias no seu número,</b> com receitas e lista de compras, e um e-mail diário com o cardápio, se você quiser.</li>
+<li><b>Receitas para 7 dias na sua medida,</b> com lista de compras, e um e-mail diário com as receitas do dia, se você quiser.</li>
 </ul>
 <h2>Um exemplo real</h2>
 <p>Criei o FitMe depois de perder 12 kg, de 94 para 82 kg, em cerca de três meses. Eu achava que caloria importava menos porque treinava, até perceber que passava oito horas por dia sentado na frente do computador. O que fez a balança mexer foi comer dentro de um número, pesar a comida por algumas semanas e andar 10 mil passos por dia. Em duas semanas a calça já servia melhor, e na quarta semana a diferença era clara.</p>
@@ -108,7 +108,7 @@ export const CALC = {
       ['Calculadora de déficit calórico é precisa?', 'Toda fórmula é uma estimativa: duas pessoas do mesmo tamanho podem gastar algumas centenas de calorias a mais ou a menos por dia. Siga o seu número por 3 a 4 semanas e olhe a média, não uma pesagem só. Se nada mudou, refaça o cálculo com um nível de atividade menor.'],
       ['Quanto tempo leva para perder 10 kg?', 'A 0,5 kg por semana, cerca de 20 semanas. A 1 kg por semana, cerca de 10. A perda desacelera um pouco conforme você fica mais leve, por isso a calculadora mostra a sua própria data.'],
       ['Qual é o mínimo de calorias que devo comer?', 'O FitMe nunca coloca as suas calorias do dia abaixo de 1.200 para mulheres ou 1.500 para homens. Abaixo disso fica difícil comer proteína e nutrientes suficientes, e difícil manter.'],
-      ['Preciso contar calorias para sempre?', 'Não. Eu pesei a comida por algumas semanas, até saber como eram as minhas porções. Depois disso, um cardápio de refeições que eu repito fez quase todo o trabalho.'],
+      ['Preciso contar calorias para sempre?', 'Não. Eu pesei a comida por algumas semanas, até saber como eram as minhas porções. Depois disso, as receitas que eu repito fizeram quase todo o trabalho.'],
     ],
     sourcesLabel: 'Fontes',
     sources: [['Mifflin et al. (1990), A new predictive equation for resting energy expenditure in healthy individuals, American Journal of Clinical Nutrition', SRC.mifflin], ['NHS: tratamento da obesidade (em inglês)', SRC.nhs], ['NICE: quanto peso perder? (em inglês)', SRC.nice]],
