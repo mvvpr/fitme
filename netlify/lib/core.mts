@@ -995,13 +995,13 @@ export async function purgeApplications(now = Date.now()) {
 
 // To the applicant: we got it, and what happens next.
 export function renderApplicationReply(siteUrl: string) {
-  const title = "Recebemos sua candidatura";
-  const lead = "Obrigado por querer escrever com o FitMe. Vamos ler com calma e, se fizer sentido para os dois lados, falamos com você por e-mail ou WhatsApp.";
+  const title = "Recebi sua candidatura";
+  const lead = "Obrigado por querer escrever comigo no FitMe. Vou ler com calma e, se fizer sentido para nós dois, falo com você por WhatsApp ou e-mail.";
   const c = COLORS;
   const inner = hero(siteUrl, "br", { title, lead })
-    + `<tr><td class="b" style="padding:28px 20px 0;font-size:17px;line-height:1.55;color:${c.ink};">Enquanto isso, dê uma olhada no que já publicamos: <a href="${esc(siteUrl)}/br/guias/" style="color:${c.accent};">os guias</a> e <a href="${esc(siteUrl)}/br/receitas/" style="color:${c.accent};">as receitas</a>. Se quiser mandar um texto seu ou contar mais alguma coisa, é só responder este e-mail.</td></tr>`;
+    + `<tr><td class="b" style="padding:28px 20px 0;font-size:17px;line-height:1.55;color:${c.ink};">Enquanto isso, dê uma olhada no que já está no site: <a href="${esc(siteUrl)}/br/guias/" style="color:${c.accent};">os guias</a> e <a href="${esc(siteUrl)}/br/receitas/" style="color:${c.accent};">as receitas</a>. Se quiser mandar um texto seu ou contar mais alguma coisa, é só responder este e-mail. Ele chega direto para mim.<br><br>Moreno</td></tr>`;
   const footer = `Você recebeu este e-mail porque se candidatou em fitmeplan.com. Não foi você? Responda este e-mail e apagamos os dados.`;
-  return { subject: title, html: shell(inner, footer, "br", lead), text: `${title}\n\n${lead}\n\nGuias: ${siteUrl}/br/guias/\nReceitas: ${siteUrl}/br/receitas/\n\n${footer}` };
+  return { subject: title, html: shell(inner, footer, "br", lead), text: `${title}\n\n${lead}\n\nGuias: ${siteUrl}/br/guias/\nReceitas: ${siteUrl}/br/receitas/\n\nMoreno\n\n${footer}` };
 }
 
 // To FitMe: everything the applicant wrote. Reply-To is the applicant.

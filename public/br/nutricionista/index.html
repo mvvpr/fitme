@@ -3,242 +3,243 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Nutricionista: escreva com o FitMe</title>
-<meta name="description" content="Procuramos nutricionista com CRN ativo para escrever e revisar o conteúdo do FitMe, com nome, foto e CRN em cada texto.">
+<title>Nutricionista, vamos escrever juntos?</title>
+<meta name="description" content="O FitMe procura nutricionista com CRN ativo para escrever e revisar o que a gente publica.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://fitmeplan.com/br/nutricionista/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FitMe">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://fitmeplan.com/br/nutricionista/">
-<meta property="og:title" content="Nutricionista, escreva com a gente">
+<meta property="og:title" content="Nutricionista, vamos escrever juntos?">
 <meta property="og:description" content="Seu nome, sua foto e seu CRN em cada texto que você escrever ou revisar.">
 <meta property="og:image" content="https://fitmeplan.com/img/og/fitme-br.jpg">
-<meta name="theme-color" content="#2e6b4f">
+<meta name="theme-color" content="#2e6b4f" id="tc">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root { --bg:#fbfbf8; --surface:#fff; --ink:#1e1c1a; --muted:#4f5953; --line:#d5dacd; --accent:#2e6b4f; --accent-ink:#fff; --lime:#c6e27a; --err:#b3261e;
-  --font-display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif; --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; color-scheme: light; }
+:root { --bg:#fbfbf8; --ink:#1e1c1a; --muted:#4f5953; --line:#d5dacd; --accent:#2e6b4f; --lime:#c6e27a; --err:#b3261e;
+  --d:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif; --b:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; color-scheme:light; }
 * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--font-body); font-size:17px; line-height:1.5; }
-.in { max-width:1120px; margin:0 auto; padding:0 20px; }
-h1, h2 { font-family:var(--font-display); font-weight:700; text-wrap:balance; margin:0; }
-p { margin:0; } a { color:var(--accent); text-underline-offset:3px; }
-[hidden] { display:none !important; }
-.hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--b); font-size:18px; line-height:1.45; transition:background .3s; }
+body.start { background:var(--accent); color:#fff; }
+h1, h2, p { margin:0; } h1, h2 { font-family:var(--d); font-weight:700; text-wrap:balance; } h2:focus { outline:none; }
+[hidden] { display:none !important; } .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+.app { min-height:calc(100vh - var(--gap, 0px)); min-height:calc(100svh - var(--gap, 0px)); max-width:560px; margin:0 auto; padding:max(14px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom)); display:flex; flex-direction:column; }
+.bar { display:grid; grid-template-columns:48px 1fr 48px; align-items:center; min-height:48px; }
+.back { width:48px; height:48px; margin-left:-12px; border:0; background:none; color:inherit; cursor:pointer; display:grid; place-items:center; border-radius:50%; } .back svg { width:26px; height:26px; }
+.back svg, .choice svg { fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+.track { justify-self:center; width:120px; height:6px; border-radius:6px; background:#dfe5d8; overflow:hidden; } .track i { display:block; height:100%; width:0; border-radius:6px; background:var(--accent); transition:width .35s cubic-bezier(.2,.8,.2,1); }
+.brand { grid-column:1/-1; justify-self:center; display:inline-flex; align-items:center; gap:9px; font-family:var(--d); font-weight:700; font-size:25px; letter-spacing:-.02em; } .brand img { width:34px; height:34px; } .brand span { color:var(--lime); }
 
-.top { background:var(--accent); color:#fff; padding:24px 0 40px; }
-.brand { display:inline-flex; align-items:center; gap:10px; color:#fff; font-family:var(--font-display); font-weight:700; font-size:26px; letter-spacing:-.02em; line-height:1; }
-.brand img { width:36px; height:36px; } .brand span { color:var(--lime); }
-.grid { display:grid; gap:32px; margin-top:32px; }
-h1 { font-size:clamp(42px, 11.5vw, 76px); line-height:.96; letter-spacing:-.045em; }
-.lead { font-size:19px; color:#dcebe2; margin-top:18px; max-width:30em; }
+form { flex:1; display:flex; flex-direction:column; }
+.step { flex:1; display:flex; flex-direction:column; gap:22px; padding-top:22px; animation:in .28s cubic-bezier(.2,.8,.2,1) both; } .back-dir .step { animation-name:inb; }
+@keyframes in { from { opacity:0; transform:translateX(26px); } } @keyframes inb { from { opacity:0; transform:translateX(-26px); } }
+.step > .btn, .end { margin-top:auto; }
+h1 { font-size:clamp(46px, 13.4vw, 68px); line-height:.95; letter-spacing:-.045em; }
+h2 { font-size:clamp(33px, 9vw, 44px); line-height:1.03; letter-spacing:-.038em; }
+.hello { justify-content:center; padding-bottom:12px; } .hello p { font-size:20px; line-height:1.42; color:#dcebe2; } .hello p b { color:#fff; font-weight:600; }
+.sub { color:var(--muted); margin-top:-10px; }
 
-form { background:var(--surface); color:var(--ink); border-radius:24px; padding:26px 20px 24px; }
-form h2, .done h2 { font-size:29px; line-height:1.05; letter-spacing:-.03em; }
-label { display:block; font-weight:600; font-size:16px; margin:18px 0 6px; }
-input:not([type=checkbox]), textarea { width:100%; font:inherit; min-height:54px; padding:0 18px; border:1.5px solid #8b958c; border-radius:16px; background:#fff; color:var(--ink); }
-textarea { min-height:116px; padding:14px 18px; resize:vertical; display:block; }
-input:focus-visible, textarea:focus-visible, .btn:focus-visible, a:focus-visible { outline:3px solid #7fb894; outline-offset:2px; }
-[aria-invalid="true"] { border-color:var(--err) !important; }
-.two { display:grid; grid-template-columns:1fr 1fr; gap:0 12px; }
-@media (max-width:420px) { .two.names { grid-template-columns:1fr 1fr; } .two.contact { grid-template-columns:1fr; } }
-.hint { font-size:15px; color:var(--muted); margin-top:6px; }
-.ferr { color:var(--err); font-size:15.5px; margin-top:6px; } .ferr button { font:inherit; font-weight:600; color:var(--accent); background:none; border:0; padding:6px 0; text-decoration:underline; cursor:pointer; }
-.check { display:flex; gap:12px; align-items:flex-start; font-weight:400; font-size:15.5px; line-height:1.45; margin-top:20px; cursor:pointer; }
-.check input { width:24px; height:24px; margin:0; flex:none; accent-color:var(--accent); }
-.btn { font:inherit; font-weight:600; font-size:18px; width:100%; min-height:58px; margin-top:20px; border:0; border-radius:999px; background:var(--accent); color:#fff; cursor:pointer; } .btn[disabled] { opacity:.6; cursor:default; }
-.done { background:var(--surface); color:var(--ink); border-radius:24px; padding:32px 24px; } .done p { margin-top:12px; color:var(--muted); }
+label.f { display:block; font-weight:600; font-size:16px; margin-bottom:7px; } .opt { font-weight:400; color:var(--muted); }
+.in { width:100%; font:inherit; font-size:19px; min-height:60px; padding:0 18px; border:1.5px solid #8b958c; border-radius:18px; background:#fff; color:var(--ink); } .in::placeholder { color:#6f7a72; }
+.in:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px #2e6b4f33; } [aria-invalid="true"] { border-color:var(--err) !important; }
+.ferr { color:var(--err); font-size:16px; margin-top:7px; } .ferr button { font:inherit; font-weight:600; color:var(--accent); background:none; border:0; padding:8px 0; text-decoration:underline; cursor:pointer; }
+.choices { display:grid; gap:11px; }
+.choice { font:inherit; font-size:19px; font-weight:500; text-align:left; min-height:64px; padding:12px 20px; border:1.5px solid var(--line); border-radius:18px; background:#fff; color:var(--ink); cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:12px; transition:background .15s, color .15s, transform .15s; }
+.choice:active { transform:scale(.98); } .choice svg { width:24px; height:24px; opacity:0; flex:none; } .choice[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#fff; } .choice[aria-pressed="true"] svg { opacity:1; }
+.btn { font:inherit; font-weight:600; font-size:19px; width:100%; min-height:62px; border:0; border-radius:999px; background:var(--accent); color:#fff; cursor:pointer; transition:transform .15s, background .2s, color .2s; } .btn:active { transform:scale(.98); }
+.start .btn { background:var(--lime); color:#15291f; } .btn.wait { background:#e1e6da; color:#56605a; }
+.btn:focus-visible, .choice:focus-visible, .back:focus-visible, a:focus-visible { outline:3px solid #7fb894; outline-offset:2px; }
 
-/* How the name appears on an article: fills in as the form is typed. */
-.sample { margin:0; max-width:440px; }
-.sample .art { background:#fff; color:var(--ink); border-radius:20px; overflow:hidden; }
-.sample img { display:block; width:100%; height:auto; aspect-ratio:16/8; object-fit:cover; object-position:50% 58%; }
-.sample b.t { display:block; font-family:var(--font-display); font-size:24px; line-height:1.08; letter-spacing:-.03em; padding:18px 18px 0; }
-.by { display:flex; gap:12px; align-items:center; padding:16px 18px 18px; font-size:16px; line-height:1.35; }
-.by i { flex:none; width:46px; height:46px; border-radius:50%; background:var(--lime); color:#15291f; display:grid; place-items:center; font-style:normal; font-weight:600; }
-.by div { min-width:0; overflow-wrap:anywhere; } .by strong { display:block; font-weight:600; } .by span { color:var(--muted); }
-.sample figcaption { color:#dcebe2; font-size:16px; margin-top:12px; }
-
-.more { padding:56px 0 24px; display:grid; gap:44px; }
-.more h2 { font-size:clamp(32px, 8vw, 44px); line-height:1; letter-spacing:-.04em; margin-bottom:16px; }
-.more ul { margin:0; padding:0; list-style:none; } .more li { padding:15px 0; border-bottom:1.5px solid var(--line); }
-.more li b { font-weight:600; }
-.qa { padding:24px 0 48px; max-width:760px; } .qa h2 { font-size:clamp(32px, 8vw, 44px); line-height:1; letter-spacing:-.04em; margin-bottom:8px; }
-.qa h3 { font-size:19px; font-weight:600; margin:24px 0 4px; } .qa p { color:var(--muted); }
-.up { display:inline-flex; align-items:center; justify-content:center; min-height:58px; padding:0 32px; border-radius:999px; background:var(--accent); color:#fff; font-weight:600; font-size:18px; text-decoration:none; margin-top:36px; }
-.foot { font-size:15px; color:var(--muted); padding:0 0 40px; }
-
-@media (min-width:900px) {
-  .top { padding:28px 0 64px; }
-  .grid { grid-template-columns:minmax(0,1fr) 460px; grid-template-areas:"text form" "sample form"; grid-template-rows:auto 1fr; gap:40px 72px; margin-top:44px; }
-  .text { grid-area:text; } .formbox { grid-area:form; } .sample { grid-area:sample; }
-  form, .done { padding:34px 32px 32px; }
-  .more { grid-template-columns:1fr 1fr; gap:72px; padding-top:80px; }
-}
+.sign { display:flex; align-items:center; gap:14px; background:var(--accent); color:#fff; border-radius:22px; padding:18px 20px; }
+.sign i { flex:none; width:54px; height:54px; border-radius:50%; background:var(--lime); color:#15291f; display:grid; place-items:center; font-style:normal; font-weight:600; font-size:19px; } .sign div { min-width:0; overflow-wrap:anywhere; line-height:1.3; } .sign strong { display:block; font-family:var(--d); font-size:23px; letter-spacing:-.02em; } .sign span { color:#dcebe2; font-size:16px; }
+.deal { display:grid; gap:14px; } .deal b { font-weight:600; }
+.check { display:flex; gap:12px; font-size:16px; line-height:1.42; color:var(--muted); cursor:pointer; } .check input { width:26px; height:26px; margin:0; flex:none; accent-color:var(--accent); } .check a { color:var(--accent); }
+.done { justify-content:center; } .done p { font-size:20px; color:var(--muted); }
+@media (min-width:700px) { .app { padding-top:26px; padding-bottom:48px; } .step { padding-top:40px; } .step > .btn, .end { margin-top:20px; } .hello, .done { justify-content:center; } }
+@media (prefers-reduced-motion:reduce) { *, *::before { animation:none !important; transition:none !important; } }
 </style>
 </head>
-<body>
-<div class="top"><div class="in">
-  <div class="brand"><img src="/img/email/mark.png" alt=""><b>Fit<span>Me</span></b></div>
-  <div class="grid">
-    <div class="text">
-      <h1>Nutricionista, escreva com a gente</h1>
-      <p class="lead">O FitMe ajuda as pessoas a emagrecer com comida normal. Procuramos nutricionista com CRN ativo para escrever e revisar o que publicamos.</p>
-    </div>
-
-    <div class="formbox" id="candidatura">
-      <form id="f" novalidate>
-        <h2>Quero me candidatar</h2>
-        <div class="two names">
-          <div><label for="firstName">Nome</label><input id="firstName" name="firstName" type="text" autocomplete="given-name" maxlength="60" required></div>
-          <div><label for="lastName">Sobrenome</label><input id="lastName" name="lastName" type="text" autocomplete="family-name" maxlength="80" required></div>
-        </div>
-        <label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required>
-        <div class="two contact">
-          <div><label for="phone">WhatsApp</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="(11) 91234-5678" maxlength="30" required></div>
-          <div><label for="crn">CRN</label><input id="crn" name="crn" type="text" placeholder="CRN-3 12345" maxlength="40" required></div>
-        </div>
-        <label for="qualifications">Formação e experiência</label><textarea id="qualifications" name="qualifications" maxlength="3000" aria-describedby="qh" required></textarea>
-        <p class="hint" id="qh">Onde se formou, especializações e, se tiver, um link para algo que já escreveu.</p>
-        <div class="hp" aria-hidden="true"><label for="website">Site</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-        <label class="check"><input id="consent" name="consent" type="checkbox" required><span>Concordo que o FitMe guarde estes dados por até 6 meses para avaliar minha candidatura e falar comigo. <a href="/br/privacy.html" target="_blank" rel="noopener">Política de privacidade</a></span></label>
-        <button class="btn" type="submit">Enviar candidatura</button>
-        <p class="ferr" id="formErr" role="alert" hidden></p>
-      </form>
-      <div class="done" id="done" tabindex="-1" hidden>
-        <h2>Recebemos sua candidatura</h2>
-        <p>Obrigado! Mandamos um e-mail para <b id="doneMail"></b>. Vamos ler com calma e, se fizer sentido para os dois lados, falamos com você por e-mail ou WhatsApp.</p>
-      </div>
-    </div>
-
-    <figure class="sample">
-      <div class="art">
-        <img src="/img/meals/lemon-garlic-salmon-720.webp" alt="" width="720" height="450">
-        <b class="t">O que jantar para emagrecer</b>
-        <div class="by"><i id="sIni" aria-hidden="true">SN</i><div><strong id="sName">Seu nome</strong><span>Nutricionista, <span id="sCrn">seu CRN</span></span></div></div>
-      </div>
-      <figcaption>É assim que seu nome vai aparecer nos textos.</figcaption>
-    </figure>
-  </div>
-</div></div>
-
-<div class="in">
-  <div class="more">
-    <section>
-      <h2>O que você faz</h2>
-      <ul>
-        <li><b>Escreve 4 artigos por mês</b> sobre alimentação e emagrecimento.</li>
-        <li><b>Revisa os artigos e as receitas</b> que já estão no site e corrige o que for preciso.</li>
-      </ul>
+<body class="start">
+<div class="app" id="app">
+  <div class="bar" id="top0"><div class="brand"><img src="/img/email/mark.png" alt=""><b>Fit<span>Me</span></b></div></div>
+  <div class="bar" id="top1" hidden><button class="back" type="button" id="back" aria-label="Voltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="track" id="track" role="progressbar" aria-label="Progresso" aria-valuemin="1" aria-valuemax="7"><i></i></div></div>
+  <form id="f" novalidate>
+    <section class="step hello" data-step="start">
+      <h1>Oi, eu sou o Moreno</h1>
+      <p>Criei o FitMe para ajudar as pessoas a emagrecer com comida normal. Mas eu não sou nutricionista.</p>
+      <p><b>Procuro alguém que seja, para escrever comigo.</b></p>
+      <button class="btn" type="submit">Sou nutricionista</button>
     </section>
-    <section>
-      <h2>O que você recebe</h2>
-      <ul>
-        <li><b>Nome, foto e CRN</b> em cada texto que você escrever ou revisar.</li>
-        <li><b>Uma página sua no FitMe</b>, com o link para agendar consulta com você.</li>
-        <li><b>Menção no e-mail diário</b> que mandamos para quem segue o FitMe.</li>
-      </ul>
+
+    <section class="step" data-step="name" hidden>
+      <h2 tabindex="-1">Como você se chama?</h2>
+      <div><label class="f" for="firstName">Nome</label><input class="in" id="firstName" type="text" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" maxlength="60"></div>
+      <div><label class="f" for="lastName">Sobrenome</label><input class="in" id="lastName" type="text" autocomplete="family-name" autocapitalize="words" enterkeyhint="next" maxlength="80"></div>
+      <button class="btn" type="submit">Continuar</button>
     </section>
-  </div>
-  <section class="qa">
-    <h2>Antes de se candidatar</h2>
-    <h3>É pago?</h3>
-    <p>No começo, não. O FitMe é um projeto novo e ainda não fatura. Quando faturar, combinamos um valor pelo seu trabalho.</p>
-    <h3>Vou conseguir pacientes?</h3>
-    <p>Pode acontecer, mas não prometemos. O que garantimos é o seu nome, a sua página e o link para agendar.</p>
-    <h3>Meu nome vai aparecer em texto que eu não fiz?</h3>
-    <p>Não. Ele só aparece no que você escreveu ou revisou, e a palavra final sobre a parte técnica é sua.</p>
-    <a class="up" href="#candidatura">Quero me candidatar</a>
-  </section>
-  <p class="foot">FitMe, fitmeplan.com</p>
+
+    <section class="step" data-step="deal" hidden>
+      <h2 tabindex="-1">Prazer, <span data-name></span>. Minha proposta:</h2>
+      <div class="sign"><i id="ini" aria-hidden="true"></i><div><strong id="full"></strong><span>Nutricionista no FitMe</span></div></div>
+      <div class="deal">
+        <p><b>Você</b> escreve 4 artigos por mês e revisa os textos e as receitas do site.</p>
+        <p><b>Eu</b> coloco seu nome, sua foto e seu CRN no que você fizer, crio uma página sua com link para agendar consulta e falo de você no e-mail diário.</p>
+        <p><b>Ainda não é pago.</b> O FitMe é novo e não fatura. Quando faturar, combinamos um valor. Pacientes podem vir, mas não posso prometer.</p>
+      </div>
+      <button class="btn" type="submit">Quero continuar</button>
+    </section>
+
+    <section class="step" data-step="crn" hidden>
+      <h2 tabindex="-1">Qual é o seu CRN?</h2>
+      <div><label class="f" for="crn">Região e número</label><input class="in" id="crn" type="text" placeholder="CRN-3 12345" autocomplete="off" autocapitalize="characters" enterkeyhint="next" maxlength="40"></div>
+      <button class="btn" type="submit">Continuar</button>
+    </section>
+
+    <section class="step" data-step="area" hidden>
+      <h2 tabindex="-1">Com o que você trabalha?</h2>
+      <p class="sub">Pode marcar mais de uma.</p>
+      <div class="choices" id="areas"><button type="button" class="choice" data-area="Emagrecimento" aria-pressed="false"><span>Emagrecimento</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></button><button type="button" class="choice" data-area="Nutrição clínica" aria-pressed="false"><span>Nutrição clínica</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></button><button type="button" class="choice" data-area="Nutrição esportiva" aria-pressed="false"><span>Nutrição esportiva</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></button><button type="button" class="choice" data-area="Comportamento alimentar" aria-pressed="false"><span>Comportamento alimentar</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></button><button type="button" class="choice" data-area="Outra área" aria-pressed="false"><span>Outra área</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></button></div>
+      <button class="btn" type="submit">Continuar</button>
+    </section>
+
+    <section class="step" data-step="years" hidden>
+      <h2 tabindex="-1">Há quanto tempo você atua?</h2>
+      <div class="choices" id="years"><button type="button" class="choice" data-years="Estou começando" aria-pressed="false"><span>Estou começando</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></button><button type="button" class="choice" data-years="1 a 3 anos" aria-pressed="false"><span>1 a 3 anos</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></button><button type="button" class="choice" data-years="4 a 10 anos" aria-pressed="false"><span>4 a 10 anos</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></button><button type="button" class="choice" data-years="Mais de 10 anos" aria-pressed="false"><span>Mais de 10 anos</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></button></div>
+    </section>
+
+    <section class="step" data-step="study" hidden>
+      <h2 tabindex="-1">Me conta da sua formação</h2>
+      <div><label class="f" for="study">Faculdade e especializações</label><input class="in" id="study" type="text" placeholder="USP, pós em nutrição clínica" autocomplete="off" enterkeyhint="next" maxlength="400"></div>
+      <div><label class="f" for="link">Instagram ou algo que você escreveu <span class="opt">(opcional)</span></label><input class="in" id="link" type="text" placeholder="@seuperfil ou link" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" maxlength="300"></div>
+      <button class="btn" type="submit">Continuar</button>
+    </section>
+
+    <section class="step" data-step="contact" hidden>
+      <h2 tabindex="-1">Onde eu te respondo, <span data-name></span>?</h2>
+      <div><label class="f" for="phone">WhatsApp</label><input class="in" id="phone" type="tel" autocomplete="tel-national" placeholder="(11) 91234-5678" enterkeyhint="next" maxlength="30"></div>
+      <div><label class="f" for="email">E-mail</label><input class="in" id="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" enterkeyhint="send" maxlength="254"></div>
+      <div class="hp" aria-hidden="true"><label for="website">Site</label><input id="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <div><label class="check"><input id="consent" type="checkbox"><span>Concordo que o FitMe guarde estes dados por até 6 meses para avaliar minha candidatura e falar comigo. <a href="/br/privacy.html" target="_blank" rel="noopener">Política de privacidade</a></span></label></div>
+      <div class="end"><button class="btn" type="submit" id="send">Enviar para o Moreno</button><p class="ferr" id="formErr" role="alert" hidden></p></div>
+    </section>
+
+    <section class="step done" data-step="done" hidden>
+      <h2 tabindex="-1">Obrigado, <span data-name></span>!</h2>
+      <p>Recebi tudo. Vou ler com calma e, se fizer sentido para nós dois, falo com você por WhatsApp ou e-mail.</p>
+      <p>Moreno</p>
+    </section>
+  </form>
 </div>
+<noscript><p style="padding:20px">Ative o JavaScript para se candidatar.</p></noscript>
 
 <script src="/email-check.js"></script>
 <script src="/track.js"></script>
 <script>
 (function () {
-  var $ = function (id) { return document.getElementById(id); }, f = $('f'), typoOk = '', busy = false;
+  var $ = function (id) { return document.getElementById(id); }, all = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+  var f = $('f'), S = ['start', 'name', 'deal', 'crn', 'area', 'years', 'study', 'contact', 'done'], cur = 0, busy = false, sent = false, typoOk = '';
   if (window.FITME_TRACK) FITME_TRACK.init({});
-  var MSG = {
-    firstName: 'Escreva seu nome.', lastName: 'Escreva seu sobrenome.', email: 'Confira o e-mail, por favor.',
-    phone: 'Coloque o número com DDD.', crn: 'Coloque o número do seu CRN.', qualifications: 'Conte um pouco da sua formação.', consent: 'Marque para podermos guardar sua candidatura.'
+  var val = function (k) { return $(k).value.trim(); }, digits = function (k) { return val(k).replace(/\D/g, ''); };
+  var picked = function (box) { return all('[aria-pressed="true"]', $(box)).map(function (b) { return b.textContent.trim(); }); };
+  var MSG = { firstName: 'Escreva seu nome.', lastName: 'Escreva seu sobrenome.', crn: 'Coloque o número do seu CRN.', study: 'Escreva onde você se formou.', phone: 'Coloque o número com DDD.', email: 'Confira o e-mail, por favor.', consent: 'Marque aqui para eu poder guardar seus dados.', areas: 'Marque pelo menos uma.' };
+  var OK = {
+    firstName: function () { return !!val('firstName'); }, lastName: function () { return !!val('lastName'); }, crn: function () { return digits('crn').length >= 3; },
+    areas: function () { return picked('areas').length > 0; }, study: function () { return val('study').length >= 2; }, phone: function () { var n = digits('phone').length; return n >= 10 && n <= 15; },
+    email: function () { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('email')); }, consent: function () { return $('consent').checked; }
   };
+  var NEED = { name: ['firstName', 'lastName'], crn: ['crn'], area: ['areas'], study: ['study'], contact: ['phone', 'email', 'consent'] };
+  var sec = function (n) { return f.querySelector('[data-step="' + S[n] + '"]'); };
 
-  function sample() {
-    var a = $('firstName').value.trim(), b = $('lastName').value.trim(), c = $('crn').value.trim();
-    $('sName').textContent = (a + ' ' + b).trim() || 'Seu nome';
-    $('sIni').textContent = ((a[0] || '') + (b[0] || '')).toUpperCase() || 'SN';
-    $('sCrn').textContent = c ? (/crn/i.test(c) ? c : 'CRN ' + c) : 'seu CRN';
-  }
-  ['firstName', 'lastName', 'crn'].forEach(function (k) { $(k).addEventListener('input', sample); });
-  sample();
-
-  function clear(k) { var e = $('e-' + k); if (e) e.remove(); $(k).removeAttribute('aria-invalid'); $(k).setAttribute('aria-describedby', k === 'qualifications' ? 'qh' : ''); if (k !== 'qualifications') $(k).removeAttribute('aria-describedby'); }
+  function clear(k) { var e = $('e-' + k); if (e) e.remove(); $(k).removeAttribute('aria-invalid'); $(k).removeAttribute('aria-describedby'); }
   function fail(k, node) {
-    clear(k);
-    var p = document.createElement('p'); p.className = 'ferr'; p.id = 'e-' + k;
+    clear(k); var p = document.createElement('p'); p.className = 'ferr'; p.id = 'e-' + k; p.setAttribute('role', 'alert');
     if (node) p.appendChild(node); else p.textContent = MSG[k];
-    var el = $(k), at = k === 'consent' ? el.closest('label') : k === 'qualifications' ? $('qh') : el;
-    at.insertAdjacentElement('afterend', p);
-    el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', (k === 'qualifications' ? 'qh ' : '') + p.id);
+    (k === 'consent' ? $(k).closest('label') : $(k)).insertAdjacentElement('afterend', p);
+    if (k !== 'areas') { $(k).setAttribute('aria-invalid', 'true'); $(k).setAttribute('aria-describedby', p.id); }
   }
-  Object.keys(MSG).forEach(function (k) { $(k).addEventListener('input', function () { clear(k); }); });
+  function ready() { // the button looks inactive until the step is complete, but still answers a tap with what is missing
+    var b = sec(cur).querySelector('.btn'); if (b) b.classList.toggle('wait', !(NEED[S[cur]] || []).every(function (k) { return OK[k](); }));
+  }
+  function show(n, back) {
+    cur = n; $('app').classList.toggle('back-dir', !!back);
+    all('.step').forEach(function (s, i) { s.hidden = i !== n; });
+    var ends = n === 0 || S[n] === 'done';
+    document.body.classList.toggle('start', n === 0); $('tc').content = n === 0 ? '#2e6b4f' : '#fbfbf8';
+    $('top0').hidden = n !== 0; $('top1').hidden = ends;
+    $('track').firstElementChild.style.width = n / 7 * 100 + '%'; $('track').setAttribute('aria-valuenow', Math.min(Math.max(n, 1), 7));
+    var nm = val('firstName'), ln = val('lastName');
+    all('[data-name]').forEach(function (e) { e.textContent = nm; });
+    $('full').textContent = nm + ' ' + ln; $('ini').textContent = ((nm[0] || '') + (ln[0] || '')).toUpperCase();
+    ready(); scrollTo(0, 0);
+    var i = sec(n).querySelector('.in'); (i && !back && !i.value ? i : sec(n).querySelector('h2') || document.body).focus({ preventScroll: true });
+  }
+  function go(n) { history.pushState({ s: n }, ''); show(n); }
+  history.replaceState({ s: 0 }, '');
+  addEventListener('popstate', function (e) { // the phone's own back button moves one question back
+    if (sent) { return; } var n = (e.state && e.state.s) || 0; show(n, n < cur);
+  });
+  $('back').onclick = function () { history.back(); };
+
+  f.addEventListener('input', function (e) {
+    var k = e.target.id;
+    if (k === 'phone' && !/^\s*\+/.test(e.target.value) && e.target.selectionStart === e.target.value.length && !/delete/.test(e.inputType || '')) {
+      var d = e.target.value.replace(/\D/g, ''); if (d.length <= 11) e.target.value = d.length > 7 ? '(' + d.slice(0, 2) + ') ' + d.slice(2, d.length - 4) + '-' + d.slice(-4) : d.length > 2 ? '(' + d.slice(0, 2) + ') ' + d.slice(2) : d;
+    }
+    if (MSG[k]) clear(k); ready();
+  });
+  all('.choice').forEach(function (b) {
+    b.onclick = function () {
+      if (b.dataset.area) { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); clear('areas'); ready(); return; }
+      if (b.dataset.lock) return;
+      all('.choice', $('years')).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      var at = cur; setTimeout(function () { if (cur === at) go(at + 1); }, 260); // one answer: move on by itself
+    };
+  });
 
   function typo(s) {
-    var box = document.createElement('span'); box.appendChild(document.createTextNode('Você quis dizer '));
-    var y = document.createElement('button'); y.type = 'button'; y.textContent = s;
-    y.onclick = function () { $('email').value = s; clear('email'); };
-    var n = document.createElement('button'); n.type = 'button'; n.textContent = 'Não, está certo';
-    n.onclick = function () { typoOk = $('email').value.trim().toLowerCase(); clear('email'); };
-    box.appendChild(y); box.appendChild(document.createTextNode('? ')); box.appendChild(n);
-    fail('email', box);
-  }
-  function check() {
-    var bad = [], v = function (k) { return $(k).value.trim(); }, d = v('phone').replace(/\D/g, '');
-    if (!v('firstName')) bad.push('firstName');
-    if (!v('lastName')) bad.push('lastName');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email'))) bad.push('email');
-    if (d.length < 10 || d.length > 15) bad.push('phone');
-    if (v('crn').replace(/\D/g, '').length < 3) bad.push('crn');
-    if (v('qualifications').length < 10) bad.push('qualifications');
-    if (!$('consent').checked) bad.push('consent');
-    return bad;
+    var box = document.createElement('span'), y = document.createElement('button'), n = document.createElement('button');
+    y.type = n.type = 'button'; y.textContent = s; n.textContent = 'Não, está certo';
+    y.onclick = function () { $('email').value = s; clear('email'); send(); }; n.onclick = function () { typoOk = val('email').toLowerCase(); clear('email'); send(); };
+    box.append('Você quis dizer ', y, '? ', n); fail('email', box);
   }
   function src() {
     var q = new URLSearchParams(location.search), o = { page: location.pathname };
-    ['source', 'medium', 'campaign', 'content', 'term'].forEach(function (k) { var x = q.get('utm_' + k); if (x) o[k] = x; });
-    return o;
+    ['source', 'medium', 'campaign', 'content', 'term'].forEach(function (k) { var x = q.get('utm_' + k); if (x) o[k] = x; }); return o;
   }
-
-  f.addEventListener('submit', function (ev) {
-    ev.preventDefault(); if (busy) return;
-    Object.keys(MSG).forEach(clear); $('formErr').hidden = true;
-    var bad = check();
-    if (bad.length) { bad.forEach(function (k) { fail(k); }); $(bad[0]).focus(); return; }
-    var email = $('email').value.trim().toLowerCase();
-    var b = f.querySelector('.btn'), label = b.textContent; busy = true; b.disabled = true; b.textContent = 'Enviando…';
-    var body = { consent: true, typoOk: typoOk === email, src: src(), website: $('website').value };
-    ['firstName', 'lastName', 'email', 'phone', 'crn', 'qualifications'].forEach(function (k) { body[k] = $(k).value.trim(); });
-    fetch('/api/apply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
-      .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+  function send() {
+    if (busy) return; var b = $('send'), label = b.textContent, email = val('email').toLowerCase();
+    busy = true; b.textContent = 'Enviando…'; $('formErr').hidden = true;
+    var quals = ['Área: ' + picked('areas').join(', '), 'Experiência: ' + picked('years')[0], 'Formação: ' + val('study')]; if (val('link')) quals.push('Link: ' + val('link'));
+    fetch('/api/apply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ firstName: val('firstName'), lastName: val('lastName'), email: email, phone: val('phone'), crn: /crn/i.test(val('crn')) ? val('crn') : 'CRN ' + val('crn'), qualifications: quals.join('\n'), consent: true, typoOk: typoOk === email, src: src(), website: $('website').value }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }); })
       .then(function (r) {
-        if (r.ok) {
-          if (window.FITME_TRACK) FITME_TRACK.track('SubmitApplication', { content_name: 'Nutricionista' });
-          $('doneMail').textContent = email; f.hidden = true; $('done').hidden = false; $('done').focus({ preventScroll: true });
-          $('candidatura').scrollIntoView({ block: 'center' });
-          return;
-        }
-        if (r.error === 'typo' && r.suggest) { typo(r.suggest); $('email').focus(); return; }
-        if (MSG[r.error]) { fail(r.error); $(r.error).focus(); return; }
+        if (r.ok) { sent = true; if (window.FITME_TRACK) FITME_TRACK.track('SubmitApplication', { content_name: 'Nutricionista' }); show(S.indexOf('done')); return; }
+        if (r.error === 'typo' && r.suggest) { typo(r.suggest); return; }
+        if (r.error === 'phone' || r.error === 'email') { fail(r.error); $(r.error).focus(); return; }
         throw 0;
       })
-      .catch(function () { $('formErr').textContent = 'Não conseguimos enviar agora. Tente de novo em um minuto; o que você escreveu continua aqui.'; $('formErr').hidden = false; })
-      .then(function () { busy = false; b.disabled = false; b.textContent = label; });
+      .catch(function () { $('formErr').textContent = 'Não consegui enviar agora. Tente de novo em um minuto, suas respostas continuam aqui.'; $('formErr').hidden = false; })
+      .then(function () { busy = false; b.textContent = label; });
+  }
+  f.addEventListener('submit', function (e) {
+    e.preventDefault(); if (busy || sent) return;
+    var need = NEED[S[cur]] || [], bad = need.filter(function (k) { return !OK[k](); });
+    // Enter on the first of two fields goes to the next field before complaining
+    var a = document.activeElement, at = need.indexOf(a && a.id); if (at > -1 && e.submitter && !e.submitter.matches(':active') && OK[a.id]() && bad.length && need.indexOf(bad[0]) > at && $(bad[0]).matches('.in')) { $(bad[0]).focus(); return; }
+    need.forEach(clear);
+    if (bad.length) { bad.forEach(function (k) { fail(k); }); if (bad[0] !== 'areas') $(bad[0]).focus(); return; }
+    if (S[cur] === 'contact') send(); else if (S[cur] !== 'done') go(cur + 1);
   });
+  // The cookie notice adds space at the bottom of the page: shorten the screen by the same amount so it never covers the button.
+  var fit = function () { document.body.style.setProperty('--gap', (parseFloat(getComputedStyle(document.body).paddingBottom) || 0) + 'px'); };
+  new MutationObserver(fit).observe(document.body, { attributes: true, attributeFilter: ['style', 'class'], childList: true });
+  addEventListener('resize', fit); fit();
+  show(0);
 })();
 </script>
 </body>
