@@ -996,7 +996,7 @@ export async function purgeApplications(now = Date.now()) {
 // To the applicant: we got it, and what happens next.
 export function renderApplicationReply(siteUrl: string) {
   const title = "Recebi sua candidatura";
-  const lead = "Obrigado por querer escrever comigo no FitMe. Vou ler com calma e, se fizer sentido para nós dois, falo com você por WhatsApp ou e-mail.";
+  const lead = "Obrigado por querer melhorar o conteúdo do FitMe. Vou ler com calma e, se fizer sentido para nós dois, falo com você por WhatsApp ou e-mail.";
   const c = COLORS;
   const inner = hero(siteUrl, "br", { title, lead })
     + `<tr><td class="b" style="padding:28px 20px 0;font-size:17px;line-height:1.55;color:${c.ink};">Enquanto isso, dê uma olhada no que já está no site: <a href="${esc(siteUrl)}/br/guias/" style="color:${c.accent};">os guias</a> e <a href="${esc(siteUrl)}/br/receitas/" style="color:${c.accent};">as receitas</a>. Se quiser mandar um texto seu ou contar mais alguma coisa, é só responder este e-mail. Ele chega direto para mim.<br><br>Moreno</td></tr>`;
