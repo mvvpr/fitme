@@ -1268,7 +1268,7 @@ O meu erro no começo foi não medir os potes. Tinha dia que a porção saía ge
 
 Para a semana inteira já montada, com lista de compras, abra o [cardápio semanal para emagrecer](/br/guias/cardapio-para-emagrecer/). Para mais opções de meio-dia, veja o [almoço fitness para emagrecer](/br/guias/almoco-fit-para-emagrecer/).
 
-[[cta:Quero um cardápio grátis com porções na minha medida]]
+[[cta:Quero receitas grátis na minha medida]]
 
 *Este guia é informação geral, não é orientação médica. Se você tem algum problema de saúde, está grávida ou tem menos de 18 anos, fale com um médico antes de mudar a sua alimentação.*`,
     },

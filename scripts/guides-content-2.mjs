@@ -317,7 +317,7 @@ Tem gente que se dá melhor com um lanche só, ou nenhum. Se você não sente fo
 
 Para mais alimentos para montar seus lanches, veja a [lista de alimentos ricos em proteína](/br/guias/alimentos-ricos-em-proteina/). Para ver os lanches dentro de uma semana completa, abra o [cardápio semanal para emagrecer](/br/guias/cardapio-para-emagrecer/).
 
-[[cta:Quero um cardápio grátis com lanches na medida]]
+[[cta:Quero receitas e lanches na minha medida]]
 
 *Este guia é informação geral e não substitui orientação médica. Se você tem alguma doença, está grávida ou tem menos de 18 anos, fale com um médico antes de mudar a alimentação.*`,
     },
@@ -607,7 +607,7 @@ Você cozinhou duas vezes e garantiu cinco refeições, todas com a mesma porç�
 
 Para ver como as marmitas entram numa semana inteira, abra o [cardápio semanal para emagrecer](/br/guias/cardapio-para-emagrecer/). Para o que comer entre as refeições, veja os [lanches para emagrecer](/br/guias/lanches-para-emagrecer/).
 
-[[cta:Quero um cardápio grátis com porções na minha medida]]
+[[cta:Quero receitas grátis na minha medida]]
 
 *Este guia é informação geral e não substitui orientação médica. Se você tem alguma doença, está grávida ou tem menos de 18 anos, fale com um médico antes de mudar a alimentação.*`,
     },
