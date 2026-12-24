@@ -1,4 +1,4 @@
-// POST /api/apply — nutritionist application from /br/nutricionista/: stores it, emails FitMe, and replies to the applicant.
+// POST /api/apply — nutritionist application from /workwithus/nutri/: stores it, emails FitMe, and replies to the applicant.
 import type { Config, Context } from "@netlify/functions";
 import "../../public/email-check.js";
 import { applications, sha256, mailConfig, sendMail, renderApplicationReply, renderApplicationNotice, cleanSrc, countryOf, type Application } from "../lib/core.mts";

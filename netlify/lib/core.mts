@@ -970,7 +970,7 @@ export function renderLoginEmail(siteUrl: string, url: string, lang: Lang = "en"
   return { subject: a.mailSubject, html: shell(inner, `${a.mailIgnore} ${a.mailFooter}`, lang, a.mailLead), text };
 }
 
-// ---------- Nutritionist applications (/br/nutricionista/) ----------
+// ---------- Nutritionist applications (/workwithus/nutri/) ----------
 // Kept apart from the subscribers so the daily emails never touch them. Deleted after APPLICATION_KEEP_DAYS.
 export function applications() {
   return getStore({ name: "fitme-applications", region: "eu-central-1", consistency: "strong" });
