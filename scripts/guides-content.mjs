@@ -16,14 +16,14 @@ export const GUIDE_HUB = {
 export const ABOUT = {
   en: {
     path: '/about/', label: 'About',
-    title: 'About Fitmeplan: why it was built and how we write | Fitmeplan',
-    description: 'Fitmeplan helps you make a plan to reach your goal weight, with simple steps you can follow. Why it was built, and where our numbers come from.',
-    h1: 'About Fitmeplan',
-    body: `Fitmeplan was built to help people make a plan to reach a goal, and to give them simple steps they can actually follow to get there.
+    title: 'About FitMe: why it was built and how we write | FitMe',
+    description: 'FitMe helps you make a plan to reach your goal weight, with simple steps you can follow. Why it was built, and where our numbers come from.',
+    h1: 'About FitMe',
+    body: `FitMe was built to help people make a plan to reach a goal, and to give them simple steps they can actually follow to get there.
 
-It started with a personal journey. I lost 12 kg with a calorie deficit, going from 94 kg to 82 kg in about three months. Along the way I kept looking for recipes and answers in different places. Fitmeplan puts it in one place.
+It started with a personal journey. I lost 12 kg with a calorie deficit, going from 94 kg to 82 kg in about three months. Along the way I kept looking for recipes and answers in different places. FitMe puts it in one place.
 
-### What Fitmeplan does
+### What FitMe does
 
 - A calculator that works out how many calories you need and when you could reach your goal weight.
 - High-protein recipes made with ingredients from any supermarket, with calories and macros per portion.
@@ -35,20 +35,20 @@ It started with a personal journey. I lost 12 kg with a calorie deficit, going f
 - Health figures, such as a safe weekly pace of weight loss, follow public health guidance and are linked to their source.
 - We share what worked for us, but never promise results. Every body is different.
 
-*Fitmeplan gives general information, not medical advice. If you have a health condition, are pregnant or are under 18, talk to a doctor before changing how you eat.*
+*FitMe gives general information, not medical advice. If you have a health condition, are pregnant or are under 18, talk to a doctor before changing how you eat.*
 
 [[cta:Make my free plan]]`,
   },
   pt: {
     path: '/pt/sobre/', label: 'Sobre',
-    title: 'Sobre o Fitmeplan: porque existe e como escrevemos | Fitmeplan',
-    description: 'O Fitmeplan ajuda-te a fazer um plano para chegares ao teu peso, com passos simples que consegues seguir. Porque foi criado e de onde vêm os nossos números.',
-    h1: 'Sobre o Fitmeplan',
-    body: `O Fitmeplan foi criado para ajudar as pessoas a fazer um plano para chegar a um objetivo, com passos simples que consigam mesmo seguir.
+    title: 'Sobre o FitMe: porque existe e como escrevemos | FitMe',
+    description: 'O FitMe ajuda-te a fazer um plano para chegares ao teu peso, com passos simples que consegues seguir. Porque foi criado e de onde vêm os nossos números.',
+    h1: 'Sobre o FitMe',
+    body: `O FitMe foi criado para ajudar as pessoas a fazer um plano para chegar a um objetivo, com passos simples que consigam mesmo seguir.
 
-Começou com uma experiência pessoal. Perdi 12 kg com um défice calórico, passei de 94 kg para 82 kg em cerca de três meses. Pelo caminho andei sempre à procura de receitas e respostas em sítios diferentes. O Fitmeplan junta tudo num só sítio.
+Começou com uma experiência pessoal. Perdi 12 kg com um défice calórico, passei de 94 kg para 82 kg em cerca de três meses. Pelo caminho andei sempre à procura de receitas e respostas em sítios diferentes. O FitMe junta tudo num só sítio.
 
-### O que o Fitmeplan faz
+### O que o FitMe faz
 
 - Uma calculadora que diz de quantas calorias precisas e quando podes chegar ao teu peso.
 - Receitas ricas em proteína, com ingredientes de qualquer supermercado, com calorias e macros por dose.
@@ -60,20 +60,20 @@ Começou com uma experiência pessoal. Perdi 12 kg com um défice calórico, pas
 - Os números de saúde, como um ritmo seguro de perda de peso por semana, seguem as recomendações de saúde pública e têm a fonte indicada.
 - Partilhamos o que resultou connosco, mas nunca prometemos resultados. Cada corpo é diferente.
 
-*O Fitmeplan dá informação geral e não substitui aconselhamento médico. Se tens alguma doença, estás grávida ou tens menos de 18 anos, fala com um médico antes de mudares a alimentação.*
+*O FitMe dá informação geral e não substitui aconselhamento médico. Se tens alguma doença, estás grávida ou tens menos de 18 anos, fala com um médico antes de mudares a alimentação.*
 
 [[cta:Fazer o meu plano grátis]]`,
   },
   br: {
     path: '/br/sobre/', label: 'Sobre',
-    title: 'Sobre o Fitmeplan: por que ele existe e como escrevemos | Fitmeplan',
-    description: 'O Fitmeplan ajuda você a montar um plano para chegar ao seu peso, com passos simples que dá para seguir. Por que ele foi criado e de onde vêm os nossos números.',
-    h1: 'Sobre o Fitmeplan',
-    body: `O Fitmeplan foi criado para ajudar as pessoas a montar um plano para chegar a uma meta, com passos simples que elas consigam seguir de verdade.
+    title: 'Sobre o FitMe: por que ele existe e como escrevemos | FitMe',
+    description: 'O FitMe ajuda você a montar um plano para chegar ao seu peso, com passos simples que dá para seguir. Por que ele foi criado e de onde vêm os nossos números.',
+    h1: 'Sobre o FitMe',
+    body: `O FitMe foi criado para ajudar as pessoas a montar um plano para chegar a uma meta, com passos simples que elas consigam seguir de verdade.
 
-Tudo começou com uma experiência pessoal. Eu perdi 12 kg com déficit calórico: fui de 94 kg para 82 kg em mais ou menos três meses. No caminho, vivia procurando receitas e respostas em lugares diferentes. O Fitmeplan junta tudo num lugar só.
+Tudo começou com uma experiência pessoal. Eu perdi 12 kg com déficit calórico: fui de 94 kg para 82 kg em mais ou menos três meses. No caminho, vivia procurando receitas e respostas em lugares diferentes. O FitMe junta tudo num lugar só.
 
-### O que o Fitmeplan faz
+### O que o FitMe faz
 
 - Uma calculadora que mostra de quantas calorias você precisa e quando pode chegar ao seu peso.
 - Receitas ricas em proteína, com ingredientes de qualquer mercado, com calorias e macros por porção.
@@ -85,7 +85,7 @@ Tudo começou com uma experiência pessoal. Eu perdi 12 kg com déficit calóric
 - Os números de saúde, como um ritmo seguro de perda de peso por semana, seguem as recomendações de saúde pública e têm a fonte indicada.
 - Contamos o que funcionou para nós, mas nunca prometemos resultados. Cada corpo é diferente.
 
-*O Fitmeplan traz informação geral e não substitui orientação médica. Se você tem alguma doença, está grávida ou tem menos de 18 anos, converse com um médico antes de mudar a alimentação.*
+*O FitMe traz informação geral e não substitui orientação médica. Se você tem alguma doença, está grávida ou tem menos de 18 anos, converse com um médico antes de mudar a alimentação.*
 
 [[cta:Montar meu plano grátis]]`,
   },
@@ -101,7 +101,7 @@ export const GUIDES = [
     ],
     en: {
       slug: 'calorie-deficit',
-      title: 'Calorie deficit: how to lose weight without guessing | Fitmeplan',
+      title: 'Calorie deficit: how to lose weight without guessing | FitMe',
       description: 'How a calorie deficit works, how big it should be and how long 5 or 10 kg takes, from someone who lost 12 kg in 3 months. Free calculator.',
       h1: 'Calorie deficit: how to lose weight without guessing',
       faqHeading: 'Questions people ask', sourcesLabel: 'Sources',
@@ -129,7 +129,7 @@ Tempted to go straight to a very low number? Read [is 1,200 calories a day enoug
 
 ### Calorie deficit calculator
 
-The Fitmeplan calorie deficit calculator works out your maintenance from your age, height, weight and daily activity, including your job. It then suggests a pace for your age and weight and shows the week you could reach your goal. It flags it if your intake gets too low or the pace too fast.
+The FitMe calorie deficit calculator works out your maintenance from your age, height, weight and daily activity, including your job. It then suggests a pace for your age and weight and shows the week you could reach your goal. It flags it if your intake gets too low or the pace too fast.
 
 [[cta:Use the free calorie deficit calculator]]
 
@@ -189,7 +189,7 @@ In the end, what you eat decides whether you lose weight. Your lifestyle is what
     },
     pt: {
       slug: 'defice-calorico',
-      title: 'Défice calórico: como emagrecer sem adivinhar | Fitmeplan',
+      title: 'Défice calórico: como emagrecer sem adivinhar | FitMe',
       description: 'Como funciona o défice calórico, de quanto deve ser e quanto tempo demoram 5 ou 10 kg, de quem perdeu 12 kg em 3 meses. Calculadora grátis.',
       h1: 'Défice calórico: como emagrecer sem adivinhar',
       faqHeading: 'Perguntas frequentes', sourcesLabel: 'Fontes',
@@ -217,7 +217,7 @@ Estás a pensar ir logo para um número muito baixo? Lê primeiro se a [dieta de
 
 ### Calculadora de défice calórico
 
-A calculadora de défice calórico do Fitmeplan calcula a tua manutenção a partir da idade, altura, peso e atividade do dia a dia, incluindo o teu trabalho. Depois sugere um ritmo para a tua idade e o teu peso e mostra a semana em que podes chegar ao teu objetivo. Avisa-te se as calorias ficarem demasiado baixas ou o ritmo demasiado rápido.
+A calculadora de défice calórico do FitMe calcula a tua manutenção a partir da idade, altura, peso e atividade do dia a dia, incluindo o teu trabalho. Depois sugere um ritmo para a tua idade e o teu peso e mostra a semana em que podes chegar ao teu objetivo. Avisa-te se as calorias ficarem demasiado baixas ou o ritmo demasiado rápido.
 
 [[cta:Usar a calculadora de défice calórico grátis]]
 
@@ -277,7 +277,7 @@ No fim, é o que comes que decide se emagreces. O teu estilo de vida é o que to
     },
     br: {
       slug: 'deficit-calorico', updated: '2026-12-20',
-      title: 'Déficit calórico: o que é e como fazer em 5 passos | Fitmeplan',
+      title: 'Déficit calórico: o que é e como fazer em 5 passos | FitMe',
       description: 'O que é déficit calórico, como fazer em 5 passos, de quanto deve ser e como montar a dieta, de quem perdeu 12 kg em 3 meses. Calculadora grátis.',
       h1: 'Déficit calórico: o que é e como fazer em 5 passos',
       faqHeading: 'Perguntas frequentes', sourcesLabel: 'Fontes',
@@ -323,7 +323,7 @@ Se você quer o déficit já montado em refeições, o [cardápio semanal para e
 
 ### Calculadora de déficit calórico
 
-A calculadora de déficit calórico do Fitmeplan calcula a sua manutenção a partir da idade, altura, peso e atividade do dia a dia, incluindo o seu trabalho. Depois sugere um ritmo para a sua idade e o seu peso e mostra a semana em que você pode chegar à sua meta. Ela avisa se as calorias ficarem baixas demais ou o ritmo rápido demais.
+A calculadora de déficit calórico do FitMe calcula a sua manutenção a partir da idade, altura, peso e atividade do dia a dia, incluindo o seu trabalho. Depois sugere um ritmo para a sua idade e o seu peso e mostra a semana em que você pode chegar à sua meta. Ela avisa se as calorias ficarem baixas demais ou o ritmo rápido demais.
 
 [[cta:Usar a calculadora de déficit calórico grátis]]
 
@@ -390,7 +390,7 @@ No fim das contas, é o que você come que decide se você emagrece. O seu estil
     ],
     en: {
       slug: 'high-protein-foods',
-      title: 'High protein low calorie foods: the list that keeps you full | Fitmeplan',
+      title: 'High protein low calorie foods: the list that keeps you full | FitMe',
       description: '28 high protein, low calorie foods ranked by protein per 100 kcal, how much protein you need to lose weight, and a 128 g protein day.',
       h1: 'High protein, low calorie foods: the list that keeps you full',
       faqHeading: 'Questions people ask', sourcesLabel: 'Sources',
@@ -404,7 +404,7 @@ In a [calorie deficit](/guides/calorie-deficit/), you want the weight you lose t
 
 ### How much protein do you need to lose weight?
 
-Research on weight loss points to about 1.2 to 1.6 g of protein per kg of body weight a day, with around 25 to 30 g at each meal. Fitmeplan uses 1.5 g per kg of your goal weight. If your goal is 75 kg, that's about 110 g a day.
+Research on weight loss points to about 1.2 to 1.6 g of protein per kg of body weight a day, with around 25 to 30 g at each meal. FitMe uses 1.5 g per kg of your goal weight. If your goal is 75 kg, that's about 110 g a day.
 
 The calculator works out your number and builds a meal plan that reaches it.
 
@@ -459,9 +459,9 @@ Stir a scoop of whey into a bowl of 0% Greek yogurt and top it with berries. It 
 
 ### Do you need protein powder?
 
-No. Whey makes it easier, and it worked for me, but it's optional. Every Fitmeplan recipe reaches its protein from normal food. The [protein porridge](/recipes/high-protein-porridge/), for example, gets 24 g from milk and Greek yogurt.
+No. Whey makes it easier, and it worked for me, but it's optional. Every FitMe recipe reaches its protein from normal food. The [protein porridge](/recipes/high-protein-porridge/), for example, gets 24 g from milk and Greek yogurt.
 
-### A high protein day from Fitmeplan recipes
+### A high protein day from FitMe recipes
 
 | Meal | Recipe | Protein | kcal |
 | --- | --- | --- | --- |
@@ -471,7 +471,7 @@ No. Whey makes it easier, and it worked for me, but it's optional. Every Fitmepl
 | Dinner | [Pesto chicken traybake with couscous](/recipes/pesto-chicken-traybake-couscous/) | 42 g | 535 |
 | **Total** | | **128 g** | **1,705** |
 
-In your Fitmeplan, the portions are scaled to your own calories and protein target. For a full week built the same way, see the [7-day meal plan for weight loss](/guides/weight-loss-meal-plan/).
+In your FitMe plan, the portions are scaled to your own calories and protein target. For a full week built the same way, see the [7-day meal plan for weight loss](/guides/weight-loss-meal-plan/).
 
 ### Watch the high protein foods that are high in calories
 
@@ -483,7 +483,7 @@ Peanut butter, almonds and parmesan have plenty of protein, but a lot of calorie
 
 **Is 1.5 g per kg too much protein?** For most healthy adults, no. It sits inside the range studied for weight loss. If you have kidney disease, talk to your doctor first.
 
-**Can I get enough protein as a vegetarian?** Yes. Greek yogurt, cottage cheese, eggs, tofu, lentils and beans cover it. Every Fitmeplan main meal has a vegetarian version, like the [tofu curry](/recipes/high-protein-tofu-curry/).
+**Can I get enough protein as a vegetarian?** Yes. Greek yogurt, cottage cheese, eggs, tofu, lentils and beans cover it. Every FitMe main meal has a vegetarian version, like the [tofu curry](/recipes/high-protein-tofu-curry/).
 
 [[cta:Get my free high protein plan]]
 
@@ -491,7 +491,7 @@ Peanut butter, almonds and parmesan have plenty of protein, but a lot of calorie
     },
     pt: {
       slug: 'alimentos-ricos-em-proteina',
-      title: 'Alimentos ricos em proteína: a lista para emagrecer saciado | Fitmeplan',
+      title: 'Alimentos ricos em proteína: a lista para emagrecer saciado | FitMe',
       description: '28 alimentos ricos em proteína ordenados por proteína por 100 kcal, quanta proteína precisas para emagrecer e um dia com 128 g.',
       h1: 'Alimentos ricos em proteína: a lista para emagrecer saciado',
       faqHeading: 'Perguntas frequentes', sourcesLabel: 'Fontes',
@@ -505,7 +505,7 @@ Num [défice calórico](/pt/guias/defice-calorico/), queres que o peso que perde
 
 ### De quanta proteína precisas para emagrecer?
 
-A investigação sobre perda de peso aponta para cerca de 1,2 a 1,6 g de proteína por kg de peso por dia, com 25 a 30 g em cada refeição. O Fitmeplan usa 1,5 g por kg do teu peso objetivo. Se o teu objetivo são 75 kg, dá cerca de 110 g por dia.
+A investigação sobre perda de peso aponta para cerca de 1,2 a 1,6 g de proteína por kg de peso por dia, com 25 a 30 g em cada refeição. O FitMe usa 1,5 g por kg do teu peso objetivo. Se o teu objetivo são 75 kg, dá cerca de 110 g por dia.
 
 A calculadora faz a conta por ti e monta um plano de refeições que lá chega.
 
@@ -560,9 +560,9 @@ Mistura uma dose de whey numa taça de iogurte grego magro e junta frutos vermel
 
 ### Precisas de proteína em pó?
 
-Não. O whey facilita, e comigo resultou, mas é opcional. Todas as receitas do Fitmeplan chegam à proteína com comida normal. As [papas de aveia proteicas](/pt/receitas/papas-de-aveia-proteicas/), por exemplo, chegam aos 24 g com leite e iogurte grego.
+Não. O whey facilita, e comigo resultou, mas é opcional. Todas as receitas do FitMe chegam à proteína com comida normal. As [papas de aveia proteicas](/pt/receitas/papas-de-aveia-proteicas/), por exemplo, chegam aos 24 g com leite e iogurte grego.
 
-### Um dia rico em proteína com receitas Fitmeplan
+### Um dia rico em proteína com receitas FitMe
 
 | Refeição | Receita | Proteína | kcal |
 | --- | --- | --- | --- |
@@ -572,7 +572,7 @@ Não. O whey facilita, e comigo resultou, mas é opcional. Todas as receitas do 
 | Jantar | [Frango com pesto no forno e cuscuz](/pt/receitas/frango-com-pesto-no-forno/) | 42 g | 535 |
 | **Total** | | **128 g** | **1705** |
 
-No teu Fitmeplan, as doses são ajustadas às tuas calorias e à tua proteína. Para uma semana completa feita da mesma forma, vê o [plano alimentar semanal para emagrecer](/pt/guias/plano-alimentar-para-emagrecer/).
+No teu plano FitMe, as doses são ajustadas às tuas calorias e à tua proteína. Para uma semana completa feita da mesma forma, vê o [plano alimentar semanal para emagrecer](/pt/guias/plano-alimentar-para-emagrecer/).
 
 ### Cuidado com os alimentos proteicos que têm muitas calorias
 
@@ -584,7 +584,7 @@ A manteiga de amendoim, as amêndoas e o parmesão têm bastante proteína, mas 
 
 **1,5 g por kg é proteína a mais?** Para a maioria dos adultos saudáveis, não. Está dentro do intervalo estudado para a perda de peso. Se tens doença renal, fala primeiro com o teu médico.
 
-**Dá para comer proteína suficiente sendo vegetariano?** Sim. Iogurte grego, queijo cottage, ovos, tofu, lentilhas e feijão chegam. Todas as refeições principais do Fitmeplan têm versão vegetariana, como o [caril de tofu](/pt/receitas/caril-de-tofu-com-grao/).
+**Dá para comer proteína suficiente sendo vegetariano?** Sim. Iogurte grego, queijo cottage, ovos, tofu, lentilhas e feijão chegam. Todas as refeições principais do FitMe têm versão vegetariana, como o [caril de tofu](/pt/receitas/caril-de-tofu-com-grao/).
 
 [[cta:Receber o meu plano proteico grátis]]
 
@@ -592,7 +592,7 @@ A manteiga de amendoim, as amêndoas e o parmesão têm bastante proteína, mas 
     },
     br: {
       slug: 'alimentos-ricos-em-proteina', updated: '2026-12-22',
-      title: 'Alimentos ricos em proteína: a lista para emagrecer sem passar fome | Fitmeplan',
+      title: 'Alimentos ricos em proteína: a lista para emagrecer sem passar fome | FitMe',
       description: '28 alimentos ricos em proteína em ordem de proteína por 100 kcal, quanta proteína você precisa para emagrecer e um dia com 128 g.',
       h1: 'Alimentos ricos em proteína: a lista para emagrecer sem passar fome',
       faqHeading: 'Perguntas frequentes', sourcesLabel: 'Fontes',
@@ -606,7 +606,7 @@ No [déficit calórico](/br/guias/deficit-calorico/), você quer que o peso perd
 
 ### De quanta proteína você precisa para emagrecer?
 
-As pesquisas sobre perda de peso apontam para cerca de 1,2 a 1,6 g de proteína por kg de peso por dia, com 25 a 30 g em cada refeição. O Fitmeplan usa 1,5 g por kg do seu peso meta. Se a sua meta é 75 kg, dá uns 110 g por dia.
+As pesquisas sobre perda de peso apontam para cerca de 1,2 a 1,6 g de proteína por kg de peso por dia, com 25 a 30 g em cada refeição. O FitMe usa 1,5 g por kg do seu peso meta. Se a sua meta é 75 kg, dá uns 110 g por dia.
 
 A calculadora faz essa conta e monta um cardápio que chega lá.
 
@@ -675,9 +675,9 @@ Misture uma dose de whey num pote de iogurte grego desnatado e coloque frutas ve
 
 ### Você precisa de proteína em pó?
 
-Não. O whey facilita, e funcionou para mim, mas é opcional. Todas as receitas do Fitmeplan chegam à proteína com comida de verdade. O [mingau de aveia proteico](/br/receitas/mingau-de-aveia-proteico/), por exemplo, chega a 24 g com leite e iogurte grego.
+Não. O whey facilita, e funcionou para mim, mas é opcional. Todas as receitas do FitMe chegam à proteína com comida de verdade. O [mingau de aveia proteico](/br/receitas/mingau-de-aveia-proteico/), por exemplo, chega a 24 g com leite e iogurte grego.
 
-### Um dia rico em proteína com receitas do Fitmeplan
+### Um dia rico em proteína com receitas do FitMe
 
 | Refeição | Receita | Proteína | kcal |
 | --- | --- | --- | --- |
@@ -687,7 +687,7 @@ Não. O whey facilita, e funcionou para mim, mas é opcional. Todas as receitas 
 | Jantar | [Frango ao pesto com legumes assados e cuscuz marroquino](/br/receitas/frango-ao-pesto-com-legumes-assados/) | 42 g | 535 |
 | **Total** | | **128 g** | **1.705** |
 
-No seu Fitmeplan, as porções são ajustadas às suas calorias e à sua meta de proteína. Para uma semana completa montada do mesmo jeito, veja o [cardápio semanal para emagrecer](/br/guias/cardapio-para-emagrecer/).
+No seu plano FitMe, as porções são ajustadas às suas calorias e à sua meta de proteína. Para uma semana completa montada do mesmo jeito, veja o [cardápio semanal para emagrecer](/br/guias/cardapio-para-emagrecer/).
 
 ### Cuidado com os alimentos proteicos que têm muitas calorias
 
@@ -699,7 +699,7 @@ Pasta de amendoim, amêndoas e parmesão têm bastante proteína, mas trazem mui
 
 **1,5 g por kg é proteína demais?** Para a maioria dos adultos saudáveis, não. Está dentro da faixa estudada para perda de peso. Se você tem doença renal, converse antes com o seu médico.
 
-**Dá para comer proteína suficiente sendo vegetariano?** Dá. Iogurte grego, queijo cottage, ovos, tofu, lentilha e feijão resolvem. Todas as refeições principais do Fitmeplan têm versão vegetariana, como o [curry de tofu](/br/receitas/curry-de-tofu-fit/).
+**Dá para comer proteína suficiente sendo vegetariano?** Dá. Iogurte grego, queijo cottage, ovos, tofu, lentilha e feijão resolvem. Todas as refeições principais do FitMe têm versão vegetariana, como o [curry de tofu](/br/receitas/curry-de-tofu-fit/).
 
 [[cta:Receber receitas proteicas grátis]]
 
@@ -712,11 +712,11 @@ Pasta de amendoim, amêndoas e parmesão têm bastante proteína, mas trazem mui
     sources: [],
     en: {
       slug: 'weight-loss-meal-plan', updated: '2026-12-22',
-      title: '7-day calorie deficit meal plan for weight loss (free) | Fitmeplan',
+      title: '7-day calorie deficit meal plan for weight loss (free) | FitMe',
       description: 'A free weekly meal plan for weight loss: 7 days at 1,600 kcal and 110–135 g of protein a day, with the shopping list, snacks and meal prep tips.',
       h1: 'A 7-day meal plan for weight loss (free, high protein)',
       faqHeading: 'Questions people ask', sourcesLabel: 'Sources',
-      body: `This is a free 7-day meal plan for weight loss at about 1,600 calories and 110 to 135 g of protein a day. It's the same week a Fitmeplan subscriber gets, with the shopping list and the tips that made it work for me when I lost 12 kg.
+      body: `This is a free 7-day meal plan for weight loss at about 1,600 calories and 110 to 135 g of protein a day. It's the same week a FitMe subscriber gets, with the shopping list and the tips that made it work for me when I lost 12 kg.
 
 [[cta:Get this plan sized to my calories]]
 
@@ -760,7 +760,7 @@ The whole week comes to about 28 items, because the recipes share ingredients:
 - **Grains and bread (4):** rolled oats, wholegrain bread, wholewheat pasta, basmati rice
 - **Store cupboard (6):** chickpeas, black beans, chopped tomatoes, cocoa powder, honey, olive oil, plus spices
 
-Fitmeplan subscribers get this list every Saturday as a tick-off checklist on their phone, with the amounts for their own calories.
+FitMe subscribers get this list every Saturday as a tick-off checklist on their phone, with the amounts for their own calories.
 
 ### Meal prep for weight loss
 
@@ -768,7 +768,7 @@ With the cook-once, eat-twice pattern, about four cooking sessions cover the wee
 
 ### Low calorie snacks that keep you going
 
-Snacks were my weak spot until I changed what I picked. These are the snacks in the Fitmeplan, each with protein to hold you until dinner:
+Snacks were my weak spot until I changed what I picked. These are the snacks in the FitMe plan, each with protein to hold you until dinner:
 
 | Snack | kcal (1 portion) | Protein |
 | --- | --- | --- |
@@ -789,13 +789,13 @@ At the start, I avoided eating out. Once I'd weighed my food for a few weeks and
 
 ### How to adjust the plan to your calories
 
-1,600 calories is a sample. Your number depends on your age, height, weight, activity and goal. The [calorie deficit guide](/guides/calorie-deficit/) explains how that works. Fitmeplan works it out in about a minute and scales every portion, keeping protein high as calories go down.
+1,600 calories is a sample. Your number depends on your age, height, weight, activity and goal. The [calorie deficit guide](/guides/calorie-deficit/) explains how that works. FitMe works it out in about a minute and scales every portion, keeping protein high as calories go down.
 
 ### Questions people ask
 
 **Is 1,600 calories a day enough?** For many people it's a reasonable deficit, but not for everyone. Taller, heavier or more active people usually need more. Use your own number rather than a sample.
 
-**Can I swap meals around?** Yes. Swap any lunch for any dinner, or repeat a breakfast. Fitmeplan subscribers can also swap a day's menu straight from the daily email.
+**Can I swap meals around?** Yes. Swap any lunch for any dinner, or repeat a breakfast. FitMe subscribers can also swap a day's menu straight from the daily email.
 
 **Is there a vegetarian version?** Yes. Every main in the plan has a vegetarian version, and you can pick your protein sources when you sign up.
 
@@ -805,11 +805,11 @@ At the start, I avoided eating out. Once I'd weighed my food for a few weeks and
     },
     pt: {
       slug: 'plano-alimentar-para-emagrecer',
-      title: 'Plano de dieta semanal para emagrecer grátis: 7 dias | Fitmeplan',
+      title: 'Plano de dieta semanal para emagrecer grátis: 7 dias | FitMe',
       description: 'Plano de dieta para emagrecer semanal e grátis: 7 dias de refeições ricas em proteína (1600 kcal), com lista de compras. O plano alimentar que me fez perder 12 kg.',
       h1: 'Plano de dieta semanal para emagrecer (grátis)',
       faqHeading: 'Perguntas frequentes', sourcesLabel: 'Fontes',
-      body: `Este é um plano de dieta para emagrecer semanal e grátis, com cerca de 1600 calorias e 110 a 135 g de proteína por dia. É o mesmo plano alimentar que um subscritor do Fitmeplan recebe, com a lista de compras e as dicas que resultaram comigo quando perdi 12 kg. Se só experimentares duas receitas, começa pelas minhas preferidas: as [panquecas proteicas de banana](/pt/receitas/panquecas-proteicas-de-banana/) e a [aveia de véspera com frutos vermelhos](/pt/receitas/aveia-de-vespera-com-frutos-vermelhos/).
+      body: `Este é um plano de dieta para emagrecer semanal e grátis, com cerca de 1600 calorias e 110 a 135 g de proteína por dia. É o mesmo plano alimentar que um subscritor do FitMe recebe, com a lista de compras e as dicas que resultaram comigo quando perdi 12 kg. Se só experimentares duas receitas, começa pelas minhas preferidas: as [panquecas proteicas de banana](/pt/receitas/panquecas-proteicas-de-banana/) e a [aveia de véspera com frutos vermelhos](/pt/receitas/aveia-de-vespera-com-frutos-vermelhos/).
 
 [[cta:Receber este plano ajustado às minhas calorias]]
 
@@ -847,7 +847,7 @@ A semana inteira dá cerca de 28 produtos, porque as receitas partilham ingredie
 - **Cereais e pão (4):** flocos de aveia, pão integral, massa integral, arroz basmati
 - **Mercearia (6):** grão-de-bico, feijão preto, tomate pelado, cacau em pó, mel, azeite, mais especiarias
 
-Os subscritores do Fitmeplan recebem esta lista todos os sábados, como uma checklist no telemóvel, com as quantidades para as suas calorias.
+Os subscritores do FitMe recebem esta lista todos os sábados, como uma checklist no telemóvel, com as quantidades para as suas calorias.
 
 ### Preparar as refeições da semana (meal prep)
 
@@ -855,7 +855,7 @@ Com o padrão de cozinhar uma vez e comer duas, cerca de quatro sessões na cozi
 
 ### Lanches saudáveis e com poucas calorias
 
-Os lanches eram o meu ponto fraco até mudar o que escolhia. Estes são os lanches do Fitmeplan, todos com proteína para aguentares até ao jantar:
+Os lanches eram o meu ponto fraco até mudar o que escolhia. Estes são os lanches do plano FitMe, todos com proteína para aguentares até ao jantar:
 
 | Lanche | kcal (1 dose) | Proteína |
 | --- | --- | --- |
@@ -876,13 +876,13 @@ No início, evitei comer fora. Depois de pesar a comida durante algumas semanas 
 
 ### Como ajustar o plano às tuas calorias
 
-As 1600 calorias são um exemplo. O teu número depende da idade, altura, peso, atividade e objetivo. O [guia do défice calórico](/pt/guias/defice-calorico/) explica como funciona. O Fitmeplan faz a conta em cerca de um minuto e ajusta todas as doses, mantendo a proteína alta quando as calorias descem.
+As 1600 calorias são um exemplo. O teu número depende da idade, altura, peso, atividade e objetivo. O [guia do défice calórico](/pt/guias/defice-calorico/) explica como funciona. O FitMe faz a conta em cerca de um minuto e ajusta todas as doses, mantendo a proteína alta quando as calorias descem.
 
 ### Perguntas frequentes
 
 **1600 calorias por dia chegam?** Para muitas pessoas é um défice razoável, mas não para toda a gente. Quem é mais alto, mais pesado ou mais ativo costuma precisar de mais. Usa o teu número e não um exemplo.
 
-**Posso trocar as refeições?** Sim. Troca qualquer almoço por qualquer jantar, ou repete um pequeno-almoço. Os subscritores do Fitmeplan também podem trocar o menu do dia diretamente no email.
+**Posso trocar as refeições?** Sim. Troca qualquer almoço por qualquer jantar, ou repete um pequeno-almoço. Os subscritores do FitMe também podem trocar o menu do dia diretamente no email.
 
 **Há versão vegetariana?** Há. Todos os pratos principais do plano têm versão vegetariana, e escolhes as tuas fontes de proteína quando te inscreves.
 
@@ -892,11 +892,11 @@ As 1600 calorias são um exemplo. O teu número depende da idade, altura, peso, 
     },
     br: {
       slug: 'cardapio-para-emagrecer', updated: '2026-12-22',
-      title: 'Cardápio semanal para emagrecer grátis, simples e barato | Fitmeplan',
+      title: 'Cardápio semanal para emagrecer grátis, simples e barato | FitMe',
       description: 'Cardápio semanal para emagrecer grátis: 7 dias simples e baratos, ricos em proteína (1.600 kcal), com lista de compras e marmitas. O cardápio que me fez perder 12 kg.',
       h1: 'Cardápio semanal para emagrecer (grátis)',
       faqHeading: 'Perguntas frequentes', sourcesLabel: 'Fontes',
-      body: `Este é um cardápio semanal para emagrecer, grátis, com cerca de 1.600 calorias e 110 a 135 g de proteína por dia. É a mesma semana que um assinante do Fitmeplan recebe, com a lista de compras e as dicas que funcionaram comigo quando perdi 12 kg. Se for testar só duas receitas, comece pelas minhas favoritas: a [panqueca de banana proteica](/br/receitas/panqueca-de-banana-proteica/) e o [overnight oats proteico](/br/receitas/overnight-oats-proteico/).
+      body: `Este é um cardápio semanal para emagrecer, grátis, com cerca de 1.600 calorias e 110 a 135 g de proteína por dia. É a mesma semana que um assinante do FitMe recebe, com a lista de compras e as dicas que funcionaram comigo quando perdi 12 kg. Se for testar só duas receitas, comece pelas minhas favoritas: a [panqueca de banana proteica](/br/receitas/panqueca-de-banana-proteica/) e o [overnight oats proteico](/br/receitas/overnight-oats-proteico/).
 
 [[cta:Receber estas receitas nas minhas calorias]]
 
@@ -944,7 +944,7 @@ A semana inteira dá cerca de 28 itens, porque as receitas compartilham ingredie
 - **Grãos e pães (4):** aveia em flocos, pão integral, macarrão integral, arroz
 - **Mercearia (6):** grão-de-bico, feijão preto, tomate pelado, cacau em pó, mel, azeite, mais temperos
 
-Os assinantes do Fitmeplan recebem essa lista todo sábado, como checklist no celular, com as quantidades para as suas calorias.
+Os assinantes do FitMe recebem essa lista todo sábado, como checklist no celular, com as quantidades para as suas calorias.
 
 ### Marmitas para emagrecer: como preparar a semana
 
@@ -952,7 +952,7 @@ Com o padrão de cozinhar uma vez e comer duas, cerca de quatro idas para a cozi
 
 ### Lanches saudáveis e com poucas calorias
 
-Os lanches eram o meu ponto fraco até eu mudar o que escolhia. Estes são os lanches do cardápio Fitmeplan, todos com proteína para você aguentar até o jantar:
+Os lanches eram o meu ponto fraco até eu mudar o que escolhia. Estes são os lanches do cardápio FitMe, todos com proteína para você aguentar até o jantar:
 
 | Lanche | kcal (1 porção) | Proteína |
 | --- | --- | --- |
@@ -973,13 +973,13 @@ No começo, evitei comer fora. Depois de pesar a comida por algumas semanas e en
 
 ### Como ajustar o cardápio às suas calorias
 
-As 1.600 calorias são um exemplo. O seu número depende de idade, altura, peso, atividade e objetivo. O [guia do déficit calórico](/br/guias/deficit-calorico/) explica como funciona. O Fitmeplan faz a conta em cerca de um minuto e ajusta todas as porções, mantendo a proteína alta quando as calorias diminuem.
+As 1.600 calorias são um exemplo. O seu número depende de idade, altura, peso, atividade e objetivo. O [guia do déficit calórico](/br/guias/deficit-calorico/) explica como funciona. O FitMe faz a conta em cerca de um minuto e ajusta todas as porções, mantendo a proteína alta quando as calorias diminuem.
 
 ### Perguntas frequentes
 
 **1.600 calorias por dia é suficiente?** Para muita gente é um déficit razoável, mas não para todo mundo. Quem é mais alto, mais pesado ou mais ativo costuma precisar de mais. Use o seu número, não um exemplo.
 
-**Posso trocar as refeições?** Pode. Troque qualquer almoço por qualquer jantar, ou repita um café da manhã. Os assinantes do Fitmeplan também podem trocar o cardápio do dia direto no e-mail.
+**Posso trocar as refeições?** Pode. Troque qualquer almoço por qualquer jantar, ou repita um café da manhã. Os assinantes do FitMe também podem trocar o cardápio do dia direto no e-mail.
 
 **Tem versão vegetariana?** Tem. Todos os pratos principais do cardápio têm versão vegetariana, e você escolhe as suas fontes de proteína ao se cadastrar.
 

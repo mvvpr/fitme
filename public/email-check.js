@@ -2,7 +2,7 @@
 // suggest(email) returns a corrected address when the one typed looks like a typo, or null when it looks fine.
 // It only suggests: the visitor can always keep what they typed.
 (function () {
-  // Providers most Fitmeplan visitors use (UK, Portugal, Brazil). Exact matches are never flagged.
+  // Providers most FitMe visitors use (UK, Portugal, Brazil). Exact matches are never flagged.
   var DOMAINS = [
     'gmail.com', 'googlemail.com', 'hotmail.com', 'hotmail.com.br', 'hotmail.co.uk', 'hotmail.pt', 'outlook.com', 'outlook.pt', 'outlook.com.br',
     'live.com', 'live.com.br', 'live.co.uk', 'live.com.pt', 'msn.com', 'yahoo.com', 'yahoo.com.br', 'yahoo.co.uk', 'ymail.com', 'icloud.com', 'me.com', 'mac.com',

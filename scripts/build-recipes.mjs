@@ -39,22 +39,22 @@ const M = ctx.FITME_MEALS;
 
 const L = {
   en: {
-    share: 'Share this recipe', shareNative: 'Share…', copy: 'Copy link', copied: 'Link copied', igCopied: 'Link copied. Paste it in an Instagram story or message.', igOpen: 'Open Instagram', manual: 'Copy this link:', email: 'Email', shareText: (n, k, p) => `${n}: ${k} kcal, ${p} g protein. Free recipe on Fitmeplan`,
+    share: 'Share this recipe', shareNative: 'Share…', copy: 'Copy link', copied: 'Link copied', igCopied: 'Link copied. Paste it in an Instagram story or message.', igOpen: 'Open Instagram', manual: 'Copy this link:', email: 'Email', shareText: (n, k, p) => `${n}: ${k} kcal, ${p} g protein. Free recipe on FitMe`,
     home: 'Home', recipes: 'Recipes', perPortion: 'per portion', kcal: 'kcal', protein: 'protein', carbs: 'carbs', fat: 'fat', time: 'Time',
-    ingredients: 'Ingredients (1 portion)', method: 'Method', tips: 'Tips', fits: 'Where it fits in your day', scale: 'Cooking for more people? Multiply everything. In your Fitmeplan, the amounts are scaled to your own calories.',
-    cta: 'Get my free plan', ctaLead: 'Want a full week of meals like this, sized to your goal? Get your free Fitmeplan and see when you\'ll reach your goal weight.',
+    ingredients: 'Ingredients (1 portion)', method: 'Method', tips: 'Tips', fits: 'Where it fits in your day', scale: 'Cooking for more people? Multiply everything. In your FitMe plan, the amounts are scaled to your own calories.',
+    cta: 'Get my free plan', ctaLead: 'Want a full week of meals like this, sized to your goal? Get your free FitMe plan and see when you\'ll reach your goal weight.',
     more: 'More recipes', privacy: 'Privacy policy', g: 'g', serving: '1 portion', category: { breakfast: 'Breakfast', main: 'Main course', snack: 'Snack' }, imgAlt: (n) => n },
   pt: {
-    share: 'Partilha esta receita', shareNative: 'Partilhar…', copy: 'Copiar link', copied: 'Link copiado', igCopied: 'Link copiado. Cola-o numa story ou mensagem do Instagram.', igOpen: 'Abrir o Instagram', manual: 'Copia este link:', email: 'Email', shareText: (n, k, p) => `${n}: ${k} kcal, ${p} g de proteína. Receita grátis no Fitmeplan`,
+    share: 'Partilha esta receita', shareNative: 'Partilhar…', copy: 'Copiar link', copied: 'Link copiado', igCopied: 'Link copiado. Cola-o numa story ou mensagem do Instagram.', igOpen: 'Abrir o Instagram', manual: 'Copia este link:', email: 'Email', shareText: (n, k, p) => `${n}: ${k} kcal, ${p} g de proteína. Receita grátis no FitMe`,
     home: 'Início', recipes: 'Receitas', perPortion: 'por dose', kcal: 'kcal', protein: 'proteína', carbs: 'hidratos', fat: 'gordura', time: 'Tempo',
-    ingredients: 'Ingredientes (1 dose)', method: 'Preparação', tips: 'Dicas', fits: 'Como encaixa no teu dia', scale: 'Vais cozinhar para mais pessoas? Multiplica tudo. No teu Fitmeplan, as quantidades são ajustadas às tuas calorias.',
-    cta: 'Quero o meu plano grátis', ctaLead: 'Queres uma semana inteira de refeições assim, ajustada ao teu objetivo? Faz o teu plano grátis no Fitmeplan e vê quando chegas ao teu peso.',
+    ingredients: 'Ingredientes (1 dose)', method: 'Preparação', tips: 'Dicas', fits: 'Como encaixa no teu dia', scale: 'Vais cozinhar para mais pessoas? Multiplica tudo. No teu plano FitMe, as quantidades são ajustadas às tuas calorias.',
+    cta: 'Quero o meu plano grátis', ctaLead: 'Queres uma semana inteira de refeições assim, ajustada ao teu objetivo? Faz o teu plano grátis no FitMe e vê quando chegas ao teu peso.',
     more: 'Mais receitas', privacy: 'Política de privacidade', g: 'g', serving: '1 dose', category: { breakfast: 'Pequeno-almoço', main: 'Prato principal', snack: 'Lanche' }, imgAlt: (n) => n },
   br: {
-    share: 'Compartilhe esta receita', shareNative: 'Compartilhar…', copy: 'Copiar link', copied: 'Link copiado', igCopied: 'Link copiado. Cole num story ou mensagem do Instagram.', igOpen: 'Abrir o Instagram', manual: 'Copie este link:', email: 'E-mail', shareText: (n, k, p) => `${n}: ${k} kcal, ${p} g de proteína. Receita grátis no Fitmeplan`,
+    share: 'Compartilhe esta receita', shareNative: 'Compartilhar…', copy: 'Copiar link', copied: 'Link copiado', igCopied: 'Link copiado. Cole num story ou mensagem do Instagram.', igOpen: 'Abrir o Instagram', manual: 'Copie este link:', email: 'E-mail', shareText: (n, k, p) => `${n}: ${k} kcal, ${p} g de proteína. Receita grátis no FitMe`,
     home: 'Início', recipes: 'Receitas', perPortion: 'por porção', kcal: 'kcal', protein: 'proteína', carbs: 'carboidratos', fat: 'gordura', time: 'Tempo',
-    ingredients: 'Ingredientes (1 porção)', method: 'Modo de preparo', tips: 'Dicas', fits: 'Como encaixa no seu dia', scale: 'Vai fazer para mais pessoas ou para a semana? É só multiplicar. No seu Fitmeplan, as quantidades já vêm ajustadas às suas calorias.',
-    cta: 'Quero meu plano grátis', ctaLead: 'Quer uma semana inteira de refeições assim, ajustada ao seu objetivo? Monte seu plano grátis no Fitmeplan e veja quando você chega ao seu peso.',
+    ingredients: 'Ingredientes (1 porção)', method: 'Modo de preparo', tips: 'Dicas', fits: 'Como encaixa no seu dia', scale: 'Vai fazer para mais pessoas ou para a semana? É só multiplicar. No seu plano FitMe, as quantidades já vêm ajustadas às suas calorias.',
+    cta: 'Quero meu plano grátis', ctaLead: 'Quer uma semana inteira de refeições assim, ajustada ao seu objetivo? Monte seu plano grátis no FitMe e veja quando você chega ao seu peso.',
     more: 'Mais receitas', privacy: 'Política de privacidade', g: 'g', serving: '1 porção', category: { breakfast: 'Café da manhã', main: 'Prato principal', snack: 'Lanche' }, imgAlt: (n) => n },
 };
 const NAV_CALC = { en: 'Calculator', pt: 'Calculadora', br: 'Calculadora' };
@@ -123,10 +123,10 @@ function page({ lang, title, description, canonical, alternates, ogImage, body, 
 <link rel="canonical" href="${SITE}${canonical}">
 ${alt}
 <meta property="og:type" content="${ogType}">
-<meta property="og:site_name" content="Fitmeplan">
+<meta property="og:site_name" content="FitMe">
 <meta property="og:locale" content="${OG_LOCALE[lang]}">
 <meta property="og:url" content="${SITE}${canonical}">
-<meta property="og:title" content="${esc(title.replace(/ \| Fitmeplan$/, ''))}">
+<meta property="og:title" content="${esc(title.replace(/ \| FitMe$/, ''))}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:image" content="${SITE}${ogImage}">
 <meta name="twitter:card" content="summary_large_image">
@@ -142,7 +142,7 @@ ${alt}
 <body>
 <div class="wrap">
 <header>
-  <a class="brand" href="${HOME[lang]}"><svg class="logo" viewBox="0 0 191 64" role="img" aria-label="Fitmeplan"><use href="/brand/logo.svg#l"/></svg></a>
+  <a class="brand" href="${HOME[lang]}"><svg class="logo" viewBox="0 0 191 64" role="img" aria-label="FitMe plan"><use href="/brand/logo.svg#l"/></svg></a>
   <nav class="site-nav" aria-label="${lang === 'en' ? 'Main menu' : 'Menu principal'}">${[[CALC[lang].path, NAV_CALC[lang]], [HUB[lang].path, L[lang].recipes], [GUIDE_HUB[lang].path, GUIDE_HUB[lang].label]].map(([h, n]) => `<a href="${h}"${canonical === h ? ' aria-current="page"' : canonical.startsWith(h) ? ' aria-current="true"' : ''}>${n}</a>`).join('')}</nav>
 </header>
 ${body}
@@ -241,7 +241,7 @@ ${guideLinks ? `<section class="guides-links"><h2>${READ[lang]}</h2><ul>${guideL
   if (!sx || !sx.cuisine || !sx.cuisine[lang] || !sx[lang]) throw new Error('Missing SCHEMA (cuisine/keywords) for ' + r.img + ' ' + lang);
   const jsonld = [{
     '@context': 'https://schema.org', '@type': 'Recipe', name: d.name, description: c.description,
-    ...(hasPhoto(r.img) ? { image: [`${SITE}/img/meals/${r.img}-1200.webp`] } : {}), author: { '@type': 'Organization', name: 'Fitmeplan', url: SITE },
+    ...(hasPhoto(r.img) ? { image: [`${SITE}/img/meals/${r.img}-1200.webp`] } : {}), author: { '@type': 'Organization', name: 'FitMe', url: SITE },
     inLanguage: HTML_LANG[lang], recipeCategory: t.category[r.course], recipeCuisine: sx.cuisine[lang], keywords: sx[lang], recipeYield: t.serving,
     ...(/[+]/.test(r.own ? r.own.time : source(r.img).rec.time) ? { prepTime: iso(d.time), cookTime: 'PT0M', totalTime: 'PT4H' + parseInt(d.time, 10) + 'M' } : { totalTime: iso(d.time) }),
     recipeIngredient: d.ing, recipeInstructions: d.steps.map((s, i) => ({ '@type': 'HowToStep', name: stepName(s), text: s, url: `${SITE}${url(lang, c.slug)}#step-${i + 1}` })),
@@ -280,9 +280,9 @@ ${start}<div class="cta"><p>${esc(h.cta)}</p><a class="btn" href="${h.ctaHref}">
 
 // ---------- Guides (pillar articles) and About ----------
 const GUIDE_TXT = {
-  en: { home: 'Home', hubH1: 'Weight loss guides', hubTitle: 'Weight loss guides: calorie deficit, protein and meal plans | Fitmeplan', hubDesc: 'Plain guides to losing weight with a calorie deficit: how it works, how fast to go and what to eat. Written from experience, with sources.', hubIntro: 'Guides to losing weight without guessing, written from experience and backed by public health guidance.', more: 'More guides', updated: 'Updated', read: 'Read the guide' },
-  pt: { home: 'Início', hubH1: 'Guias para emagrecer', hubTitle: 'Guias para emagrecer: défice calórico, proteína e planos | Fitmeplan', hubDesc: 'Guias simples para emagrecer com um défice calórico: como funciona, a que ritmo ir e o que comer. Escritos a partir da experiência, com fontes.', hubIntro: 'Guias para emagrecer sem adivinhar, escritos a partir da experiência e apoiados nas recomendações de saúde pública.', more: 'Mais guias', updated: 'Atualizado a', read: 'Ler o guia' },
-  br: { home: 'Início', hubH1: 'Guias para emagrecer', hubTitle: 'Guias para emagrecer: déficit calórico, proteína e cardápios | Fitmeplan', hubDesc: 'Guias simples para emagrecer com déficit calórico: como funciona, em que ritmo ir e o que comer. Escritos a partir da experiência, com fontes.', hubIntro: 'Guias para emagrecer sem chutar, escritos a partir da experiência e apoiados nas recomendações de saúde pública.', more: 'Mais guias', updated: 'Atualizado em', read: 'Ler o guia' },
+  en: { home: 'Home', hubH1: 'Weight loss guides', hubTitle: 'Weight loss guides: calorie deficit, protein and meal plans | FitMe', hubDesc: 'Plain guides to losing weight with a calorie deficit: how it works, how fast to go and what to eat. Written from experience, with sources.', hubIntro: 'Guides to losing weight without guessing, written from experience and backed by public health guidance.', more: 'More guides', updated: 'Updated', read: 'Read the guide' },
+  pt: { home: 'Início', hubH1: 'Guias para emagrecer', hubTitle: 'Guias para emagrecer: défice calórico, proteína e planos | FitMe', hubDesc: 'Guias simples para emagrecer com um défice calórico: como funciona, a que ritmo ir e o que comer. Escritos a partir da experiência, com fontes.', hubIntro: 'Guias para emagrecer sem adivinhar, escritos a partir da experiência e apoiados nas recomendações de saúde pública.', more: 'Mais guias', updated: 'Atualizado a', read: 'Ler o guia' },
+  br: { home: 'Início', hubH1: 'Guias para emagrecer', hubTitle: 'Guias para emagrecer: déficit calórico, proteína e cardápios | FitMe', hubDesc: 'Guias simples para emagrecer com déficit calórico: como funciona, em que ritmo ir e o que comer. Escritos a partir da experiência, com fontes.', hubIntro: 'Guias para emagrecer sem chutar, escritos a partir da experiência e apoiados nas recomendações de saúde pública.', more: 'Mais guias', updated: 'Atualizado em', read: 'Ler o guia' },
 };
 const DATE_FMT = { en: 'en-GB', pt: 'pt-PT', br: 'pt-BR' };
 const fmtDate = (d, lang) => new Date(d + 'T12:00:00Z').toLocaleDateString(DATE_FMT[lang], { day: 'numeric', month: 'long', year: 'numeric' });
@@ -336,7 +336,7 @@ function guidePage(g, lang) {
 ${crumbs}
 <article class="guide">
 <h1>${esc(c.h1)}</h1>
-<p class="note">${t.updated} <time datetime="${c.updated || g.updated}">${fmtDate(c.updated || g.updated, lang)}</time> · <a href="${ABOUT[lang].path}">Fitmeplan</a></p>
+<p class="note">${t.updated} <time datetime="${c.updated || g.updated}">${fmtDate(c.updated || g.updated, lang)}</time> · <a href="${ABOUT[lang].path}">FitMe</a></p>
 ${html}
 ${sources}
 </article>
@@ -346,7 +346,7 @@ ${related}
   const jsonld = [{
     '@context': 'https://schema.org', '@type': 'Article', headline: c.h1, description: c.description, inLanguage: HTML_LANG[lang],
     datePublished: g.published, dateModified: c.updated || g.updated, mainEntityOfPage: link, image: [`${SITE}/img/og/fitmeplan-${lang}.jpg`],
-    author: { '@type': 'Organization', name: 'Fitmeplan', url: SITE + ABOUT[lang].path }, publisher: { '@type': 'Organization', name: 'Fitmeplan', url: SITE, logo: { '@type': 'ImageObject', url: `${SITE}/brand/fitme-icon-512.png` } },
+    author: { '@type': 'Organization', name: 'FitMe', url: SITE + ABOUT[lang].path }, publisher: { '@type': 'Organization', name: 'FitMe', url: SITE, logo: { '@type': 'ImageObject', url: `${SITE}/brand/fitme-icon-512.png` } },
   }, {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: t.home, item: SITE + HOME[lang] },
@@ -383,7 +383,7 @@ ${html}
 </article>
 </main>`;
   const jsonld = { '@context': 'https://schema.org', '@type': 'AboutPage', name: a.h1, inLanguage: HTML_LANG[lang], url: SITE + a.path,
-    about: { '@type': 'Organization', name: 'Fitmeplan', url: SITE, logo: `${SITE}/brand/fitme-icon-512.png` } };
+    about: { '@type': 'Organization', name: 'FitMe', url: SITE, logo: `${SITE}/brand/fitme-icon-512.png` } };
   return page({ lang, title: a.title, description: a.description, canonical: a.path, alternates, ogImage: `/img/og/fitmeplan-${lang}.jpg`, body, jsonld });
 }
 
@@ -398,10 +398,10 @@ function calcPage(lang) {
 <meta name="description" content="${esc(c.description)}">
 <link rel="canonical" href="${SITE}${c.path}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Fitmeplan">
+<meta property="og:site_name" content="FitMe">
 <meta property="og:locale" content="${OG_LOCALE[lang]}">
 <meta property="og:url" content="${SITE}${c.path}">
-<meta property="og:title" content="${esc(c.title.replace(/ \| Fitmeplan$/, ''))}">
+<meta property="og:title" content="${esc(c.title.replace(/ \| FitMe$/, ''))}">
 <meta property="og:description" content="${esc(c.share)}">
 <meta property="og:image" content="${SITE}/img/og/fitmeplan-${lang}.jpg">
 <meta property="og:image:width" content="1200">

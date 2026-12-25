@@ -97,7 +97,7 @@ export function renderPlanUpdatedEmail(siteUrl: string, st: { intake: number; pr
   return { subject: t.subject, html: shell(inner, T[lang].confirmFooter, lang, t.lead(k, p)), text: `${t.title}\n\n${t.lead(k, p)}\n\n${t.notYouText}: ${login}` };
 }
 
-export const INTEREST_TEXT = "Tick if you're interested and Fitmeplan may email you about it. You can untick at any time.";
+export const INTEREST_TEXT = "Tick if you're interested and FitMe may email you about it. You can untick at any time.";
 
 // Clean the profile sent from the account page. Returns { profile } or { error } naming the bad field.
 export function cleanProfile(v: any, prev: Profile | null | undefined): { profile?: Profile; error?: string } {

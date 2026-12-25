@@ -1,4 +1,4 @@
-/* Fitmeplan measurement: Meta Pixel + Pinterest tag (browser), their Conversions APIs (server) and Google Tag Manager, gated on cookie consent.
+/* FitMe measurement: Meta Pixel + Pinterest tag (browser), their Conversions APIs (server) and Google Tag Manager, gated on cookie consent.
    Nothing from Meta, Pinterest or Google loads, and no _fbp/_fbc/_epik/_ga cookies are set, until the visitor accepts.
    Pinterest gets PageView (pagevisit), ViewContent (viewcategory) and Lead (lead) with the same event_id as Meta; the server adds signup.
    Tracked events are also pushed to the GTM dataLayer (event = the same name: PageView, ViewContent, Step1_About, ..., Lead),
@@ -36,15 +36,15 @@
   var KEY = 'fitme-consent-v3';
   var TXT = {
     en: {
-      text: 'We use cookies to measure our ads and improve Fitmeplan. They only load if you accept.',
+      text: 'We use cookies to measure our ads and improve FitMe. They only load if you accept.',
       accept: 'Accept', decline: 'Decline', settings: 'Cookie settings', label: 'Cookie consent', privacy: 'Privacy policy'
     },
     pt: {
-      text: 'Usamos cookies para medir os nossos anúncios e melhorar o Fitmeplan. Só são carregados se aceitares.',
+      text: 'Usamos cookies para medir os nossos anúncios e melhorar o FitMe. Só são carregados se aceitares.',
       accept: 'Aceitar', decline: 'Recusar', settings: 'Definições de cookies', label: 'Consentimento de cookies', privacy: 'Política de privacidade'
     },
     br: {
-      text: 'Usamos cookies para medir nossos anúncios e melhorar o Fitmeplan. Eles só são carregados se você aceitar.',
+      text: 'Usamos cookies para medir nossos anúncios e melhorar o FitMe. Eles só são carregados se você aceitar.',
       accept: 'Aceitar', decline: 'Recusar', settings: 'Configurações de cookies', label: 'Consentimento de cookies', privacy: 'Política de privacidade'
     }
   };

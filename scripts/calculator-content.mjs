@@ -13,12 +13,12 @@ const SRC = {
 export const CALC = {
   en: {
     path: '/calorie-deficit-calculator/',
-    title: 'Calorie deficit calculator: daily calories, protein and your goal date | Fitmeplan',
+    title: 'Calorie deficit calculator: daily calories, protein and your goal date | FitMe',
     description: 'Free calorie deficit calculator. See your daily calories and protein, the date you’ll reach your goal weight, and get 7 days of high-protein meals at that number.',
     share: 'Your daily calories, protein and goal date, plus 7 days of meals at that number. Free, about 1 minute.',
     h1: 'Calorie deficit calculator',
     lede: 'Your daily calories and protein, the date you’ll reach your goal weight, and 7 days of meals at that number.',
-    appName: 'Fitmeplan calorie deficit calculator',
+    appName: 'FitMe calorie deficit calculator',
     body: `<h2>How the calculator works</h2>
 <ol>
 <li><b>Basal calories.</b> What your body burns at complete rest, worked out from your sex, age, height and weight with the <a href="${SRC.mifflin}" rel="noopener">Mifflin-St Jeor equation</a>.</li>
@@ -32,14 +32,14 @@ export const CALC = {
 <li><b>A week of meals at your number,</b> with recipes and a shopping list, and a daily meal-plan email if you want one.</li>
 </ul>
 <h2>A real example</h2>
-<p>I built Fitmeplan after losing 12 kg, from 94 to 82 kg in about three months. I thought calories mattered less because I trained, until I realised I sat at a desk eight hours a day. Eating to a number, weighing my food for a few weeks and walking 10,000 steps a day is what moved the scale. My trousers fitted better after two weeks, and by week four the change was clear.</p>
-<p>That was about 1 kg a week, the top of the 0.5 to 1 kg a week the <a href="${SRC.nhs}" rel="noopener">NHS suggests</a>. Fitmeplan’s recommended pace is a little gentler, because a pace you can keep beats a fast one you drop.</p>`,
+<p>I built FitMe after losing 12 kg, from 94 to 82 kg in about three months. I thought calories mattered less because I trained, until I realised I sat at a desk eight hours a day. Eating to a number, weighing my food for a few weeks and walking 10,000 steps a day is what moved the scale. My trousers fitted better after two weeks, and by week four the change was clear.</p>
+<p>That was about 1 kg a week, the top of the 0.5 to 1 kg a week the <a href="${SRC.nhs}" rel="noopener">NHS suggests</a>. FitMe’s recommended pace is a little gentler, because a pace you can keep beats a fast one you drop.</p>`,
     faqHeading: 'Questions people ask',
     faq: [
-      ['How big should my calorie deficit be?', 'Big enough to lose about 0.5 to 1 kg a week, as the NHS and NICE suggest. Fitmeplan recommends a pace for your weight and age, which for many people means eating about 400 to 750 kcal a day less than maintenance. You can pick slower or faster.'],
+      ['How big should my calorie deficit be?', 'Big enough to lose about 0.5 to 1 kg a week, as the NHS and NICE suggest. FitMe recommends a pace for your weight and age, which for many people means eating about 400 to 750 kcal a day less than maintenance. You can pick slower or faster.'],
       ['How accurate is a calorie deficit calculator?', 'Every formula is an estimate: two people of the same size can burn a few hundred calories a day more or less. Follow your number for 3 to 4 weeks and judge the average change, not a single weigh-in. If nothing has moved, recalculate with a lower activity level.'],
       ['How long will it take to lose 10 kg?', 'At 0.5 kg a week, about 20 weeks. At 1 kg a week, about 10. Weight loss slows a little as you get lighter, so the calculator gives you your own date.'],
-      ['What is the lowest number of calories I should eat?', 'Fitmeplan never sets your daily calories below 1,200 for women or 1,500 for men. Below that it gets hard to eat enough protein and nutrients, and hard to keep going.'],
+      ['What is the lowest number of calories I should eat?', 'FitMe never sets your daily calories below 1,200 for women or 1,500 for men. Below that it gets hard to eat enough protein and nutrients, and hard to keep going.'],
       ['Do I need to count calories forever?', 'No. I weighed my food for a few weeks, until I knew what my portions looked like. After that, a plan of meals I repeat did most of the work.'],
     ],
     sourcesLabel: 'Sources',
@@ -47,12 +47,12 @@ export const CALC = {
   },
   pt: {
     path: '/pt/calculadora-defice-calorico/',
-    title: 'Calculadora de défice calórico: calorias, proteína e a data do teu objetivo | Fitmeplan',
+    title: 'Calculadora de défice calórico: calorias, proteína e a data do teu objetivo | FitMe',
     description: 'Calculadora de défice calórico grátis. Vê as tuas calorias e proteína diárias, a data em que chegas ao teu peso objetivo e recebe 7 dias de refeições ricas em proteína.',
     share: 'As tuas calorias, proteína e a data do teu objetivo, com 7 dias de refeições nesse número. Grátis, em cerca de 1 minuto.',
     h1: 'Calculadora de défice calórico',
     lede: 'As tuas calorias e proteína diárias, a data em que chegas ao teu peso e 7 dias de refeições nesse número.',
-    appName: 'Calculadora de défice calórico Fitmeplan',
+    appName: 'Calculadora de défice calórico FitMe',
     body: `<h2>Como funciona a calculadora</h2>
 <ol>
 <li><b>Calorias basais.</b> O que o teu corpo gasta em repouso total, calculado a partir do sexo, idade, altura e peso com a <a href="${SRC.mifflin}" rel="noopener">equação de Mifflin-St Jeor</a>.</li>
@@ -66,14 +66,14 @@ export const CALC = {
 <li><b>Uma semana de refeições no teu número,</b> com receitas e lista de compras, e um email diário com o plano, se quiseres.</li>
 </ul>
 <h2>Um exemplo real</h2>
-<p>Criei o Fitmeplan depois de perder 12 kg, dos 94 para os 82 kg, em cerca de três meses. Achava que as calorias importavam menos porque treinava, até perceber que passava oito horas por dia sentado a uma secretária. O que fez a balança mexer foi comer até um número, pesar a comida durante algumas semanas e andar 10 000 passos por dia. Ao fim de duas semanas as calças já assentavam melhor, e à quarta semana a diferença era clara.</p>
-<p>Foi cerca de 1 kg por semana, o máximo dos 0,5 a 1 kg por semana que o <a href="${SRC.nhs}" rel="noopener">serviço de saúde britânico (NHS)</a> sugere. O ritmo recomendado do Fitmeplan é um pouco mais suave, porque um ritmo que consegues manter vale mais do que um rápido que abandonas.</p>`,
+<p>Criei o FitMe depois de perder 12 kg, dos 94 para os 82 kg, em cerca de três meses. Achava que as calorias importavam menos porque treinava, até perceber que passava oito horas por dia sentado a uma secretária. O que fez a balança mexer foi comer até um número, pesar a comida durante algumas semanas e andar 10 000 passos por dia. Ao fim de duas semanas as calças já assentavam melhor, e à quarta semana a diferença era clara.</p>
+<p>Foi cerca de 1 kg por semana, o máximo dos 0,5 a 1 kg por semana que o <a href="${SRC.nhs}" rel="noopener">serviço de saúde britânico (NHS)</a> sugere. O ritmo recomendado do FitMe é um pouco mais suave, porque um ritmo que consegues manter vale mais do que um rápido que abandonas.</p>`,
     faqHeading: 'Perguntas frequentes',
     faq: [
-      ['Qual deve ser o tamanho do meu défice calórico?', 'O suficiente para perderes cerca de 0,5 a 1 kg por semana, como sugerem o NHS e o NICE. O Fitmeplan recomenda um ritmo para o teu peso e idade, o que para muitas pessoas significa comer cerca de 400 a 750 kcal por dia abaixo da manutenção. Podes escolher um ritmo mais lento ou mais rápido.'],
+      ['Qual deve ser o tamanho do meu défice calórico?', 'O suficiente para perderes cerca de 0,5 a 1 kg por semana, como sugerem o NHS e o NICE. O FitMe recomenda um ritmo para o teu peso e idade, o que para muitas pessoas significa comer cerca de 400 a 750 kcal por dia abaixo da manutenção. Podes escolher um ritmo mais lento ou mais rápido.'],
       ['Uma calculadora de défice calórico é precisa?', 'Qualquer fórmula é uma estimativa: duas pessoas do mesmo tamanho podem gastar umas centenas de calorias a mais ou a menos por dia. Segue o teu número durante 3 a 4 semanas e avalia a média, não uma única pesagem. Se nada mudar, recalcula com um nível de atividade mais baixo.'],
       ['Quanto tempo demoro a perder 10 kg?', 'A 0,5 kg por semana, cerca de 20 semanas. A 1 kg por semana, cerca de 10. A perda abranda um pouco à medida que ficas mais leve, por isso a calculadora dá-te a tua própria data.'],
-      ['Qual é o mínimo de calorias que devo comer?', 'O Fitmeplan nunca põe as tuas calorias diárias abaixo de 1200 para mulheres ou 1500 para homens. Abaixo disso é difícil comer proteína e nutrientes suficientes, e difícil aguentar.'],
+      ['Qual é o mínimo de calorias que devo comer?', 'O FitMe nunca põe as tuas calorias diárias abaixo de 1200 para mulheres ou 1500 para homens. Abaixo disso é difícil comer proteína e nutrientes suficientes, e difícil aguentar.'],
       ['Tenho de contar calorias para sempre?', 'Não. Pesei a comida durante algumas semanas, até saber como eram as minhas doses. Depois disso, um plano de refeições que repito fez quase todo o trabalho.'],
     ],
     sourcesLabel: 'Fontes',
@@ -81,12 +81,12 @@ export const CALC = {
   },
   br: {
     path: '/br/calculadora-deficit-calorico/',
-    title: 'Calculadora de déficit calórico: calorias, proteína e a data da sua meta | Fitmeplan',
+    title: 'Calculadora de déficit calórico: calorias, proteína e a data da sua meta | FitMe',
     description: 'Calculadora de déficit calórico grátis. Veja suas calorias e proteína por dia, a data em que você chega ao seu peso e receba receitas para 7 dias, ricas em proteína.',
     share: 'Suas calorias, proteína e a data da sua meta, com receitas para 7 dias na sua medida. Grátis, em cerca de 1 minuto.',
     h1: 'Calculadora de déficit calórico',
     lede: 'Suas calorias e proteína por dia, a data em que você chega ao seu peso e receitas para 7 dias na sua medida.',
-    appName: 'Calculadora de déficit calórico Fitmeplan',
+    appName: 'Calculadora de déficit calórico FitMe',
     body: `<h2>Como a calculadora funciona</h2>
 <ol>
 <li><b>Calorias basais.</b> O que o seu corpo gasta em repouso total, calculado a partir de sexo, idade, altura e peso com a <a href="${SRC.mifflin}" rel="noopener">equação de Mifflin-St Jeor</a>.</li>
@@ -100,14 +100,14 @@ export const CALC = {
 <li><b>Receitas para 7 dias na sua medida,</b> com lista de compras, e um e-mail diário com as receitas do dia, se você quiser.</li>
 </ul>
 <h2>Um exemplo real</h2>
-<p>Criei o Fitmeplan depois de perder 12 kg, de 94 para 82 kg, em cerca de três meses. Eu achava que caloria importava menos porque treinava, até perceber que passava oito horas por dia sentado na frente do computador. O que fez a balança mexer foi comer dentro de um número, pesar a comida por algumas semanas e andar 10 mil passos por dia. Em duas semanas a calça já servia melhor, e na quarta semana a diferença era clara.</p>
-<p>Foi cerca de 1 kg por semana, o máximo do 0,5 a 1 kg por semana que o <a href="${SRC.nhs}" rel="noopener">serviço de saúde britânico (NHS)</a> sugere. O ritmo recomendado do Fitmeplan é um pouco mais leve, porque um ritmo que você consegue manter vale mais do que um rápido que você abandona.</p>`,
+<p>Criei o FitMe depois de perder 12 kg, de 94 para 82 kg, em cerca de três meses. Eu achava que caloria importava menos porque treinava, até perceber que passava oito horas por dia sentado na frente do computador. O que fez a balança mexer foi comer dentro de um número, pesar a comida por algumas semanas e andar 10 mil passos por dia. Em duas semanas a calça já servia melhor, e na quarta semana a diferença era clara.</p>
+<p>Foi cerca de 1 kg por semana, o máximo do 0,5 a 1 kg por semana que o <a href="${SRC.nhs}" rel="noopener">serviço de saúde britânico (NHS)</a> sugere. O ritmo recomendado do FitMe é um pouco mais leve, porque um ritmo que você consegue manter vale mais do que um rápido que você abandona.</p>`,
     faqHeading: 'Perguntas frequentes',
     faq: [
-      ['De quanto deve ser o meu déficit calórico?', 'O suficiente para perder cerca de 0,5 a 1 kg por semana, como sugerem o NHS e o NICE. O Fitmeplan recomenda um ritmo para o seu peso e a sua idade, o que para muita gente significa comer cerca de 400 a 750 kcal por dia a menos do que a manutenção. Dá para escolher um ritmo mais lento ou mais rápido.'],
+      ['De quanto deve ser o meu déficit calórico?', 'O suficiente para perder cerca de 0,5 a 1 kg por semana, como sugerem o NHS e o NICE. O FitMe recomenda um ritmo para o seu peso e a sua idade, o que para muita gente significa comer cerca de 400 a 750 kcal por dia a menos do que a manutenção. Dá para escolher um ritmo mais lento ou mais rápido.'],
       ['Calculadora de déficit calórico é precisa?', 'Toda fórmula é uma estimativa: duas pessoas do mesmo tamanho podem gastar algumas centenas de calorias a mais ou a menos por dia. Siga o seu número por 3 a 4 semanas e olhe a média, não uma pesagem só. Se nada mudou, refaça o cálculo com um nível de atividade menor.'],
       ['Quanto tempo leva para perder 10 kg?', 'A 0,5 kg por semana, cerca de 20 semanas. A 1 kg por semana, cerca de 10. A perda desacelera um pouco conforme você fica mais leve, por isso a calculadora mostra a sua própria data.'],
-      ['Qual é o mínimo de calorias que devo comer?', 'O Fitmeplan nunca coloca as suas calorias do dia abaixo de 1.200 para mulheres ou 1.500 para homens. Abaixo disso fica difícil comer proteína e nutrientes suficientes, e difícil manter.'],
+      ['Qual é o mínimo de calorias que devo comer?', 'O FitMe nunca coloca as suas calorias do dia abaixo de 1.200 para mulheres ou 1.500 para homens. Abaixo disso fica difícil comer proteína e nutrientes suficientes, e difícil manter.'],
       ['Preciso contar calorias para sempre?', 'Não. Eu pesei a comida por algumas semanas, até saber como eram as minhas porções. Depois disso, as receitas que eu repito fizeram quase todo o trabalho.'],
     ],
     sourcesLabel: 'Fontes',

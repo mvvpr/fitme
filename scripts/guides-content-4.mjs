@@ -7,7 +7,7 @@ export const SPRINT_GUIDES_2 = [
     sources: [["Wirunsawanya et al. (2018), Whey protein supplementation improves body composition and cardiovascular risk factors in overweight and obese patients: a systematic review and meta-analysis, Journal of the American College of Nutrition", "https://www.tandfonline.com/doi/full/10.1080/07315724.2017.1344591"], ["Piri Damaghi et al. (2022), Comparison of the effect of soya protein and whey protein on body composition: a meta-analysis of randomised clinical trials, British Journal of Nutrition", "https://pubmed.ncbi.nlm.nih.gov/33971994/"], ["Whey protein and type 2 diabetes risk factors: an umbrella review (2023)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10709019/"], ["Enhanced protein intake on maintaining muscle mass, strength, and physical function in adults with overweight/obesity: a systematic review and meta-analysis (2024), Clinical Nutrition ESPEN", "https://pubmed.ncbi.nlm.nih.gov/39002131/"], ["British Heart Foundation, How much protein do I need?", "https://www.bhf.org.uk/informationsupport/heart-matters-magazine/nutrition/ask-the-expert/how-much-protein"]],
     en: {
       slug: "whey-protein-for-weight-loss",
-      title: "Whey protein for weight loss: do you need it? | Fitmeplan",
+      title: "Whey protein for weight loss: do you need it? | FitMe",
       description: "Whey won't speed up weight loss, but it can make hitting your protein easier. What the research says, how I used it, and when to skip it.",
       h1: "Whey protein for weight loss: do you need it?",
       faqHeading: "Questions people ask", sourcesLabel: "Sources",
@@ -16,7 +16,7 @@ export const SPRINT_GUIDES_2 = [
 ### What whey does and doesn't do
 
 - **It doesn't speed up fat loss on its own.** The research is mixed. A [2018 meta-analysis](https://www.tandfonline.com/doi/full/10.1080/07315724.2017.1344591) found whey seemed to improve body weight and fat mass in people who are overweight, but a [2022 meta-analysis](https://pubmed.ncbi.nlm.nih.gov/33971994/) found no significant change in body weight or fat mass, and a [2023 umbrella review](https://pmc.ncbi.nlm.nih.gov/articles/PMC10709019/) of 13 reviews found whey didn't change body weight or waist size.
-- **It helps you reach your protein target.** A 30 g scoop has about 24 g of protein for 120 kcal (Fitmeplan ingredient data, typical labels). That's hard to beat for the calories.
+- **It helps you reach your protein target.** A 30 g scoop has about 24 g of protein for 120 kcal (FitMe ingredient data, typical labels). That's hard to beat for the calories.
 - **Protein protects muscle in a deficit.** A [2024 meta-analysis](https://pubmed.ncbi.nlm.nih.gov/39002131/) found that eating more protein while losing weight helped prevent muscle loss in adults with overweight or obesity.
 
 So whey is a tool for protein, not for weight loss. If your meals already get you there, you can skip it.
@@ -36,15 +36,15 @@ The best whey is the one you'll actually drink every day. If you dread it, you'l
 
 When you compare tubs, look at the protein per 30 g scoop, the calories, the ingredient list (shorter is better) and the price per scoop, not per tub.
 
-### Do Fitmeplan recipes need whey?
+### Do FitMe recipes need whey?
 
-No. Every recipe in the Fitmeplan hits its protein with everyday foods: the [protein porridge](/recipes/high-protein-porridge/) gets 24 g from milk and Greek yogurt, and the [overnight oats](/recipes/high-protein-overnight-oats/) get 27 g, both without whey.
+No. Every recipe in the FitMe plan hits its protein with everyday foods: the [protein porridge](/recipes/high-protein-porridge/) gets 24 g from milk and Greek yogurt, and the [overnight oats](/recipes/high-protein-overnight-oats/) get 27 g, both without whey.
 
 If you do use whey, it's an easy add-on: stir a scoop into the porridge, the overnight oats or a Greek yogurt snack, and count the extra 120 kcal.
 
 ### How much protein do you need?
 
-The [British Heart Foundation](https://www.bhf.org.uk/informationsupport/heart-matters-magazine/nutrition/ask-the-expert/how-much-protein) gives 0.75 g per kg of body weight a day for healthy adults, and notes that protein shakes can be useful for some people, especially after exercise, but shouldn't replace healthy eating. When you're losing weight, more protein helps you stay full and keep muscle: Fitmeplan works out your target at 1.5 g per kg of your goal weight. Your plan shows your number.
+The [British Heart Foundation](https://www.bhf.org.uk/informationsupport/heart-matters-magazine/nutrition/ask-the-expert/how-much-protein) gives 0.75 g per kg of body weight a day for healthy adults, and notes that protein shakes can be useful for some people, especially after exercise, but shouldn't replace healthy eating. When you're losing weight, more protein helps you stay full and keep muscle: FitMe works out your target at 1.5 g per kg of your goal weight. Your plan shows your number.
 
 If you have kidney disease or another health condition, check with your doctor before adding protein supplements.
 
@@ -66,7 +66,7 @@ For protein from everyday food, see the [high protein low calorie foods list](/g
     },
     pt: {
       slug: "whey-para-emagrecer",
-      title: "Whey para emagrecer: precisas mesmo? | Fitmeplan",
+      title: "Whey para emagrecer: precisas mesmo? | FitMe",
       description: "O whey não acelera a perda de peso, mas facilita chegar à proteína do dia. O que diz a ciência, como eu o usava e quando podes dispensá-lo.",
       h1: "Whey para emagrecer: precisas mesmo?",
       faqHeading: "Perguntas frequentes", sourcesLabel: "Fontes",
@@ -75,7 +75,7 @@ For protein from everyday food, see the [high protein low calorie foods list](/g
 ### O que o whey faz e o que não faz
 
 - **Sozinho, não acelera a perda de gordura.** A investigação não é unânime. Uma [meta-análise de 2018](https://www.tandfonline.com/doi/full/10.1080/07315724.2017.1344591) concluiu que o whey parecia melhorar o peso e a massa gorda em pessoas com excesso de peso, mas uma [meta-análise de 2022](https://pubmed.ncbi.nlm.nih.gov/33971994/) não encontrou alterações significativas no peso nem na gordura, e uma [revisão de 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10709019/) que juntou 13 revisões concluiu que o whey não mudava o peso nem o perímetro da cintura.
-- **Ajuda-te a chegar à proteína.** Uma dose de 30 g tem cerca de 24 g de proteína para 120 kcal (dados de ingredientes Fitmeplan, rótulos típicos). Difícil de bater para as calorias.
+- **Ajuda-te a chegar à proteína.** Uma dose de 30 g tem cerca de 24 g de proteína para 120 kcal (dados de ingredientes FitMe, rótulos típicos). Difícil de bater para as calorias.
 - **A proteína protege o músculo em défice.** Uma [meta-análise de 2024](https://pubmed.ncbi.nlm.nih.gov/39002131/) concluiu que comer mais proteína durante a perda de peso ajudava a evitar a perda de músculo em adultos com excesso de peso ou obesidade.
 
 Ou seja, o whey é uma ferramenta para a proteína, não para emagrecer. Se as tuas refeições já lá chegam, podes dispensá-lo.
@@ -95,15 +95,15 @@ O melhor whey é aquele que vais mesmo tomar todos os dias. Se te custa beber, v
 
 Quando comparares, olha para a proteína por dose de 30 g, as calorias, a lista de ingredientes (quanto mais curta, melhor) e o preço por dose, não por embalagem.
 
-### As receitas Fitmeplan precisam de whey?
+### As receitas FitMe precisam de whey?
 
-Não. Todas as receitas do Fitmeplan chegam à proteína com alimentos do dia a dia: as [papas de aveia proteicas](/pt/receitas/papas-de-aveia-proteicas/) têm 24 g com leite e iogurte grego e a [aveia de véspera](/pt/receitas/aveia-de-vespera-com-frutos-vermelhos/) tem 27 g, ambas sem whey.
+Não. Todas as receitas do plano FitMe chegam à proteína com alimentos do dia a dia: as [papas de aveia proteicas](/pt/receitas/papas-de-aveia-proteicas/) têm 24 g com leite e iogurte grego e a [aveia de véspera](/pt/receitas/aveia-de-vespera-com-frutos-vermelhos/) tem 27 g, ambas sem whey.
 
 Se usares whey, é um extra fácil: junta uma dose às papas, à aveia de véspera ou a um snack de iogurte grego e conta as 120 kcal a mais.
 
 ### De quanta proteína precisas?
 
-A [British Heart Foundation](https://www.bhf.org.uk/informationsupport/heart-matters-magazine/nutrition/ask-the-expert/how-much-protein) indica 0,75 g por kg de peso por dia para adultos saudáveis, e lembra que os batidos de proteína podem ser úteis para algumas pessoas, sobretudo depois do exercício, mas não devem substituir uma alimentação saudável. Quando estás a emagrecer, mais proteína ajuda-te a ficar saciado e a manter músculo: o Fitmeplan calcula o teu objetivo em 1,5 g por kg do teu peso objetivo. O teu plano mostra o teu número.
+A [British Heart Foundation](https://www.bhf.org.uk/informationsupport/heart-matters-magazine/nutrition/ask-the-expert/how-much-protein) indica 0,75 g por kg de peso por dia para adultos saudáveis, e lembra que os batidos de proteína podem ser úteis para algumas pessoas, sobretudo depois do exercício, mas não devem substituir uma alimentação saudável. Quando estás a emagrecer, mais proteína ajuda-te a ficar saciado e a manter músculo: o FitMe calcula o teu objetivo em 1,5 g por kg do teu peso objetivo. O teu plano mostra o teu número.
 
 Se tens doença renal ou outro problema de saúde, fala com o teu médico antes de juntares suplementos de proteína.
 
@@ -125,7 +125,7 @@ Para proteína a partir de comida do dia a dia, vê a [lista de alimentos ricos 
     },
     br: {
       slug: "whey-protein-para-emagrecer",
-      title: "Whey protein para emagrecer: precisa mesmo? | Fitmeplan",
+      title: "Whey protein para emagrecer: precisa mesmo? | FitMe",
       description: "Whey não acelera o emagrecimento, mas facilita bater a proteína do dia. O que diz a ciência, como eu usava e quando dá para dispensar.",
       h1: "Whey protein para emagrecer: precisa mesmo?",
       faqHeading: "Perguntas frequentes", sourcesLabel: "Fontes",
@@ -134,7 +134,7 @@ Para proteína a partir de comida do dia a dia, vê a [lista de alimentos ricos 
 ### O que o whey faz e o que ele não faz
 
 - **Sozinho, ele não acelera a perda de gordura.** As pesquisas não batem. Uma [meta-análise de 2018](https://www.tandfonline.com/doi/full/10.1080/07315724.2017.1344591) viu que o whey parecia melhorar o peso e a massa gorda em pessoas acima do peso, mas uma [meta-análise de 2022](https://pubmed.ncbi.nlm.nih.gov/33971994/) não encontrou mudança significativa no peso nem na gordura, e uma [revisão de 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10709019/) que reuniu 13 revisões concluiu que o whey não mudava o peso nem a circunferência da cintura.
-- **Ele ajuda a bater a meta de proteína.** Um scoop de 30 g tem cerca de 24 g de proteína para 120 kcal (dados de ingredientes Fitmeplan, rótulos típicos). É difícil achar algo melhor para as calorias.
+- **Ele ajuda a bater a meta de proteína.** Um scoop de 30 g tem cerca de 24 g de proteína para 120 kcal (dados de ingredientes FitMe, rótulos típicos). É difícil achar algo melhor para as calorias.
 - **Proteína protege o músculo no déficit.** Uma [meta-análise de 2024](https://pubmed.ncbi.nlm.nih.gov/39002131/) mostrou que comer mais proteína durante o emagrecimento ajudou a evitar perda de massa muscular em adultos com sobrepeso ou obesidade.
 
 Ou seja: whey é ferramenta para proteína, não para emagrecer. Se suas refeições já chegam lá, pode deixar de lado.
@@ -154,15 +154,15 @@ O melhor whey é o que você vai tomar todo dia de verdade. Se for um sofrimento
 
 Na hora de comparar, olhe a proteína por scoop de 30 g, as calorias, a lista de ingredientes (quanto menor, melhor) e o preço por scoop, não pelo pote.
 
-### As receitas Fitmeplan precisam de whey?
+### As receitas FitMe precisam de whey?
 
-Não. Todas as receitas do cardápio Fitmeplan batem a proteína com comida do dia a dia: o [mingau de aveia proteico](/br/receitas/mingau-de-aveia-proteico/) chega a 24 g com leite e iogurte grego, e o [overnight oats proteico](/br/receitas/overnight-oats-proteico/) a 27 g, os dois sem whey.
+Não. Todas as receitas do cardápio FitMe batem a proteína com comida do dia a dia: o [mingau de aveia proteico](/br/receitas/mingau-de-aveia-proteico/) chega a 24 g com leite e iogurte grego, e o [overnight oats proteico](/br/receitas/overnight-oats-proteico/) a 27 g, os dois sem whey.
 
 Se você usa whey, é um extra fácil: misture um scoop no mingau, no overnight oats ou num lanche com iogurte grego, e conte as 120 kcal a mais.
 
 ### Quanta proteína você precisa?
 
-A [British Heart Foundation](https://www.bhf.org.uk/informationsupport/heart-matters-magazine/nutrition/ask-the-expert/how-much-protein) indica 0,75 g por kg de peso por dia para adultos saudáveis e lembra que shakes de proteína podem ser úteis para algumas pessoas, principalmente depois do exercício, mas não devem substituir uma alimentação saudável. Quando você está emagrecendo, mais proteína ajuda a segurar a fome e a manter os músculos: o Fitmeplan calcula sua meta em 1,5 g por kg do seu peso-alvo. Seu cardápio mostra o seu número.
+A [British Heart Foundation](https://www.bhf.org.uk/informationsupport/heart-matters-magazine/nutrition/ask-the-expert/how-much-protein) indica 0,75 g por kg de peso por dia para adultos saudáveis e lembra que shakes de proteína podem ser úteis para algumas pessoas, principalmente depois do exercício, mas não devem substituir uma alimentação saudável. Quando você está emagrecendo, mais proteína ajuda a segurar a fome e a manter os músculos: o FitMe calcula sua meta em 1,5 g por kg do seu peso-alvo. Seu cardápio mostra o seu número.
 
 Se você tem doença nos rins ou outro problema de saúde, converse com seu médico antes de incluir suplementos de proteína.
 
@@ -189,8 +189,8 @@ Para proteína a partir de comida de verdade, veja a [lista de alimentos ricos e
     sources: [["Rolls, Roe & Meengs (2004), Salad and satiety: energy density and portion size of a first-course salad affect energy intake at lunch, Journal of the American Dietetic Association", "https://pubmed.ncbi.nlm.nih.gov/15389416/"], ["Robinson et al. (2013), Eating attentively: a systematic review and meta-analysis of the effect of food intake memory and awareness on eating, American Journal of Clinical Nutrition", "https://pubmed.ncbi.nlm.nih.gov/23446890/"], ["USDA FoodData Central", "https://fdc.nal.usda.gov/"]],
     en: {
       slug: "healthy-lunches-for-weight-loss",
-      title: "Healthy lunches for weight loss: half salad, all protein | Fitmeplan",
-      description: "How I built lunches that kept me full while losing weight: half the plate salad, a protein in the middle, away from the desk. Plus 7 Fitmeplan lunches with calories.",
+      title: "Healthy lunches for weight loss: half salad, all protein | FitMe",
+      description: "How I built lunches that kept me full while losing weight: half the plate salad, a protein in the middle, away from the desk. Plus 7 FitMe lunches with calories.",
       h1: "Healthy lunches for weight loss: fill half the plate, then add protein",
       faqHeading: "Questions people ask", sourcesLabel: "Sources",
       body: `The easiest healthy lunch for weight loss is half a plate of salad or vegetables, a palm-sized portion of protein and a measured portion of carbs, eaten away from your desk. You don't need a lunch "routine": last night's dinner works, and so does something new, as long as the plate follows that shape.
@@ -209,7 +209,7 @@ My favourite is grated carrot with feta. It's sweet, salty and filling. Just wei
 
 Yesterday's dinner is the quickest lunch there is, and it's already portioned if you used containers you know. If you're cooking fresh, pick something under 20 minutes so lunch stays a break, not a project. For how long leftovers keep, see [meal prep for weight loss](/guides/meal-prep-for-weight-loss/).
 
-### Fitmeplan lunches that work hot or cold
+### FitMe lunches that work hot or cold
 
 | Recipe | kcal | Protein | Time |
 | --- | --- | --- | --- |
@@ -240,7 +240,7 @@ The same plate works in a lunchbox: salad in one box or one side, protein and ca
 
 ### Questions people ask
 
-**What is a good lunch for weight loss?** Half a plate of vegetables or salad, a portion of protein and a measured portion of carbs. The Fitmeplan lunches above land between about 410 and 595 kcal.
+**What is a good lunch for weight loss?** Half a plate of vegetables or salad, a portion of protein and a measured portion of carbs. The FitMe lunches above land between about 410 and 595 kcal.
 
 **Is salad enough for lunch?** Only if it has protein. A salad of leaves alone won't hold you until dinner; add eggs, tuna, chicken, beans or feta.
 
@@ -256,8 +256,8 @@ For what to eat in the afternoon, see the [low calorie snacks](/guides/low-calor
     },
     pt: {
       slug: "almoco-saudavel-para-emagrecer",
-      title: "Almoço saudável para emagrecer: metade salada, muita proteína | Fitmeplan",
-      description: "Como montava almoços que me deixavam saciado enquanto emagrecia: metade do prato salada, proteína e longe do computador. Mais 7 almoços Fitmeplan com calorias.",
+      title: "Almoço saudável para emagrecer: metade salada, muita proteína | FitMe",
+      description: "Como montava almoços que me deixavam saciado enquanto emagrecia: metade do prato salada, proteína e longe do computador. Mais 7 almoços FitMe com calorias.",
       h1: "Almoço saudável para emagrecer: enche metade do prato e junta proteína",
       faqHeading: "Perguntas frequentes", sourcesLabel: "Fontes",
       body: `O almoço saudável mais fácil para emagrecer é metade do prato com salada ou legumes, uma dose de proteína do tamanho da palma da mão e uma dose medida de hidratos, comido longe do computador. Não precisas de uma "rotina" de almoço: o jantar de ontem serve, e uma coisa nova também, desde que o prato siga esta forma.
@@ -276,7 +276,7 @@ A minha preferida é cenoura ralada com queijo feta. É doce, salgada e enche. S
 
 O jantar de ontem é o almoço mais rápido que existe, e já vem doseado se usaste caixas que conheces. Se vais cozinhar na hora, escolhe algo que demore menos de 20 minutos, para o almoço continuar a ser uma pausa e não um projeto. Para saber quanto tempo duram as sobras, vê as [marmitas para emagrecer](/pt/guias/marmitas-para-emagrecer/).
 
-### Almoços Fitmeplan que resultam quentes ou frios
+### Almoços FitMe que resultam quentes ou frios
 
 | Receita | kcal | Proteína | Tempo |
 | --- | --- | --- | --- |
@@ -307,7 +307,7 @@ O mesmo prato funciona numa marmita: a salada numa caixa ou num lado, a proteín
 
 ### Perguntas frequentes
 
-**O que é um bom almoço para emagrecer?** Metade do prato com legumes ou salada, uma dose de proteína e uma dose medida de hidratos. Os almoços Fitmeplan acima ficam entre cerca de 410 e 595 kcal.
+**O que é um bom almoço para emagrecer?** Metade do prato com legumes ou salada, uma dose de proteína e uma dose medida de hidratos. Os almoços FitMe acima ficam entre cerca de 410 e 595 kcal.
 
 **Uma salada chega para o almoço?** Só se tiver proteína. Uma salada só de folhas não te aguenta até ao jantar; junta ovos, atum, frango, leguminosas ou feta.
 
@@ -323,8 +323,8 @@ Para o que comer à tarde, vê os [snacks saudáveis para emagrecer](/pt/guias/s
     },
     br: {
       slug: "almoco-fit-para-emagrecer",
-      title: "Almoço fitness para emagrecer: metade salada, muita proteína | Fitmeplan",
-      description: "Como eu montava um almoço que segurava a fome enquanto emagrecia: metade do prato salada, proteína e longe do computador. Mais 7 almoços Fitmeplan com calorias.",
+      title: "Almoço fitness para emagrecer: metade salada, muita proteína | FitMe",
+      description: "Como eu montava um almoço que segurava a fome enquanto emagrecia: metade do prato salada, proteína e longe do computador. Mais 7 almoços FitMe com calorias.",
       h1: "Almoço fitness para emagrecer: encha metade do prato e coloque proteína",
       faqHeading: "Perguntas frequentes", sourcesLabel: "Fontes",
       body: `O almoço fitness mais fácil para emagrecer é metade do prato de salada ou legumes, uma porção de proteína do tamanho da palma da mão e uma porção medida de carboidrato, comido longe do computador. Você não precisa de uma "rotina" de almoço: a janta de ontem serve, e uma coisa nova também, desde que o prato siga esse formato.
@@ -343,7 +343,7 @@ Minha favorita é cenoura ralada com queijo feta. É doce, salgada e enche. Só 
 
 A janta de ontem é o almoço mais rápido que existe, e já vem porcionada se você usou potes que conhece. Se for cozinhar na hora, escolha algo que leve menos de 20 minutos, para o almoço continuar sendo uma pausa e não um projeto. Para saber quanto tempo as sobras duram, veja a [marmita fit para emagrecer](/br/guias/marmita-fit-para-emagrecer/).
 
-### Almoços Fitmeplan que vão bem quentes ou frios
+### Almoços FitMe que vão bem quentes ou frios
 
 | Receita | kcal | Proteína | Tempo |
 | --- | --- | --- | --- |
@@ -374,7 +374,7 @@ O mesmo prato funciona na marmita: a salada num pote ou num lado, a proteína e 
 
 ### Perguntas frequentes
 
-**Qual é um bom almoço para emagrecer?** Metade do prato de legumes ou salada, uma porção de proteína e uma porção medida de carboidrato. Os almoços Fitmeplan acima ficam entre cerca de 410 e 595 kcal.
+**Qual é um bom almoço para emagrecer?** Metade do prato de legumes ou salada, uma porção de proteína e uma porção medida de carboidrato. Os almoços FitMe acima ficam entre cerca de 410 e 595 kcal.
 
 **Só salada no almoço emagrece?** Só se tiver proteína. Uma salada só de folhas não segura você até o jantar; coloque ovo, atum, frango, feijão ou feta.
 
@@ -395,22 +395,22 @@ Para o que comer à tarde, veja os [lanches para emagrecer](/br/guias/lanches-pa
     sources: [["UK Government, Behind the headlines: calorie guidelines remain unchanged", "https://www.gov.uk/government/news/behind-the-headlines-calorie-guidelines-remain-unchanged"], ["Ruddick-Collins et al. (2022), Timing of daily calorie loading affects appetite and hunger responses without changes in energy metabolism, Cell Metabolism", "https://pmc.ncbi.nlm.nih.gov/articles/PMC9605877/"], ["Roberts et al. (2018), Measured energy content of frequently purchased restaurant meals: multi-country cross sectional study, BMJ", "https://pmc.ncbi.nlm.nih.gov/articles/PMC6290458/"]],
     en: {
       slug: "healthy-dinners-for-weight-loss",
-      title: "Healthy dinners for weight loss: high protein, 30 minutes | Fitmeplan",
+      title: "Healthy dinners for weight loss: high protein, 30 minutes | FitMe",
       description: "11 high-protein dinners for weight loss, most ready in 30 minutes, with calories for each. Plus what to eat when you're hungry late, and how to eat out.",
       h1: "Healthy dinners for weight loss: high protein, ready in 30 minutes",
       faqHeading: "Questions people ask", sourcesLabel: "Sources",
-      body: `A good dinner for weight loss is built around a palm-sized portion of protein, plenty of vegetables and a measured portion of carbs, and it lands around 450 to 600 kcal. Below are 11 Fitmeplan dinners, most ready in 30 minutes, plus what to do when you're still hungry at 10pm and how to eat out without losing your deficit.
+      body: `A good dinner for weight loss is built around a palm-sized portion of protein, plenty of vegetables and a measured portion of carbs, and it lands around 450 to 600 kcal. Below are 11 FitMe dinners, most ready in 30 minutes, plus what to do when you're still hungry at 10pm and how to eat out without losing your deficit.
 
 I don't have one favourite dinner, but if you looked at my week it would be chicken, chicken and more chicken. It's cheap, quick and full of protein, and it goes with almost anything.
 
 ### What a weight-loss dinner looks like
 
-- **Protein first:** chicken, fish, lean beef, pork, eggs, tofu or beans. The Fitmeplan dinners below have 26 to 55 g each.
+- **Protein first:** chicken, fish, lean beef, pork, eggs, tofu or beans. The FitMe dinners below have 26 to 55 g each.
 - **Vegetables for volume:** half the plate if you can. They fill you up for very few calories.
 - **Carbs, weighed:** rice, pasta, potatoes or couscous, in the amount your plan gives you.
 - **Fat, measured:** one spoon of oil, not a pour.
 
-As a rule of thumb, [UK public health guidance](https://www.gov.uk/government/news/behind-the-headlines-calorie-guidelines-remain-unchanged) suggests about 600 kcal for dinner, out of 400 for breakfast and 600 for lunch. Your Fitmeplan sizes each dinner to your own calories.
+As a rule of thumb, [UK public health guidance](https://www.gov.uk/government/news/behind-the-headlines-calorie-guidelines-remain-unchanged) suggests about 600 kcal for dinner, out of 400 for breakfast and 600 for lunch. Your FitMe plan sizes each dinner to your own calories.
 
 ### Chicken dinners in 30 minutes or less
 
@@ -471,22 +471,22 @@ To cook these dinners once and eat them twice, see [meal prep for weight loss](/
     },
     pt: {
       slug: "jantares-saudaveis-para-emagrecer",
-      title: "Jantares saudáveis para emagrecer: proteicos, em 30 minutos | Fitmeplan",
+      title: "Jantares saudáveis para emagrecer: proteicos, em 30 minutos | FitMe",
       description: "11 jantares proteicos para emagrecer, a maioria pronta em 30 minutos, com as calorias de cada um. E o que comer quando tens fome à noite ou jantas fora.",
       h1: "Jantares saudáveis para emagrecer: proteicos e prontos em 30 minutos",
       faqHeading: "Perguntas frequentes", sourcesLabel: "Fontes",
-      body: `Um bom jantar para emagrecer tem uma dose de proteína do tamanho da palma da mão, muitos legumes e uma dose medida de hidratos, e fica entre 450 e 600 kcal. Aqui tens 11 jantares Fitmeplan, a maioria pronta em 30 minutos, mais o que fazer quando ainda tens fome às 22h e como jantar fora sem perder o défice.
+      body: `Um bom jantar para emagrecer tem uma dose de proteína do tamanho da palma da mão, muitos legumes e uma dose medida de hidratos, e fica entre 450 e 600 kcal. Aqui tens 11 jantares FitMe, a maioria pronta em 30 minutos, mais o que fazer quando ainda tens fome às 22h e como jantar fora sem perder o défice.
 
 Não tenho um jantar preferido, mas se olhasses para a minha semana verias frango, frango e mais frango. É barato, rápido, cheio de proteína e combina com quase tudo.
 
 ### Como é um jantar para emagrecer
 
-- **Primeiro a proteína:** frango, peixe, vaca magra, porco, ovos, tofu ou leguminosas. Os jantares Fitmeplan abaixo têm entre 26 e 55 g cada.
+- **Primeiro a proteína:** frango, peixe, vaca magra, porco, ovos, tofu ou leguminosas. Os jantares FitMe abaixo têm entre 26 e 55 g cada.
 - **Legumes para dar volume:** metade do prato, se conseguires. Enchem muito por muito poucas calorias.
 - **Hidratos, pesados:** arroz, massa, batata ou cuscuz, na quantidade que o teu plano indica.
 - **Gordura, medida:** uma colher de azeite, não um fio à vontade.
 
-Como regra prática, as [recomendações de saúde pública do Reino Unido](https://www.gov.uk/government/news/behind-the-headlines-calorie-guidelines-remain-unchanged) sugerem cerca de 600 kcal ao jantar, 400 ao pequeno-almoço e 600 ao almoço. O teu Fitmeplan ajusta cada jantar às tuas calorias.
+Como regra prática, as [recomendações de saúde pública do Reino Unido](https://www.gov.uk/government/news/behind-the-headlines-calorie-guidelines-remain-unchanged) sugerem cerca de 600 kcal ao jantar, 400 ao pequeno-almoço e 600 ao almoço. O teu plano FitMe ajusta cada jantar às tuas calorias.
 
 ### Jantares de frango em 30 minutos ou menos
 
@@ -547,22 +547,22 @@ Para cozinhar estes jantares uma vez e comê-los duas, vê as [marmitas para ema
     },
     br: {
       slug: "jantar-para-emagrecer",
-      title: "Jantar fitness para emagrecer: 11 receitas em até 40 min | Fitmeplan",
+      title: "Jantar fitness para emagrecer: 11 receitas em até 40 min | FitMe",
       description: "11 jantares proteicos para emagrecer, quase todos prontos em 30 minutos, com as calorias de cada um. E o que comer quando bate fome à noite ou quando você janta fora.",
       h1: "Jantar fitness para emagrecer: receitas proteicas rápidas",
       faqHeading: "Perguntas frequentes", sourcesLabel: "Fontes",
-      body: `Um bom jantar fitness para emagrecer tem uma porção de proteína do tamanho da palma da mão, bastante legume e uma porção pesada de carboidrato, e fica entre 450 e 600 kcal. Aqui estão 11 jantares do Fitmeplan, quase todos prontos em 30 minutos, além do que fazer quando a fome bate às dez da noite e de como jantar fora sem perder o déficit.
+      body: `Um bom jantar fitness para emagrecer tem uma porção de proteína do tamanho da palma da mão, bastante legume e uma porção pesada de carboidrato, e fica entre 450 e 600 kcal. Aqui estão 11 jantares do FitMe, quase todos prontos em 30 minutos, além do que fazer quando a fome bate às dez da noite e de como jantar fora sem perder o déficit.
 
 Eu não tenho um jantar favorito, mas se você olhasse minha semana ia ver frango, frango e mais frango. É barato, rápido, cheio de proteína e combina com quase tudo.
 
 ### Como montar um jantar para emagrecer
 
-- **Proteína primeiro:** frango, peixe, carne magra, porco, ovo, tofu ou feijão. Os jantares do Fitmeplan abaixo têm de 26 a 55 g cada.
+- **Proteína primeiro:** frango, peixe, carne magra, porco, ovo, tofu ou feijão. Os jantares do FitMe abaixo têm de 26 a 55 g cada.
 - **Legumes para dar volume:** metade do prato, se der. Enchem bastante com pouquíssimas calorias.
 - **Carboidrato, pesado:** arroz, macarrão, batata ou cuscuz, na quantidade que o seu cardápio indica.
 - **Gordura, medida:** uma colher de azeite, não um fio à vontade.
 
-Como regra prática, as [orientações de saúde pública do Reino Unido](https://www.gov.uk/government/news/behind-the-headlines-calorie-guidelines-remain-unchanged) sugerem umas 600 kcal no jantar, 400 no café da manhã e 600 no almoço. O cardápio Fitmeplan ajusta cada jantar às suas calorias.
+Como regra prática, as [orientações de saúde pública do Reino Unido](https://www.gov.uk/government/news/behind-the-headlines-calorie-guidelines-remain-unchanged) sugerem umas 600 kcal no jantar, 400 no café da manhã e 600 no almoço. O cardápio FitMe ajusta cada jantar às suas calorias.
 
 ### Jantares com frango em até 30 minutos
 
@@ -628,7 +628,7 @@ Para cozinhar esses jantares uma vez e comer duas, veja a [marmita fit para emag
     sources: [["Harvard Health Publishing: Calorie counting made easy", "https://www.health.harvard.edu/staying-healthy/calorie-counting-made-easy"], ["NHS: Calorie counting", "https://www.nhs.uk/better-health/lose-weight/calorie-counting/"], ["NHS: Obesity treatment", "https://www.nhs.uk/conditions/obesity/treatment"], ["NICE CG189: Do you need to go on a special diet?", "https://www.nice.org.uk/guidance/cg189/ifp/chapter/Do-you-need-to-go-on-a-special-diet"], ["NIDDK: Dieting and gallstones", "https://www.niddk.nih.gov/health-information/digestive-diseases/gallstones/dieting"], ["Early weight gain and glycogen-obligated water during nutritional rehabilitation, Human Nutrition: Clinical Nutrition (1982)", "https://pubmed.ncbi.nlm.nih.gov/6811511/"], ["Garthe et al. (2011), Effect of two different weight-loss rates on body composition and strength in elite athletes", "https://www.sponet.de/sponet/Record/4020931"], ["USDA FoodData Central", "https://fdc.nal.usda.gov/"]],
     en: {
       slug: "1200-calorie-diet",
-      title: "Is 1,200 calories a day enough? A safer way to set your number | Fitmeplan",
+      title: "Is 1,200 calories a day enough? A safer way to set your number | FitMe",
       description: "1,200 calories a day is a floor, not a target. When it makes sense, why the first kilos are mostly water, a sample 1,600 calorie day and how to set a safer number.",
       h1: "Is 1,200 calories a day enough? A safer way to set your number",
       faqHeading: "Questions people ask", sourcesLabel: "Sources",
@@ -667,7 +667,7 @@ For a typical man, I think going below 1,500 is too much.
 
 This is what I'd do, and what I tell friends:
 
-- **Find your maintenance.** The [Fitmeplan calculator](/calorie-deficit-calculator/) estimates it from your age, height, weight and activity.
+- **Find your maintenance.** The [FitMe calculator](/calorie-deficit-calculator/) estimates it from your age, height, weight and activity.
 - **Cut about 400 calories a day first.** The NHS suggests [around 600 a day](https://www.nhs.uk/better-health/lose-weight/calorie-counting/) as a safe deficit, so 400 is a gentle start.
 - **Give it 2 to 3 weeks.** The first week's drop is partly water, so judge the trend, not one weigh-in.
 - **Adjust slowly if you need to.** If the weight stalls, cut a little more or move more. Don't jump straight to 1,200.
@@ -704,7 +704,7 @@ Values rounded from [USDA FoodData Central](https://fdc.nal.usda.gov/); weights 
     },
     pt: {
       slug: "dieta-1200-calorias",
-      title: "Dieta de 1200 calorias: chega? Uma forma mais segura de definir o teu número | Fitmeplan",
+      title: "Dieta de 1200 calorias: chega? Uma forma mais segura de definir o teu número | FitMe",
       description: "1200 calorias por dia são um mínimo, não uma meta. Quando fazem sentido, porque os primeiros quilos são sobretudo água, um dia de 1600 kcal e como definir o teu número.",
       h1: "Dieta de 1200 calorias: chega? Uma forma mais segura de definir o teu número",
       faqHeading: "Perguntas frequentes", sourcesLabel: "Fontes",
@@ -743,7 +743,7 @@ Para um homem normal, acho que descer abaixo das 1500 é demasiado.
 
 É o que eu faria, e o que digo aos amigos:
 
-- **Descobre a tua manutenção.** A [calculadora Fitmeplan](/pt/calculadora-defice-calorico/) estima-a a partir da idade, altura, peso e atividade.
+- **Descobre a tua manutenção.** A [calculadora FitMe](/pt/calculadora-defice-calorico/) estima-a a partir da idade, altura, peso e atividade.
 - **Corta primeiro cerca de 400 calorias por dia.** O NHS sugere [cerca de 600 por dia](https://www.nhs.uk/better-health/lose-weight/calorie-counting/) como défice seguro, por isso 400 é um começo suave.
 - **Dá-lhe 2 a 3 semanas.** A descida da primeira semana é em parte água, por isso olha para a tendência, não para uma pesagem.
 - **Ajusta devagar se precisares.** Se o peso parar, corta um pouco mais ou mexe-te mais. Não saltes logo para as 1200.
@@ -780,7 +780,7 @@ Valores arredondados a partir da [USDA FoodData Central](https://fdc.nal.usda.go
     },
     br: {
       slug: "dieta-1200-calorias",
-      title: "Dieta de 1200 calorias: é suficiente? Um jeito mais seguro de definir seu número | Fitmeplan",
+      title: "Dieta de 1200 calorias: é suficiente? Um jeito mais seguro de definir seu número | FitMe",
       description: "1200 calorias por dia é um piso, não uma meta. Quando faz sentido, por que os primeiros quilos são quase só água, um dia de 1600 kcal e como definir um número mais seguro.",
       h1: "Dieta de 1200 calorias: é suficiente? Um jeito mais seguro de definir seu número",
       faqHeading: "Perguntas frequentes", sourcesLabel: "Fontes",
@@ -819,7 +819,7 @@ Para um homem comum, acho que ficar abaixo de 1500 é demais.
 
 É o que eu faria, e o que digo para os amigos:
 
-- **Descubra sua manutenção.** A [calculadora Fitmeplan](/br/calculadora-deficit-calorico/) estima a partir da idade, altura, peso e atividade.
+- **Descubra sua manutenção.** A [calculadora FitMe](/br/calculadora-deficit-calorico/) estima a partir da idade, altura, peso e atividade.
 - **Corte primeiro cerca de 400 calorias por dia.** O NHS sugere [cerca de 600 por dia](https://www.nhs.uk/better-health/lose-weight/calorie-counting/) como déficit seguro, então 400 é um começo leve.
 - **Dê 2 a 3 semanas.** A queda da primeira semana é em parte água, então olhe a tendência, não uma pesagem.
 - **Ajuste devagar se precisar.** Se o peso travar, corte um pouco mais ou se mexa mais. Não pule direto para 1200.
@@ -861,7 +861,7 @@ Valores arredondados a partir da [USDA FoodData Central](https://fdc.nal.usda.go
     sources: [["USDA FoodData Central", "https://fdc.nal.usda.gov/"], ["Regulation (EC) No 1924/2006 on nutrition and health claims made on foods", "https://eur-lex.europa.eu/eli/reg/2006/1924/oj"]],
     en: {
       slug: "high-protein-low-fat-foods",
-      title: "High protein, low fat foods: my weekly shopping list | Fitmeplan",
+      title: "High protein, low fat foods: my weekly shopping list | FitMe",
       description: "The high protein, low fat foods I bought every week while losing 12 kg, with protein, fat and calories for each. Plus the fruits with the most protein, and why fruit won't cover it.",
       h1: "High protein, low fat foods: my weekly shopping list",
       faqHeading: "Questions people ask", sourcesLabel: "Sources",
@@ -883,7 +883,7 @@ These are the foods that went into my basket every week while I was losing weigh
 | Black beans (canned, drained) | 7 g | 0.5 g | 110 |
 | Whey protein powder | 80 g | 6 g | 400 |
 
-Values rounded from [USDA FoodData Central](https://fdc.nal.usda.gov/) and Fitmeplan ingredient data; check your packs, as brands vary.
+Values rounded from [USDA FoodData Central](https://fdc.nal.usda.gov/) and FitMe ingredient data; check your packs, as brands vary.
 
 In the EU and UK, a food can only be labelled "low fat" if it has no more than 3 g of fat per 100 g ([Regulation (EC) No 1924/2006](https://eur-lex.europa.eu/eli/reg/2006/1924/oj)). Most of my list clears that bar. The two that don't are still worth it, used well:
 
@@ -936,7 +936,7 @@ For snacks built from these foods, see the [low calorie snacks](/guides/low-calo
     },
     pt: {
       slug: "fontes-de-proteina",
-      title: "Fontes de proteína com pouca gordura: a minha lista | Fitmeplan",
+      title: "Fontes de proteína com pouca gordura: a minha lista | FitMe",
       description: "As fontes de proteína magras que comprava todas as semanas enquanto perdia 12 kg, com proteína, gordura e calorias. E as frutas com mais proteína, e porque não chegam.",
       h1: "Fontes de proteína com pouca gordura: a minha lista de compras semanal",
       faqHeading: "Perguntas frequentes", sourcesLabel: "Fontes",
@@ -958,7 +958,7 @@ Estes são os alimentos que iam para o meu cesto todas as semanas enquanto emagr
 | Feijão preto (enlatado, escorrido) | 7 g | 0,5 g | 110 |
 | Whey em pó | 80 g | 6 g | 400 |
 
-Valores arredondados a partir da [USDA FoodData Central](https://fdc.nal.usda.gov/) e dos dados de ingredientes Fitmeplan; confirma nas embalagens, porque as marcas variam.
+Valores arredondados a partir da [USDA FoodData Central](https://fdc.nal.usda.gov/) e dos dados de ingredientes FitMe; confirma nas embalagens, porque as marcas variam.
 
 Na UE, um alimento só pode dizer "baixo teor de gordura" se tiver no máximo 3 g de gordura por 100 g ([Regulamento (CE) n.º 1924/2006](https://eur-lex.europa.eu/eli/reg/2006/1924/oj)). A maior parte da minha lista cumpre. Os dois que não cumprem continuam a valer a pena, bem usados:
 
@@ -1011,7 +1011,7 @@ Para snacks feitos com estes alimentos, vê os [snacks saudáveis para emagrecer
     },
     br: {
       slug: "frutas-ricas-em-proteinas", sources: [["USDA FoodData Central", "https://fdc.nal.usda.gov/"]],
-      title: "Frutas ricas em proteína: as que mais têm | Fitmeplan",
+      title: "Frutas ricas em proteína: as que mais têm | FitMe",
       description: "Goiaba, maracujá, abacate: as frutas com mais proteína, com gramas e calorias. E as fontes de proteína magra que eu comprava toda semana enquanto perdia 12 kg.",
       h1: "Frutas ricas em proteína: as que mais têm e por que elas não bastam",
       faqHeading: "Perguntas frequentes", sourcesLabel: "Fontes",
@@ -1051,7 +1051,7 @@ Para chegar aos 15 g de proteína de um pote de 150 g de iogurte grego só com g
 | Feijão preto (em lata, escorrido) | 7 g | 0,5 g | 110 |
 | Whey protein em pó | 80 g | 6 g | 400 |
 
-Valores arredondados a partir da [USDA FoodData Central](https://fdc.nal.usda.gov/) e dos dados de ingredientes Fitmeplan; confira as embalagens, porque as marcas variam.
+Valores arredondados a partir da [USDA FoodData Central](https://fdc.nal.usda.gov/) e dos dados de ingredientes FitMe; confira as embalagens, porque as marcas variam.
 
 Dois cuidados:
 
@@ -1089,11 +1089,11 @@ Para lanches montados com esses alimentos, veja os [lanches para emagrecer](/br/
     sources: [],
     en: {
       slug: "low-calorie-high-protein-meals",
-      title: "Low calorie, high protein meals: 15 dinners under 600 kcal | Fitmeplan",
+      title: "Low calorie, high protein meals: 15 dinners under 600 kcal | FitMe",
       description: "15 low calorie, high protein meals under 600 kcal, with 36 to 52 g of protein each. Ranked by protein per calorie, with full recipes and times.",
       h1: "Low calorie, high protein meals: 15 dinners under 600 kcal",
       faqHeading: "Questions people ask", sourcesLabel: "Sources",
-      body: `Low calorie, high protein meals are the ones that let you eat a full plate and still lose weight. These 15 dinners from the Fitmeplan all come in under 600 kcal and carry 36 to 52 g of protein, with the rice, pasta or potatoes already counted.
+      body: `Low calorie, high protein meals are the ones that let you eat a full plate and still lose weight. These 15 dinners from the FitMe plan all come in under 600 kcal and carry 36 to 52 g of protein, with the rice, pasta or potatoes already counted.
 
 If you looked at my week when I was losing 12 kg, it was mostly chicken. It's cheap, quick and goes with almost anything. The rest of this list is for the nights you want something else.
 
@@ -1121,7 +1121,7 @@ Ranked by protein per 100 kcal, so the ones at the top give you the most protein
 | [Lemon-garlic tofu with potatoes & broccoli](/recipes/lemon-garlic-tofu-traybake/) | 545 | 36 g | 6.6 g | 40 min |
 | [Lemon-garlic salmon with potatoes & broccoli](/recipes/lemon-garlic-salmon-traybake/) | 575 | 36 g | 6.3 g | 35 min |
 
-Numbers are for one portion, from the recipe pages. In your Fitmeplan, each portion is sized to your own calories.
+Numbers are for one portion, from the recipe pages. In your FitMe plan, each portion is sized to your own calories.
 
 ### The quickest ones
 
@@ -1168,7 +1168,7 @@ To see meals like these across a full week, open the [7-day meal plan for weight
     sources: [],
     br: {
       slug: "ideias-de-marmita-fit",
-      title: "Ideias de marmita fit: 30 receitas com calorias e validade | Fitmeplan",
+      title: "Ideias de marmita fit: 30 receitas com calorias e validade | FitMe",
       description: "30 ideias de marmita fit para emagrecer, com calorias, proteína e quanto tempo cada uma dura na geladeira e no freezer. Frango, carne, peixe e vegetarianas.",
       h1: "Ideias de marmita fit: 30 receitas com calorias e proteína",
       faqHeading: "Perguntas frequentes", sourcesLabel: "Fontes",

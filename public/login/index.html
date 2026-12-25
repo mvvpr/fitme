@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Log in · Fitmeplan</title>
+<title>Log in · FitMe</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
 <body>
 <div class="wrap">
 <header>
-  <a class="brand" id="home" href="/"><svg class="logo" viewBox="0 0 191 64" role="img" aria-label="Fitmeplan"><use href="/brand/logo.svg#l"/></svg></a>
+  <a class="brand" id="home" href="/"><svg class="logo" viewBox="0 0 191 64" role="img" aria-label="FitMe plan"><use href="/brand/logo.svg#l"/></svg></a>
 </header>
 <main>
   <section id="ask" style="margin:0;">
@@ -28,11 +28,11 @@
       <p class="err" id="err" role="alert" hidden></p>
       <p style="margin:20px 0 0;"><button class="btn wide" type="submit" id="go" data-t="btn">Send me a link</button></p>
     </form>
-    <p class="muted" style="margin:32px 0 0;" data-t="noacct">No Fitmeplan yet? <a data-home href="/">Get yours free</a>.</p>
+    <p class="muted" style="margin:32px 0 0;" data-t="noacct">No FitMe plan yet? <a data-home href="/">Get yours free</a>.</p>
   </section>
   <section id="sent" style="margin:0;" hidden>
     <h1 data-t="sentH">Check your inbox</h1>
-    <p data-t="sentLead">If that email has a Fitmeplan account, a log-in link is on its way. It works once and expires in 15 minutes.</p>
+    <p data-t="sentLead">If that email has a FitMe plan, a log-in link is on its way. It works once and expires in 15 minutes.</p>
     <p class="hint" style="margin-top:14px;" data-t="sentHelp">Nothing after a few minutes? Check your spam folder.</p>
     <p style="margin:28px 0 0;"><button class="btn ghost" type="button" id="again" data-t="again">Use a different email</button></p>
   </section>
@@ -42,16 +42,16 @@
 <script>
 (function () {
   var T = {
-    en: { or: 'or', gNo: 'There’s no Fitmeplan for {email} yet. <a href="{home}">Get yours free</a>, or log in with another email.', gFail: 'Google didn’t confirm the login. Try again, or use your email.', title: 'Log in', h: 'Log in', lead: "We'll email you a link to log in. No password needed.", label: 'Email', btn: 'Send me a link', sending: 'Sending…',
-      noacct: 'No Fitmeplan yet? <a data-home href="/">Get yours free</a>.', sentH: 'Check your inbox', sentLead: 'If that email has a Fitmeplan account, a log-in link is on its way. It works once and expires in 15 minutes.',
+    en: { or: 'or', gNo: 'There’s no FitMe plan for {email} yet. <a href="{home}">Get yours free</a>, or log in with another email.', gFail: 'Google didn’t confirm the login. Try again, or use your email.', title: 'Log in', h: 'Log in', lead: "We'll email you a link to log in. No password needed.", label: 'Email', btn: 'Send me a link', sending: 'Sending…',
+      noacct: 'No FitMe plan yet? <a data-home href="/">Get yours free</a>.', sentH: 'Check your inbox', sentLead: 'If that email has a FitMe plan, a log-in link is on its way. It works once and expires in 15 minutes.',
       sentHelp: 'Nothing after a few minutes? Check your spam folder, and that you used the email you signed up with.', again: 'Use a different email',
       invalid: 'Please enter a valid email address.', failed: "Sorry, we couldn't send the email. Please try again in a minute.", busy: 'Too many tries. Please wait a minute and try again.' },
-    pt: { or: 'ou', gNo: 'Ainda não há um Fitmeplan para {email}. <a href="{home}">Cria o teu, é grátis</a>, ou entra com outro email.', gFail: 'A Google não confirmou a entrada. Tenta outra vez ou usa o teu email.', title: 'Entrar', h: 'Entrar', lead: 'Enviamos-te um link para entrares. Não precisas de palavra-passe.', label: 'Email', btn: 'Enviar link', sending: 'A enviar…',
-      noacct: 'Ainda não tens um Fitmeplan? <a data-home href="/pt/">Cria o teu, é grátis</a>.', sentH: 'Vê a tua caixa de entrada', sentLead: 'Se esse email tiver um Fitmeplan, o link de acesso está a caminho. Só funciona uma vez e expira em 15 minutos.',
+    pt: { or: 'ou', gNo: 'Ainda não há um plano FitMe para {email}. <a href="{home}">Cria o teu, é grátis</a>, ou entra com outro email.', gFail: 'A Google não confirmou a entrada. Tenta outra vez ou usa o teu email.', title: 'Entrar', h: 'Entrar', lead: 'Enviamos-te um link para entrares. Não precisas de palavra-passe.', label: 'Email', btn: 'Enviar link', sending: 'A enviar…',
+      noacct: 'Ainda não tens um plano FitMe? <a data-home href="/pt/">Cria o teu, é grátis</a>.', sentH: 'Vê a tua caixa de entrada', sentLead: 'Se esse email tiver um plano FitMe, o link de acesso está a caminho. Só funciona uma vez e expira em 15 minutos.',
       sentHelp: 'Não chegou nada após alguns minutos? Vê a pasta de spam ou confirma que escreveste o email com que te inscreveste.', again: 'Usar outro email',
       invalid: 'Escreve um endereço de email válido.', failed: 'Não conseguimos enviar o email. Tenta outra vez daqui a um minuto.', busy: 'Demasiadas tentativas. Espera um minuto e tenta outra vez.' },
-    br: { or: 'ou', gNo: 'Ainda não há um Fitmeplan para {email}. <a href="{home}">Crie o seu grátis</a> ou entre com outro e-mail.', gFail: 'O Google não confirmou o login. Tente de novo ou use seu e-mail.', title: 'Entrar', h: 'Entrar', lead: 'Enviamos um link para você entrar. Não precisa de senha.', label: 'E-mail', btn: 'Enviar link', sending: 'Enviando…',
-      noacct: 'Ainda não tem um Fitmeplan? <a data-home href="/br/">Crie o seu grátis</a>.', sentH: 'Confira sua caixa de entrada', sentLead: 'Se esse e-mail tiver um Fitmeplan, o link de acesso está a caminho. Ele funciona uma vez só e expira em 15 minutos.',
+    br: { or: 'ou', gNo: 'Ainda não há um plano FitMe para {email}. <a href="{home}">Crie o seu grátis</a> ou entre com outro e-mail.', gFail: 'O Google não confirmou o login. Tente de novo ou use seu e-mail.', title: 'Entrar', h: 'Entrar', lead: 'Enviamos um link para você entrar. Não precisa de senha.', label: 'E-mail', btn: 'Enviar link', sending: 'Enviando…',
+      noacct: 'Ainda não tem um plano FitMe? <a data-home href="/br/">Crie o seu grátis</a>.', sentH: 'Confira sua caixa de entrada', sentLead: 'Se esse e-mail tiver um plano FitMe, o link de acesso está a caminho. Ele funciona uma vez só e expira em 15 minutos.',
       sentHelp: 'Não chegou nada depois de alguns minutos? Confira a pasta de spam ou veja se você digitou o e-mail da sua inscrição.', again: 'Usar outro e-mail',
       invalid: 'Digite um endereço de e-mail válido.', failed: 'Não conseguimos enviar o e-mail. Tente de novo daqui a um minuto.', busy: 'Muitas tentativas. Espere um minuto e tente de novo.' }
   };
@@ -60,7 +60,7 @@
   if (ck && ck[1] !== path) { location.replace((ck[1] === 'en' ? '' : '/' + ck[1]) + '/login/' + location.search); return; }
   var L = T[path];
   document.documentElement.lang = path === 'br' ? 'pt-BR' : path === 'pt' ? 'pt-PT' : 'en';
-  document.title = L.title + ' · Fitmeplan';
+  document.title = L.title + ' · FitMe';
   var home = path === 'en' ? '/' : '/' + path + '/';
   document.getElementById('home').href = home;
   document.querySelectorAll('[data-t]').forEach(function (el) { el.innerHTML = L[el.dataset.t]; });

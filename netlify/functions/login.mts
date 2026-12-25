@@ -1,4 +1,4 @@
-// POST /api/login { email, lang } — email a one-time log-in link to an address that's already on Fitmeplan.
+// POST /api/login { email, lang } — email a one-time log-in link to an address that's already on FitMe.
 // Always answers { ok: true } for a valid email, so the form never reveals who has an account.
 import type { Config, Context } from "@netlify/functions";
 import { subscribers, sha256, subKey, loginKey, newToken, LOGIN_TTL_MS, mailConfig, sendMail, renderLoginEmail, asLang, type Subscriber } from "../lib/core.mts";

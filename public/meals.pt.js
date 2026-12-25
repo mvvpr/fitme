@@ -1,4 +1,4 @@
-/* Fitmeplan meal plan: European Portuguese (pt-PT) translations.
+/* FitMe meal plan: European Portuguese (pt-PT) translations.
    Recipes are matched by meal slot and position, so their order must follow RECIPES in meals.js.
    x = the recipe's herbs/spices/seasoning lines ('~' lines), in order. */
 globalThis.FITME_MEALS_PT = {

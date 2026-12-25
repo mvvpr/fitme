@@ -7,13 +7,13 @@ const SITE = "https://fitmeplan.com";
 const META = {
   pt: {
     path: "/pt/", locale: "pt_PT",
-    title: "Fitmeplan: descobre exatamente o que comer para perder peso",
+    title: "FitMe: descobre exatamente o que comer para perder peso",
     description: "Plano grátis para perder peso: vê quando chegas ao teu peso objetivo, as tuas calorias e proteína diárias e 7 dias de refeições fáceis e ricas em proteína, com lista de compras.",
     share: "A data do teu objetivo, calorias diárias e 7 dias de refeições fáceis e ricas em proteína. Grátis, em cerca de 1 minuto.",
   },
   br: {
     path: "/br/", locale: "pt_BR",
-    title: "Fitmeplan: saiba exatamente o que comer para emagrecer",
+    title: "FitMe: saiba exatamente o que comer para emagrecer",
     description: "Plano grátis para emagrecer: veja quando você chega ao seu peso ideal, suas calorias e proteína diárias e 7 dias de refeições fáceis e ricas em proteína, com lista de compras.",
     share: "A data do seu objetivo, calorias diárias e 7 dias de refeições fáceis e ricas em proteína. Grátis, em cerca de 1 minuto.",
   },
@@ -51,7 +51,7 @@ export default async (req: Request, context: Context) => {
 <meta name="description" content="${esc(m.description)}">
 <link rel="canonical" href="${SITE}${m.path}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Fitmeplan">
+<meta property="og:site_name" content="FitMe">
 <meta property="og:locale" content="${m.locale}">
 <meta property="og:url" content="${SITE}${m.path}">
 <meta property="og:title" content="${esc(m.title)}">
