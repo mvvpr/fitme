@@ -1,5 +1,5 @@
 // Recipes that exist only on the Brazilian site and are not part of the meal plan (so they are not in public/meals*.js).
-// own = everything the recipe page needs, numbers already worked out per slice or portion from the FitMe ingredient data
+// own = everything the recipe page needs, numbers already worked out per slice or portion from the Fitmeplan ingredient data
 // (public/meals.js) plus TACO values for polvilho doce and muçarela and USDA for cooked chicken breast.
 export const BR_ONLY = [
  {
@@ -41,7 +41,7 @@ export const BR_ONLY = [
   "br": {
    "slug": "bolo-de-banana-fit",
    "h1": "Bolo de banana fit: com aveia, sem açúcar adicionado",
-   "title": "Bolo de banana fit com aveia: 190 kcal e 13 g de proteína | FitMe",
+   "title": "Bolo de banana fit com aveia: 190 kcal e 13 g de proteína | Fitmeplan",
    "description": "Bolo de banana fit com aveia e whey, sem farinha de trigo e sem açúcar adicionado: 190 kcal e 13 g de proteína por fatia. Pronto em 50 minutos.",
    "intro": [
     "Este bolo de banana fit leva aveia no lugar da farinha de trigo e não tem açúcar adicionado: quem adoça é a banana bem madura. Cada fatia tem cerca de 190 kcal e 13 g de proteína, que vêm dos ovos, do iogurte grego e do whey.",
@@ -123,7 +123,7 @@ export const BR_ONLY = [
   "br": {
    "slug": "pao-de-queijo-fit",
    "h1": "Pão de queijo fit de liquidificador, com cottage",
-   "title": "Pão de queijo fit: 100 kcal e 5 g de proteína cada | FitMe",
+   "title": "Pão de queijo fit: 100 kcal e 5 g de proteína cada | Fitmeplan",
    "description": "Pão de queijo fit de liquidificador, com cottage e polvilho doce: 100 kcal e 5 g de proteína por unidade. Sem sovar, pronto em 35 minutos.",
    "intro": [
     "Este pão de queijo fit troca boa parte do óleo e do queijo por cottage. Cada unidade tem cerca de 100 kcal e 5 g de proteína, e a massa é toda feita no liquidificador, sem escaldar nem sovar.",
@@ -206,7 +206,7 @@ export const BR_ONLY = [
   "br": {
    "slug": "pizza-fit",
    "h1": "Pizza fit de frigideira com massa de aveia",
-   "title": "Pizza fit de frigideira: 49 g de proteína em 20 min | FitMe",
+   "title": "Pizza fit de frigideira: 49 g de proteína em 20 min | Fitmeplan",
    "description": "Pizza fit de frigideira com massa de aveia, frango e muçarela: a pizza inteira tem 580 kcal e 49 g de proteína. Pronta em 20 minutos, sem forno.",
    "intro": [
     "Uma pizza fit inteira só para você, com massa de aveia feita na frigideira: cerca de 580 kcal e 49 g de proteína. Não precisa de forno nem de tempo de descanso.",
@@ -291,7 +291,7 @@ export const BR_ONLY = [
   "br": {
    "slug": "bolo-de-cenoura-fit",
    "h1": "Bolo de cenoura fit com calda de cacau",
-   "title": "Bolo de cenoura fit com calda de cacau: 195 kcal | FitMe",
+   "title": "Bolo de cenoura fit com calda de cacau: 195 kcal | Fitmeplan",
    "description": "Bolo de cenoura fit de liquidificador, com aveia, whey e calda de cacau: 195 kcal e 10 g de proteína por pedaço, sem farinha de trigo.",
    "intro": [
     "O bolo de cenoura fit tem a mesma cara do clássico, com calda de cacau por cima, mas leva aveia no lugar da farinha de trigo. Cada pedaço tem cerca de 195 kcal e 10 g de proteína.",

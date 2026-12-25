@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Calorie deficit calculator: daily calories, protein and your goal date | FitMe</title>
+<title>Calorie deficit calculator: daily calories, protein and your goal date | Fitmeplan</title>
 <meta name="description" content="Free calorie deficit calculator. See your daily calories and protein, the date you’ll reach your goal weight, and get 7 days of high-protein meals at that number.">
 <link rel="canonical" href="https://fitmeplan.com/calorie-deficit-calculator/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="FitMe">
+<meta property="og:site_name" content="Fitmeplan">
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://fitmeplan.com/calorie-deficit-calculator/">
 <meta property="og:title" content="Calorie deficit calculator: daily calories, protein and your goal date">
 <meta property="og:description" content="Your daily calories, protein and goal date, plus 7 days of meals at that number. Free, about 1 minute.">
-<meta property="og:image" content="https://fitmeplan.com/img/og/fitme-en.jpg">
+<meta property="og:image" content="https://fitmeplan.com/img/og/fitmeplan-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Calorie deficit calculator">
@@ -86,7 +86,8 @@ body {
 .wrap { max-width: 1120px; margin: 0 auto; }
 header { display: flex; flex-direction: column; gap: 4px; margin-bottom: 20px; }
 .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
-.brand .mark { width: clamp(36px, 5vw, 44px); height: auto; flex: none; }
+.brand .logo { display: block; height: 44px; width: 131px; flex: none; --logo-me: var(--accent); }
+@media (prefers-color-scheme: dark) { .brand .logo { --logo-plan: #c6e27a; --logo-box: #2e6b4f; } }
 h1 span { color: var(--accent); }
 h1 {
   font-family: var(--font-display);
@@ -399,11 +400,10 @@ tbody tr.goal td { font-weight: 500; color: var(--accent); }
 .unit-switch button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
 .unit-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .ft-in { display: flex; gap: 10px; } .ft-in[hidden] { display: none; } .ft-in .box { flex: 1; min-width: 0; }
-@media (max-width: 380px) { header.topbar { gap: 6px !important; } .topbar .brand { gap: 8px; } .topbar .brand .mark { width: 30px; } .topbar .wordmark { font-size: 22px; } .site-nav a { font-size: 13px; padding: 12px 5px; } }
+@media (max-width: 380px) { header.topbar { gap: 6px !important; } .topbar .brand { gap: 8px; } .topbar .brand .logo { height: 36px; width: 107px; } .site-nav a { font-size: 13px; padding: 12px 5px; } }
+@media (max-width: 340px) { .topbar .brand .logo { height: 32px; width: 96px; } }
 header.topbar { flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
 .topbar .brand { text-decoration: none; color: var(--ink); margin: 0; }
-.wordmark { font-family: var(--font-display); font-weight: 700; font-size: 26px; letter-spacing: -0.02em; }
-.wordmark span { color: var(--accent); }
 .step.narrow { max-width: 620px; margin: 0 auto; }
 .step { display: flex; flex-direction: column; gap: 18px; }
 .step[hidden] { display: none !important; }
@@ -411,7 +411,7 @@ header.topbar { flex-direction: row; align-items: center; justify-content: space
 .step-title { font-family: var(--font-display); font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin: 0; text-transform: none; color: var(--ink); }
 .step-title:focus, #h-meals:focus, #h-plan:focus { outline: none; }
 .step-intro { margin: -4px 0 0; color: var(--muted); font-size: 14px; }
-/* Start screen (Dec 2026): one headline, one line, one button and a real FitMe dish on solid brand green.
+/* Start screen (Dec 2026): one headline, one line, one button and a real Fitmeplan dish on solid brand green.
    The calculator pages (body.calc) share the markup but stay light and have no plate, so the explainer reads normally. */
 :root { --start-bg: #fbfbf8; --start-muted: #4f5953; --start-card: #ffffff; --start-card-line: #eceee7; --start-ico: #eef5df; --start-glow-a: rgba(166,205,74,.5); --start-glow-b: rgba(46,107,79,.18); }
 @media (prefers-color-scheme: dark) { :root { --start-bg: #121511; --start-muted: #b0aa9f; --start-card: #1b1e19; --start-card-line: #2a2e27; --start-ico: #233021; --start-glow-a: rgba(143,179,57,.22); --start-glow-b: rgba(127,184,148,.12); } }
@@ -426,9 +426,9 @@ body.calc .plate { display: none; }
 html:not(.returning) body:not(.calc):has(#step-start:not([hidden])) { background: #2e6b4f; color: #fff; }
 html:has(#step-start:not([hidden])), body:has(#step-start:not([hidden])) { overflow-x: clip; }
 .returning #step-start, .returning .site-nav { visibility: hidden; }
-body:not(.calc):has(#step-start:not([hidden])) .wordmark, body:not(.calc):has(#step-start:not([hidden])) .site-nav a { color: #fff; }
-body:not(.calc):has(#step-start:not([hidden])) .wordmark span { color: #c6e27a; }
-body:not(.calc):has(#step-start:not([hidden])) .topbar .mark rect { fill: rgba(0,0,0,.18); }
+body:not(.calc):has(#step-start:not([hidden])) .site-nav a { color: #fff; }
+body:not(.calc):has(#step-start:not([hidden])) .topbar .logo { color: #fff; --logo-me: #c6e27a; --logo-plan: #c6e27a; --logo-box: rgba(0,0,0,.2); }
+
 body:not(.calc):has(#step-start:not([hidden])) .site-nav a:hover { color: #c6e27a; }
 body:not(.calc):has(#step-start:not([hidden])) .site-nav a:focus-visible { outline-color: #c6e27a; }
 body:not(.calc) .welcome h1 { color: #fff; }
@@ -680,12 +680,12 @@ thead th { background: var(--start-card); }
 #prot-next .to-meals, #prot-next.back-to-meals .to-plan { display: none; } #prot-next.back-to-meals .to-meals { display: inline; }
 /* Green screens: the plan and the short "building" moment before it */
 body:has(#step-plan:not([hidden])), .building { background: #2e6b4f; color: #fff; }
-.building h2, .building li, .building li.on, .building li.ok, .building .wordmark { color: #fff; } .building .wordmark span { color: #c6e27a; } .building .mark rect { fill: rgba(0,0,0,.18); }
+.building h2, .building li, .building li.on, .building li.ok { color: #fff; } .building .logo { color: #fff; --logo-me: #c6e27a; --logo-plan: #c6e27a; --logo-box: rgba(0,0,0,.2); }
 .building h2 { font-size: 34px; line-height: 1.05; } .building li { font-size: 18px; }
 .building .tick { border-color: rgba(255,255,255,.35); } .building li.on .tick { border-color: #c6e27a; border-right-color: transparent; }
 .building li.ok .tick { background: #c6e27a; border-color: #c6e27a; color: #15291f; }
-body:has(#step-plan:not([hidden])) .wordmark { color: #fff; } body:has(#step-plan:not([hidden])) .wordmark span { color: #c6e27a; }
-body:has(#step-plan:not([hidden])) .topbar .mark rect { fill: rgba(0,0,0,.18); }
+body:has(#step-plan:not([hidden])) .topbar .logo { color: #fff; --logo-me: #c6e27a; --logo-plan: #c6e27a; --logo-box: rgba(0,0,0,.2); }
+
 #step-plan .lead { gap: 0; }
 #step-plan .eyebrow { margin: 0; font-size: 19px; font-weight: 500; letter-spacing: 0; text-transform: none; color: rgba(255,255,255,.9); }
 #step-plan .big { margin-top: 6px; font-weight: 800; font-size: clamp(46px, 14vw, 84px); line-height: .96; letter-spacing: -.045em; text-wrap: balance; overflow-wrap: normal; }
@@ -765,12 +765,12 @@ body:has(#step-plan:not([hidden])) .topbar .mark rect { fill: rgba(0,0,0,.18); }
 .calc-info a { color: var(--accent); }
 .calc-info .calc-src { font-size: 13px; margin-top: 24px; }
 </style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"FitMe calorie deficit calculator","url":"https://fitmeplan.com/calorie-deficit-calculator/","applicationCategory":"HealthApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How big should my calorie deficit be?","acceptedAnswer":{"@type":"Answer","text":"Big enough to lose about 0.5 to 1 kg a week, as the NHS and NICE suggest. FitMe recommends a pace for your weight and age, which for many people means eating about 400 to 750 kcal a day less than maintenance. You can pick slower or faster."}},{"@type":"Question","name":"How accurate is a calorie deficit calculator?","acceptedAnswer":{"@type":"Answer","text":"Every formula is an estimate: two people of the same size can burn a few hundred calories a day more or less. Follow your number for 3 to 4 weeks and judge the average change, not a single weigh-in. If nothing has moved, recalculate with a lower activity level."}},{"@type":"Question","name":"How long will it take to lose 10 kg?","acceptedAnswer":{"@type":"Answer","text":"At 0.5 kg a week, about 20 weeks. At 1 kg a week, about 10. Weight loss slows a little as you get lighter, so the calculator gives you your own date."}},{"@type":"Question","name":"What is the lowest number of calories I should eat?","acceptedAnswer":{"@type":"Answer","text":"FitMe never sets your daily calories below 1,200 for women or 1,500 for men. Below that it gets hard to eat enough protein and nutrients, and hard to keep going."}},{"@type":"Question","name":"Do I need to count calories forever?","acceptedAnswer":{"@type":"Answer","text":"No. I weighed my food for a few weeks, until I knew what my portions looked like. After that, a plan of meals I repeat did most of the work."}}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Fitmeplan calorie deficit calculator","url":"https://fitmeplan.com/calorie-deficit-calculator/","applicationCategory":"HealthApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How big should my calorie deficit be?","acceptedAnswer":{"@type":"Answer","text":"Big enough to lose about 0.5 to 1 kg a week, as the NHS and NICE suggest. Fitmeplan recommends a pace for your weight and age, which for many people means eating about 400 to 750 kcal a day less than maintenance. You can pick slower or faster."}},{"@type":"Question","name":"How accurate is a calorie deficit calculator?","acceptedAnswer":{"@type":"Answer","text":"Every formula is an estimate: two people of the same size can burn a few hundred calories a day more or less. Follow your number for 3 to 4 weeks and judge the average change, not a single weigh-in. If nothing has moved, recalculate with a lower activity level."}},{"@type":"Question","name":"How long will it take to lose 10 kg?","acceptedAnswer":{"@type":"Answer","text":"At 0.5 kg a week, about 20 weeks. At 1 kg a week, about 10. Weight loss slows a little as you get lighter, so the calculator gives you your own date."}},{"@type":"Question","name":"What is the lowest number of calories I should eat?","acceptedAnswer":{"@type":"Answer","text":"Fitmeplan never sets your daily calories below 1,200 for women or 1,500 for men. Below that it gets hard to eat enough protein and nutrients, and hard to keep going."}},{"@type":"Question","name":"Do I need to count calories forever?","acceptedAnswer":{"@type":"Answer","text":"No. I weighed my food for a few weeks, until I knew what my portions looked like. After that, a plan of meals I repeat did most of the work."}}]}]</script>
 </head>
 <body class="calc">
 <div class="building" id="building" hidden role="status" aria-live="polite">
   <div class="building-card">
-    <div class="brand building-brand" aria-hidden="true"><svg class="mark" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="var(--accent)"/><path d="M13 19 C22 19 24 41 33 41 L51 21" fill="none" stroke="var(--mark-line)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13" cy="19" r="3.5" fill="#f0eee9"/></svg><span class="wordmark">Fit<span>Me</span></span></div>
+    <div class="brand building-brand" aria-hidden="true"><svg class="logo" viewBox="0 0 191 64"><use href="/brand/logo.svg#l"/></svg></div>
     <h2 id="building-title"></h2>
     <ol id="building-list"></ol>
   </div>
@@ -778,7 +778,7 @@ body:has(#step-plan:not([hidden])) .topbar .mark rect { fill: rgba(0,0,0,.18); }
 
 <div class="wrap">
   <header class="topbar">
-    <a class="brand" href="#start" aria-label="FitMe home"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="var(--accent)"/><path d="M13 19 C22 19 24 41 33 41 L51 21" fill="none" stroke="var(--mark-line)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13" cy="19" r="3.5" fill="#f0eee9"/></svg><span class="wordmark">Fit<span>Me</span></span></a>
+    <a class="brand" href="#start"><svg class="logo" viewBox="0 0 191 64" role="img" aria-label="Fitmeplan"><use href="/brand/logo.svg#l"/></svg></a>
     <nav class="site-nav" id="site-nav" aria-label="Main menu"><a href="/calorie-deficit-calculator/" data-href-en="/calorie-deficit-calculator/" data-href-pt="/pt/calculadora-defice-calorico/" data-href-br="/br/calculadora-deficit-calorico/">Calculator</a><a href="/recipes/" data-href-en="/recipes/" data-href-pt="/pt/receitas/" data-href-br="/br/receitas/">Recipes</a><a href="/guides/" data-href-en="/guides/" data-href-pt="/pt/guias/" data-href-br="/br/guias/">Guides</a></nav>
     <div class="qbar" id="qbar" hidden><span class="qbar-track" aria-hidden="true"><span class="qbar-fill" id="qbar-fill"></span></span><span class="qbar-txt" id="qbar-txt"></span></div>
   </header>
@@ -807,17 +807,17 @@ body:has(#step-plan:not([hidden])) .topbar .mark rect { fill: rgba(0,0,0,.18); }
 <li><b>A week of meals at your number,</b> with recipes and a shopping list, and a daily meal-plan email if you want one.</li>
 </ul>
 <h2>A real example</h2>
-<p>I built FitMe after losing 12 kg, from 94 to 82 kg in about three months. I thought calories mattered less because I trained, until I realised I sat at a desk eight hours a day. Eating to a number, weighing my food for a few weeks and walking 10,000 steps a day is what moved the scale. My trousers fitted better after two weeks, and by week four the change was clear.</p>
-<p>That was about 1 kg a week, the top of the 0.5 to 1 kg a week the <a href="https://www.nhs.uk/conditions/obesity/treatment/" rel="noopener">NHS suggests</a>. FitMe’s recommended pace is a little gentler, because a pace you can keep beats a fast one you drop.</p>
+<p>I built Fitmeplan after losing 12 kg, from 94 to 82 kg in about three months. I thought calories mattered less because I trained, until I realised I sat at a desk eight hours a day. Eating to a number, weighing my food for a few weeks and walking 10,000 steps a day is what moved the scale. My trousers fitted better after two weeks, and by week four the change was clear.</p>
+<p>That was about 1 kg a week, the top of the 0.5 to 1 kg a week the <a href="https://www.nhs.uk/conditions/obesity/treatment/" rel="noopener">NHS suggests</a>. Fitmeplan’s recommended pace is a little gentler, because a pace you can keep beats a fast one you drop.</p>
 <h2>Questions people ask</h2>
 <h3>How big should my calorie deficit be?</h3>
-<p>Big enough to lose about 0.5 to 1 kg a week, as the NHS and NICE suggest. FitMe recommends a pace for your weight and age, which for many people means eating about 400 to 750 kcal a day less than maintenance. You can pick slower or faster.</p>
+<p>Big enough to lose about 0.5 to 1 kg a week, as the NHS and NICE suggest. Fitmeplan recommends a pace for your weight and age, which for many people means eating about 400 to 750 kcal a day less than maintenance. You can pick slower or faster.</p>
 <h3>How accurate is a calorie deficit calculator?</h3>
 <p>Every formula is an estimate: two people of the same size can burn a few hundred calories a day more or less. Follow your number for 3 to 4 weeks and judge the average change, not a single weigh-in. If nothing has moved, recalculate with a lower activity level.</p>
 <h3>How long will it take to lose 10 kg?</h3>
 <p>At 0.5 kg a week, about 20 weeks. At 1 kg a week, about 10. Weight loss slows a little as you get lighter, so the calculator gives you your own date.</p>
 <h3>What is the lowest number of calories I should eat?</h3>
-<p>FitMe never sets your daily calories below 1,200 for women or 1,500 for men. Below that it gets hard to eat enough protein and nutrients, and hard to keep going.</p>
+<p>Fitmeplan never sets your daily calories below 1,200 for women or 1,500 for men. Below that it gets hard to eat enough protein and nutrients, and hard to keep going.</p>
 <h3>Do I need to count calories forever?</h3>
 <p>No. I weighed my food for a few weeks, until I knew what my portions looked like. After that, a plan of meals I repeat did most of the work.</p>
 <p class="calc-src">Sources: <a href="https://doi.org/10.1093/ajcn/51.2.241" rel="noopener">Mifflin et al. (1990), A new predictive equation for resting energy expenditure in healthy individuals, American Journal of Clinical Nutrition</a> · <a href="https://www.nhs.uk/conditions/obesity/treatment/" rel="noopener">NHS: obesity treatment</a> · <a href="https://www.nice.org.uk/guidance/cg189/ifp/chapter/How-much-weight-should-you-lose" rel="noopener">NICE: how much weight should you lose?</a></p>
@@ -999,7 +999,7 @@ body:has(#step-plan:not([hidden])) .topbar .mark rect { fill: rgba(0,0,0,.18); }
             <button type="submit" class="sub-btn"><span class="when-new">Subscribe</span><span class="when-known">Update my plan</span></button>
           </div>
           <label class="hp" aria-hidden="true">Website <input class="sub-web" tabindex="-1" autocomplete="off"></label>
-          <label class="consent"><input type="checkbox" class="sub-consent"> <span>I agree to receive a daily meal-plan email from FitMe. We store your email, time zone and calorie settings to send it, and you can unsubscribe at any time. <a class="privacy-link" href="/privacy.html" data-href-en="/privacy.html" data-href-pt="/pt/privacy.html" data-href-br="/br/privacy.html" target="_blank" rel="noopener">Privacy policy</a></span></label>
+          <label class="consent"><input type="checkbox" class="sub-consent"> <span>I agree to receive a daily meal-plan email from Fitmeplan. We store your email, time zone and calorie settings to send it, and you can unsubscribe at any time. <a class="privacy-link" href="/privacy.html" data-href-en="/privacy.html" data-href-pt="/pt/privacy.html" data-href-br="/br/privacy.html" target="_blank" rel="noopener">Privacy policy</a></span></label>
           <label class="consent sub-measure" hidden><input type="checkbox" class="sub-ads"> <span>Optional: allow cookies that measure our ads. Same as accepting the cookie banner; you can change it anytime in Cookie settings.</span></label>
           <div class="sub-msg" role="status" aria-live="polite"></div>
         </form>

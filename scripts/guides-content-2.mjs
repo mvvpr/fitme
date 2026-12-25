@@ -32,7 +32,7 @@ export const MORE_GUIDES = [
       description: '12 low calorie, high protein snacks with the calories and protein for each, from 3-minute yogurt bowls to no-prep supermarket picks.',
       h1: 'Low calorie snacks that keep you full',
       faqHeading: 'Questions people ask', sourcesLabel: 'Sources',
-      body: `The best low calorie snacks for weight loss have two things in common: they sit around 150 to 250 kcal, and they carry real protein. Below are the four snacks from the FitMe plan, eight no-prep options you can grab in any supermarket, and the "healthy" snacks that quietly cost you 300 kcal.
+      body: `The best low calorie snacks for weight loss have two things in common: they sit around 150 to 250 kcal, and they carry real protein. Below are the four snacks from the Fitmeplan, eight no-prep options you can grab in any supermarket, and the "healthy" snacks that quietly cost you 300 kcal.
 
 Snacks were my weak spot when I was losing weight. Meals were easy to plan. The afternoon wasn't. What fixed it was not willpower, it was what I picked. When I was most focused, my go-to was Greek yogurt with a scoop of whey and some fruit, usually a peach or a nectarine. And I stayed away from cereal and nuts, which pack a lot of calories into a small portion.
 
@@ -44,7 +44,7 @@ Calories tell you what a snack costs. Protein and volume tell you how long it la
 - **Volume second.** Fruit, cucumber and tomatoes add bulk for very few calories. That's why I'd rather add more fruit than add nuts: a bigger portion beats a denser one.
 - **Fat in small doses.** Nuts and peanut butter are healthy, but calorie-dense. A 30 g handful of mixed nuts is about 180 kcal ([USDA FoodData Central](https://fdc.nal.usda.gov/)) before you've noticed.
 
-### The 4 snacks in the FitMe plan
+### The 4 snacks in the Fitmeplan
 
 Every snack in the plan has at least 13 g of protein and takes 10 minutes or less.
 
@@ -117,11 +117,11 @@ For more foods to build snacks from, see the [high protein low calorie foods lis
     },
     pt: {
       slug: 'snacks-saudaveis-para-emagrecer',
-      title: 'Snacks saudáveis para emagrecer (até 250 kcal) | FitMe',
+      title: 'Snacks saudáveis para emagrecer (até 250 kcal) | Fitmeplan',
       description: '12 snacks saudáveis e ricos em proteína, com calorias e proteína de cada um, de iogurtes em 3 minutos a opções sem preparação no supermercado.',
       h1: 'Snacks saudáveis para emagrecer que te deixam saciado',
       faqHeading: 'Perguntas frequentes', sourcesLabel: 'Fontes',
-      body: `Os melhores snacks para emagrecer têm duas coisas em comum: ficam entre 150 e 250 kcal e têm proteína a sério. Aqui tens os quatro snacks do plano FitMe, oito opções sem preparação que encontras em qualquer supermercado e os snacks "saudáveis" que te custam 300 kcal sem dares por isso.
+      body: `Os melhores snacks para emagrecer têm duas coisas em comum: ficam entre 150 e 250 kcal e têm proteína a sério. Aqui tens os quatro snacks do Fitmeplan, oito opções sem preparação que encontras em qualquer supermercado e os snacks "saudáveis" que te custam 300 kcal sem dares por isso.
 
 Os snacks eram o meu ponto fraco quando estava a perder peso. As refeições eram fáceis de planear. O lanche da tarde não. O que mudou não foi a força de vontade, foi o que eu escolhia. Nas fases mais focadas, o meu snack de eleição era iogurte grego com uma dose de whey e fruta, normalmente um pêssego ou uma nectarina. E fugia dos cereais e dos frutos secos, que concentram muitas calorias numa porção pequena.
 
@@ -133,7 +133,7 @@ As calorias dizem quanto custa um snack. A proteína e o volume dizem quanto tem
 - **Depois o volume.** Fruta, pepino e tomate dão volume com muito poucas calorias. Por isso prefiro aumentar a fruta do que juntar frutos secos: uma porção maior ganha a uma mais densa.
 - **Gordura em doses pequenas.** Frutos secos e manteiga de amendoim são saudáveis, mas muito calóricos. Uma mão-cheia de 30 g de frutos secos tem cerca de 180 kcal ([USDA FoodData Central](https://fdc.nal.usda.gov/)).
 
-### Os 4 snacks do plano FitMe
+### Os 4 snacks do Fitmeplan
 
 Todos têm pelo menos 13 g de proteína e fazem-se em 10 minutos ou menos.
 
@@ -208,7 +208,7 @@ Para mais alimentos para montar snacks, vê a [lista de alimentos ricos em prote
     },
     br: {
       slug: 'lanches-para-emagrecer', updated: '2026-12-20',
-      title: 'Lanches para emagrecer e lanche da tarde fit: até 250 kcal | FitMe',
+      title: 'Lanches para emagrecer e lanche da tarde fit: até 250 kcal | Fitmeplan',
       description: 'Lanches para emagrecer e ideias de lanche da tarde fit com calorias e proteína: receitas de 3 minutos, lanches fitness para levar e o que evitar.',
       h1: 'Lanches para emagrecer e lanche da tarde fit que matam a fome',
       faqHeading: 'Perguntas frequentes', sourcesLabel: 'Fontes',
@@ -217,7 +217,7 @@ Para mais alimentos para montar snacks, vê a [lista de alimentos ricos em prote
         ['NEPA/Unicamp: Tabela Brasileira de Composição de Alimentos (TACO), 4ª edição', 'https://www.unicamp.br/nepa/taco'],
         SNACK_SOURCES[4],
       ],
-      body: `Um bom lanche para emagrecer fica entre 150 e 250 kcal e tem proteína suficiente para segurar você até a próxima refeição. Neste guia você encontra os quatro lanches do cardápio FitMe, oito opções prontas que dá para comprar em qualquer mercado e os lanches "fit" que somam 300 kcal sem você perceber.
+      body: `Um bom lanche para emagrecer fica entre 150 e 250 kcal e tem proteína suficiente para segurar você até a próxima refeição. Neste guia você encontra os quatro lanches do cardápio Fitmeplan, oito opções prontas que dá para comprar em qualquer mercado e os lanches "fit" que somam 300 kcal sem você perceber.
 
 Quando eu estava emagrecendo, o lanche da tarde era onde tudo desandava. Almoço e jantar eram fáceis de planejar; o meio da tarde, não. O que resolveu não foi força de vontade, foi mudar o que eu comia. Na fase mais focada, meu lanche coringa era iogurte grego com um scoop de whey e fruta, geralmente pêssego ou nectarina. E eu fugia de cereal e de castanhas, que concentram muita caloria numa porção pequena.
 
@@ -229,7 +229,7 @@ As calorias mostram quanto o lanche custa. A proteína e o volume mostram quanto
 - **Volume em segundo.** Fruta, pepino e tomate enchem o prato com pouquíssimas calorias. Por isso eu prefiro aumentar a fruta a colocar castanhas: uma porção maior vale mais que uma mais calórica.
 - **Gordura com moderação.** Castanhas e pasta de amendoim são saudáveis, mas muito calóricas. Um punhado de 30 g de castanhas tem cerca de 180 kcal ([USDA FoodData Central](https://fdc.nal.usda.gov/)).
 
-### Os 4 lanches do cardápio FitMe
+### Os 4 lanches do cardápio Fitmeplan
 
 Todos têm pelo menos 13 g de proteína e ficam prontos em até 10 minutos. Dá para levar na marmita ou deixar pronto na geladeira.
 
@@ -328,7 +328,7 @@ Para mais alimentos para montar seus lanches, veja a [lista de alimentos ricos e
     sources: MEAL_PREP_SOURCES,
     en: {
       slug: 'meal-prep-for-weight-loss', updated: '2026-12-22',
-      title: 'High protein meal prep for weight loss: cook once, eat twice | FitMe',
+      title: 'High protein meal prep for weight loss: cook once, eat twice | Fitmeplan',
       description: 'Batch cook for 2–3 days without a Sunday marathon: how to scale recipes, portion into containers you know, and how long cooked food keeps.',
       h1: 'Meal prep for weight loss: cook once, eat for 2–3 days',
       faqHeading: 'Questions people ask', sourcesLabel: 'Sources',
@@ -342,7 +342,7 @@ I never followed a prep routine. I work from home and I like to cook, so most da
 - **Portions are set before you're hungry.** You decide how much to eat when you're calm, not when you're starving.
 - **It goes with planning.** In a [study of over 40,000 French adults](https://pmc.ncbi.nlm.nih.gov/articles/PMC5288891/), people who planned their meals a few days ahead had a healthier diet and were less likely to have obesity. It shows a link, not proof that planning causes it, but it matches what worked for me.
 
-The FitMe plan is built the same way: tonight's dinner is tomorrow's lunch, so you cook once and eat twice.
+The Fitmeplan is built the same way: tonight's dinner is tomorrow's lunch, so you cook once and eat twice.
 
 ### Cook bigger, not longer
 
@@ -376,7 +376,7 @@ That's why two to three days works so well: the first portions stay well within 
 - **Reheat until steaming hot** all the way through.
 - **Freeze what you won't eat in time.** The USDA gives 3 to 4 months in the freezer for best quality.
 
-### FitMe recipes that batch well
+### Fitmeplan recipes that batch well
 
 | Recipe | kcal | Protein | Batch tip |
 | --- | --- | --- | --- |
@@ -387,11 +387,11 @@ That's why two to three days works so well: the first portions stay well within 
 | [Black bean and lentil chilli](/recipes/black-bean-lentil-chilli/) | 595 | 31 g | Vegetarian, freezes well |
 | [Chicken and egg fried rice](/recipes/high-protein-chicken-fried-rice/) | 595 | 46 g | Rice dish: eat by the next day |
 
-Numbers are per portion, from the recipe pages. In the FitMe plan, each portion is sized to your calories.
+Numbers are per portion, from the recipe pages. In the Fitmeplan, each portion is sized to your calories.
 
 ### High protein meal prep: 5 meals to freeze
 
-If you want a stock of high protein meals for busy weeks, these are the FitMe recipes that take freezing best. Double or triple one, eat a portion today and freeze the rest the same day.
+If you want a stock of high protein meals for busy weeks, these are the Fitmeplan recipes that take freezing best. Double or triple one, eat a portion today and freeze the rest the same day.
 
 | Meal to freeze | kcal | Protein | How to freeze it |
 | --- | --- | --- | --- |
@@ -429,7 +429,7 @@ To see how the batches fit a full week, open the [7-day meal plan for weight los
     },
     pt: {
       slug: 'marmitas-para-emagrecer',
-      title: 'Marmitas para emagrecer: cozinha uma vez, come 2 a 3 dias | FitMe',
+      title: 'Marmitas para emagrecer: cozinha uma vez, come 2 a 3 dias | Fitmeplan',
       description: 'Como fazer marmitas para 2 a 3 dias sem perder o domingo: multiplicar receitas, dividir em caixas que conheces e quanto tempo dura a comida cozinhada.',
       h1: 'Marmitas para emagrecer: cozinha uma vez, come 2 a 3 dias',
       faqHeading: 'Perguntas frequentes', sourcesLabel: 'Fontes',
@@ -448,7 +448,7 @@ Nunca segui uma rotina de marmitas. Trabalho a partir de casa e gosto de cozinha
 - **A dose fica decidida antes da fome.** Decides quanto comer com calma, não quando estás esfomeado.
 - **Anda de mãos dadas com o planeamento.** Num [estudo com mais de 40 000 adultos franceses](https://pmc.ncbi.nlm.nih.gov/articles/PMC5288891/), quem planeava as refeições com alguns dias de antecedência tinha uma alimentação mais saudável e menos obesidade. Mostra uma associação, não prova que seja o planeamento a causar isso, mas bate certo com o que resultou comigo.
 
-O plano FitMe funciona da mesma forma: o jantar de hoje é o almoço de amanhã, por isso cozinhas uma vez e comes duas.
+O Fitmeplan funciona da mesma forma: o jantar de hoje é o almoço de amanhã, por isso cozinhas uma vez e comes duas.
 
 ### Cozinha mais quantidade, não mais tempo
 
@@ -482,7 +482,7 @@ Primeiro, vê a data limite e as instruções de conservação de cada ingredien
 - **Aquece até estar bem quente** por dentro e por fora.
 - **Congela o que não vais comer a tempo.** O USDA indica 3 a 4 meses no congelador para manter a qualidade.
 
-### Receitas FitMe que aguentam bem
+### Receitas Fitmeplan que aguentam bem
 
 | Receita | kcal | Proteína | Dica |
 | --- | --- | --- | --- |
@@ -493,7 +493,7 @@ Primeiro, vê a data limite e as instruções de conservação de cada ingredien
 | [Chili vegetariano de feijão preto e lentilhas](/pt/receitas/chili-de-feijao-preto-e-lentilhas/) | 595 | 31 g | Vegetariano, congela bem |
 | [Arroz chau-chau com frango e ovo](/pt/receitas/arroz-chau-chau-com-frango/) | 595 | 46 g | Prato de arroz: comer até ao dia seguinte |
 
-Valores por dose, das páginas das receitas. No plano FitMe, cada dose é ajustada às tuas calorias.
+Valores por dose, das páginas das receitas. No Fitmeplan, cada dose é ajustada às tuas calorias.
 
 ### Um exemplo simples para 2 a 3 dias
 
@@ -521,7 +521,7 @@ Para ver como as marmitas encaixam numa semana completa, abre o [plano alimentar
     },
     br: {
       slug: 'marmita-fit-para-emagrecer',
-      title: 'Marmita fit para emagrecer: cozinhe uma vez, coma por 2 a 3 dias | FitMe',
+      title: 'Marmita fit para emagrecer: cozinhe uma vez, coma por 2 a 3 dias | Fitmeplan',
       description: 'Como fazer marmita fit para 2 ou 3 dias sem perder o domingo: dobrar a receita, porcionar em potes que você conhece e quanto tempo a comida dura.',
       h1: 'Marmita fit para emagrecer: cozinhe uma vez e coma por 2 a 3 dias',
       faqHeading: 'Perguntas frequentes', sourcesLabel: 'Fontes',
@@ -540,7 +540,7 @@ Eu nunca segui uma rotina de marmita. Trabalho de casa e gosto de cozinhar, ent�
 - **A porção é decidida antes da fome.** Você define quanto vai comer com calma, e não morrendo de fome.
 - **Combina com planejamento.** Num [estudo com mais de 40 mil adultos franceses](https://pmc.ncbi.nlm.nih.gov/articles/PMC5288891/), quem planejava as refeições com alguns dias de antecedência tinha uma alimentação mais saudável e menos obesidade. O estudo mostra uma associação, não prova que o planejamento cause isso, mas bate com o que funcionou para mim.
 
-O cardápio FitMe segue a mesma lógica: o jantar de hoje é o almoço de amanhã. Você cozinha uma vez e come duas.
+O cardápio Fitmeplan segue a mesma lógica: o jantar de hoje é o almoço de amanhã. Você cozinha uma vez e come duas.
 
 ### Cozinhe mais quantidade, não mais tempo
 
@@ -574,7 +574,7 @@ Por isso dois a três dias funciona tão bem: as primeiras porções ficam folga
 - **Esquente até ficar bem quente** por inteiro.
 - **Congele o que não vai dar tempo de comer.** O USDA indica 3 a 4 meses no freezer para manter a qualidade.
 
-### Receitas FitMe que rendem boas marmitas
+### Receitas Fitmeplan que rendem boas marmitas
 
 | Receita | kcal | Proteína | Dica |
 | --- | --- | --- | --- |
@@ -585,7 +585,7 @@ Por isso dois a três dias funciona tão bem: as primeiras porções ficam folga
 | [Chili vegetariano de feijão preto e lentilha](/br/receitas/chili-de-feijao-preto-e-lentilha/) | 595 | 31 g | Vegetariano, congela bem |
 | [Arroz frito com frango e ovo](/br/receitas/arroz-frito-com-frango-fit/) | 595 | 46 g | Prato com arroz: coma até o dia seguinte |
 
-Valores por porção, tirados das páginas das receitas. No cardápio FitMe, cada porção é ajustada às suas calorias.
+Valores por porção, tirados das páginas das receitas. No cardápio Fitmeplan, cada porção é ajustada às suas calorias.
 
 ### Um exemplo simples para 2 a 3 dias
 

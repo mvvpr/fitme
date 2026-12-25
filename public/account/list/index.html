@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Shopping list · FitMe</title>
+<title>Shopping list · Fitmeplan</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#2e6b4f">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -43,7 +43,7 @@ ul.items { list-style:none; margin:0; padding:0; } ul.items li { border-bottom: 
 <body>
 <div class="wrap">
 <header>
-  <a class="brand" id="home" href="/"><img src="/brand/fitme-icon-512.png" alt=""><b style="font-weight:inherit">Fit<span>Me</span></b></a>
+  <a class="brand" id="home" href="/"><svg class="logo" viewBox="0 0 191 64" role="img" aria-label="Fitmeplan"><use href="/brand/logo.svg#l"/></svg></a>
   <a class="back" id="acct" href="/account/" hidden></a>
 </header>
 <main id="loading"><p class="muted" data-t="loading"></p></main>
@@ -86,7 +86,7 @@ ul.items { list-style:none; margin:0; padding:0; } ul.items li { border-bottom: 
       extrasH: 'Herbs, spices & extras', extrasNote: 'check your cupboard', ownH: 'Your items', add: 'Add', addPh: 'Add an item, e.g. coffee',
       ownEmpty: 'Nothing added yet.', loginToAdd: '<a href="{login}">Log in</a> to add your own items.', remove: 'Remove',
       offline: 'You’re offline. Your ticks are saved on this phone and will sync when you’re back online.', syncing: 'Saving…', synced: 'Saved',
-      noH: 'Log in to see your list', noBody: 'Your shopping list is in your FitMe account. Log in with your email and we’ll send you a link.', logIn: 'Log in',
+      noH: 'Log in to see your list', noBody: 'Your shopping list is in your Fitmeplan account. Log in with your email and we’ll send you a link.', logIn: 'Log in',
       toAccount: '← Your account', doneH: 'All done!', doneBody: 'Everything on the list is ticked. Enjoy your week of meals.', loc: 'en-GB', htmlLang: 'en' },
     pt: { title: 'Lista de compras', loading: 'A carregar a tua lista…', h: 'A tua lista de compras', week: function (d) { return 'Semana a partir de ' + d; },
       kcal: function (k) { return 'Ajustada a ' + k + ' por dia'; }, count: function (a, b) { return '<b>' + a + '</b> de ' + b + ' riscados'; },
@@ -94,7 +94,7 @@ ul.items { list-style:none; margin:0; padding:0; } ul.items li { border-bottom: 
       extrasH: 'Ervas, especiarias e extras', extrasNote: 'confirma na despensa', ownH: 'Os teus produtos', add: 'Juntar', addPh: 'Junta um produto, p. ex. café',
       ownEmpty: 'Ainda não juntaste nada.', loginToAdd: '<a href="{login}">Entra na tua conta</a> para juntares os teus próprios produtos.', remove: 'Remover',
       offline: 'Estás sem ligação. O que riscas fica guardado neste telemóvel e sincroniza quando voltares a ter rede.', syncing: 'A guardar…', synced: 'Guardado',
-      noH: 'Entra para veres a tua lista', noBody: 'A tua lista de compras está na tua conta FitMe. Entra com o teu email e enviamos-te um link.', logIn: 'Entrar',
+      noH: 'Entra para veres a tua lista', noBody: 'A tua lista de compras está na tua conta Fitmeplan. Entra com o teu email e enviamos-te um link.', logIn: 'Entrar',
       toAccount: '← A tua conta', doneH: 'Está tudo!', doneBody: 'Riscaste tudo da lista. Boa semana de refeições.', loc: 'pt-PT', htmlLang: 'pt-PT' },
     br: { title: 'Lista de compras', loading: 'Carregando sua lista…', h: 'Sua lista de compras', week: function (d) { return 'Semana a partir de ' + d; },
       kcal: function (k) { return 'Na medida de ' + k + ' por dia'; }, count: function (a, b) { return '<b>' + a + '</b> de ' + b + ' marcados'; },
@@ -102,14 +102,14 @@ ul.items { list-style:none; margin:0; padding:0; } ul.items li { border-bottom: 
       extrasH: 'Ervas, temperos e extras', extrasNote: 'confira na despensa', ownH: 'Seus itens', add: 'Adicionar', addPh: 'Adicione um item, ex.: café',
       ownEmpty: 'Nada adicionado ainda.', loginToAdd: '<a href="{login}">Entre na sua conta</a> para adicionar seus próprios itens.', remove: 'Remover',
       offline: 'Você está sem internet. O que você marca fica salvo neste celular e sincroniza quando a conexão voltar.', syncing: 'Salvando…', synced: 'Salvo',
-      noH: 'Entre para ver sua lista', noBody: 'Sua lista de compras fica na sua conta FitMe. Entre com seu e-mail e a gente te manda um link.', logIn: 'Entrar',
+      noH: 'Entre para ver sua lista', noBody: 'Sua lista de compras fica na sua conta Fitmeplan. Entre com seu e-mail e a gente te manda um link.', logIn: 'Entrar',
       toAccount: '← Sua conta', doneH: 'Tudo pronto!', doneBody: 'Você marcou tudo da lista. Boa semana de refeições.', loc: 'pt-BR', htmlLang: 'pt-BR' }
   };
   var lang = /^\/br(\/|$)/.test(location.pathname) ? 'br' : /^\/pt(\/|$)/.test(location.pathname) ? 'pt' : 'en';
   var ck = document.cookie.match(/(?:^|;\s*)fm_lang=(en|pt|br)\b/);
   if (ck && ck[1] !== lang) { location.replace((ck[1] === 'en' ? '' : '/' + ck[1]) + '/account/list/' + location.search + location.hash); return; }
   var L = T[lang], pre = lang === 'en' ? '' : '/' + lang, $ = function (id) { return document.getElementById(id); };
-  document.documentElement.lang = L.htmlLang; document.title = L.title + ' · FitMe';
+  document.documentElement.lang = L.htmlLang; document.title = L.title + ' · Fitmeplan';
   $('home').href = pre + '/';
   document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = L[el.dataset.t]; });
   $('noLogin').href = pre + '/login/';

@@ -1,4 +1,4 @@
-/* FitMe meal plan data. Nutrition per 100 g: [name, kcal, protein, carbs, fat, shopping aisle, grams per piece, "piece|pieces" label, grams per tsp] */
+/* Fitmeplan meal plan data. Nutrition per 100 g: [name, kcal, protein, carbs, fat, shopping aisle, grams per piece, "piece|pieces" label, grams per tsp] */
 var DB = {
   oats: ['Rolled oats', 379, 13, 67, 7, 'Grains & bread'],
   milk: ['Semi-skimmed milk', 47, 3.4, 4.8, 1.6, 'Dairy & eggs'],
@@ -321,7 +321,7 @@ var MENU_B_PHOTOS = ['black-bean-sweetcorn-wraps', 'pesto-cod-traybake', 'creamy
 // Menu B's week uses the same WEEK pattern as Menu A. Breakfasts and snacks are vegetarian, so both versions share them.
 MENUS.B = { recipes: weekPlan({ breakfast: MENU_B.breakfast, main: MENU_B.main, snack: MENU_B.snack }), recipesVeg: weekPlan({ breakfast: MENU_B.breakfast, main: MENU_B.veg, snack: MENU_B.snack }), main: MENU_B.main, vegMain: MENU_B.veg, variants: MENU_B.variants, fish: MENU_B.fish, pork: MENU_B.pork };
 
-/* Shared meal-plan logic: used by the FitMe page (classic script) and the Netlify Functions (side-effect import). */
+/* Shared meal-plan logic: used by the Fitmeplan page (classic script) and the Netlify Functions (side-effect import). */
 var SLOTS = [
   { key: 'breakfast', label: 'Breakfast', share: 0.25 },
   { key: 'lunch', label: 'Lunch', share: 0.315 },

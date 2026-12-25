@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Nutricionista, ajude a melhorar o FitMe</title>
-<meta name="description" content="O FitMe procura nutricionista com CRN ativo para melhorar o que a gente publica.">
+<title>Nutricionista, ajude a melhorar o Fitmeplan</title>
+<meta name="description" content="O Fitmeplan procura nutricionista com CRN ativo para melhorar o que a gente publica.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://fitmeplan.com/workwithus/nutri/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="FitMe">
+<meta property="og:site_name" content="Fitmeplan">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://fitmeplan.com/workwithus/nutri/">
-<meta property="og:title" content="Nutricionista, ajude a melhorar o FitMe">
+<meta property="og:title" content="Nutricionista, ajude a melhorar o Fitmeplan">
 <meta property="og:description" content="Seu nome, sua foto e seu CRN em cada texto que você escrever ou revisar.">
-<meta property="og:image" content="https://fitmeplan.com/img/og/fitme-br.jpg">
+<meta property="og:image" content="https://fitmeplan.com/img/og/fitmeplan-br.jpg">
 <meta name="theme-color" content="#2e6b4f" id="tc">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,7 +33,7 @@ h1, h2, p { margin:0; } h1, h2 { font-family:var(--d); font-weight:700; text-wra
 .back { width:48px; height:48px; margin-left:-12px; border:0; background:none; color:inherit; cursor:pointer; display:grid; place-items:center; border-radius:50%; } .back svg { width:26px; height:26px; }
 .back svg, .choice svg { fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
 .track { justify-self:center; width:120px; height:6px; border-radius:6px; background:#dfe5d8; overflow:hidden; } .track i { display:block; height:100%; width:0; border-radius:6px; background:var(--accent); transition:width .35s cubic-bezier(.2,.8,.2,1); }
-.brand { grid-column:1/-1; justify-self:center; display:inline-flex; align-items:center; gap:9px; font-family:var(--d); font-weight:700; font-size:25px; letter-spacing:-.02em; } .brand img { width:34px; height:34px; } .brand span { color:var(--lime); }
+.brand { grid-column:1/-1; justify-self:center; } .brand .logo { display:block; height:60px; width:179px; color:#fff; --logo-me:var(--lime); --logo-plan:var(--lime); --logo-box:rgba(0,0,0,.2); }
 
 form { flex:1; display:flex; flex-direction:column; }
 .step { flex:1; display:flex; flex-direction:column; gap:22px; padding-top:22px; animation:in .28s cubic-bezier(.2,.8,.2,1) both; } .back-dir .step { animation-name:inb; }
@@ -66,12 +66,12 @@ label.f { display:block; font-weight:600; font-size:16px; margin-bottom:7px; } .
 </head>
 <body class="start">
 <div class="app" id="app">
-  <div class="bar" id="top0"><div class="brand"><img src="/img/email/mark.png" alt=""><b>Fit<span>Me</span></b></div></div>
+  <div class="bar" id="top0"><div class="brand"><svg class="logo" viewBox="0 0 191 64" role="img" aria-label="Fitmeplan"><use href="/brand/logo.svg#l"/></svg></div></div>
   <div class="bar" id="top1" hidden><button class="back" type="button" id="back" aria-label="Voltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="track" id="track" role="progressbar" aria-label="Progresso" aria-valuemin="1" aria-valuemax="7"><i></i></div></div>
   <form id="f" novalidate>
     <section class="step hello" data-step="start">
       <h1>Oi, eu sou o Moreno</h1>
-      <p>Criei o FitMePlan para ajudar pessoas a perder peso de forma sustentável e saudável. Mas eu não sou nutricionista.</p>
+      <p>Criei o Fitmeplan para ajudar pessoas a perder peso de forma sustentável e saudável. Mas eu não sou nutricionista.</p>
       <p><b>Procuro alguém que seja, para melhorar o nosso conteúdo.</b></p>
       <button class="btn" type="submit">Sou nutricionista</button>
     </section>
@@ -85,11 +85,11 @@ label.f { display:block; font-weight:600; font-size:16px; margin-bottom:7px; } .
 
     <section class="step" data-step="deal" hidden>
       <h2 tabindex="-1">Prazer, <span data-name></span>. Minha proposta:</h2>
-      <div class="sign"><i id="ini" aria-hidden="true"></i><div><strong id="full"></strong><span>Nutricionista no FitMe</span></div></div>
+      <div class="sign"><i id="ini" aria-hidden="true"></i><div><strong id="full"></strong><span>Nutricionista no Fitmeplan</span></div></div>
       <div class="deal">
         <p><b>Você</b> revisa e melhora os textos e as receitas do site, e escreve 4 artigos novos por mês.</p>
         <p><b>Eu</b> coloco seu nome, sua foto e seu CRN no que você fizer, crio uma página sua com link para agendar consulta e falo de você no e-mail diário.</p>
-        <p><b>Ainda não é pago.</b> O FitMe é novo e não fatura. Quando faturar, combinamos um valor. Pacientes podem vir, mas não posso prometer.</p>
+        <p><b>Ainda não é pago.</b> O Fitmeplan é novo e não fatura. Quando faturar, combinamos um valor. Pacientes podem vir, mas não posso prometer.</p>
       </div>
       <button class="btn" type="submit">Quero continuar</button>
     </section>
@@ -124,7 +124,7 @@ label.f { display:block; font-weight:600; font-size:16px; margin-bottom:7px; } .
       <div><label class="f" for="phone">WhatsApp</label><input class="in" id="phone" type="tel" autocomplete="tel-national" placeholder="(11) 91234-5678" enterkeyhint="next" maxlength="30"></div>
       <div><label class="f" for="email">E-mail</label><input class="in" id="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" enterkeyhint="send" maxlength="254"></div>
       <div class="hp" aria-hidden="true"><label for="website">Site</label><input id="website" type="text" tabindex="-1" autocomplete="off"></div>
-      <div><label class="check"><input id="consent" type="checkbox"><span>Concordo que o FitMe guarde estes dados por até 6 meses para avaliar minha candidatura e falar comigo. <a href="/br/privacy.html" target="_blank" rel="noopener">Política de privacidade</a></span></label></div>
+      <div><label class="check"><input id="consent" type="checkbox"><span>Concordo que o Fitmeplan guarde estes dados por até 6 meses para avaliar minha candidatura e falar comigo. <a href="/br/privacy.html" target="_blank" rel="noopener">Política de privacidade</a></span></label></div>
       <div class="end"><button class="btn" type="submit" id="send">Enviar para o Moreno</button><p class="ferr" id="formErr" role="alert" hidden></p></div>
     </section>
 

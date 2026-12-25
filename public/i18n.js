@@ -1,4 +1,4 @@
-/* FitMe interface text. English is the page's own markup; European Portuguese (pt-PT) is applied on /pt/ and Brazilian Portuguese (pt-BR) on /br/.
+/* Fitmeplan interface text. English is the page's own markup; European Portuguese (pt-PT) is applied on /pt/ and Brazilian Portuguese (pt-BR) on /br/.
    STATIC_PT maps the page's fixed English text (and placeholder/aria-label values) to Portuguese.
    STR holds text the script builds at run time, for both languages. */
 (function () {
@@ -61,7 +61,7 @@
     'Every morning at 7:00 your time: four meals with ingredients and method, sized to': 'Todas as manhãs às 7:00 (hora local): quatro refeições com ingredientes e preparação, ajustadas a',
     'your calories': 'as tuas calorias', 'Subscribe': 'Subscrever',
     '. Plus your shopping list for the week every Saturday.': '. E, ao sábado, a lista de compras da semana.',
-    'I agree to receive a daily meal-plan email from FitMe. We store your email, time zone and calorie settings to send it, and you can unsubscribe at any time.': 'Aceito receber um email diário com o plano de refeições do FitMe. Guardamos o teu email, fuso horário e definições de calorias para o enviar, e podes cancelar a subscrição a qualquer momento.',
+    'I agree to receive a daily meal-plan email from Fitmeplan. We store your email, time zone and calorie settings to send it, and you can unsubscribe at any time.': 'Aceito receber um email diário com o plano de refeições do Fitmeplan. Guardamos o teu email, fuso horário e definições de calorias para o enviar, e podes cancelar a subscrição a qualquer momento.',
     'Optional: allow cookies that measure our ads. Same as accepting the cookie banner; you can change it anytime in Cookie settings.': 'Opcional: permitir os cookies que medem os nossos anúncios. É o mesmo que aceitar o aviso de cookies; podes mudar a qualquer momento nas Definições de cookies.',
     'Privacy policy': 'Política de privacidade',
     'See my meal plan': 'Ver o meu plano de refeições',
@@ -70,7 +70,7 @@
     'Back to my plan': 'Voltar ao meu plano',
     'Meal plan nutrition is estimated from standard ingredient values; portions are rounded for real kitchens, so daily totals land near, not exactly on, your target. Check labels if you have allergies. Not medical advice.': 'Os valores nutricionais do plano são estimados a partir de valores-padrão dos ingredientes; as porções são arredondadas para a cozinha real, por isso os totais diários ficam perto do teu objetivo, mas não exatamente nele. Confirma os rótulos se tiveres alergias. Não é aconselhamento médico.',
     // attributes
-    'FitMe home': 'Página inicial do FitMe', 'Steps': 'Passos', 'Units': 'Unidades', 'Height, feet': 'Altura, pés', 'Height, inches': 'Altura, polegadas',
+    'Fitmeplan home': 'Página inicial do Fitmeplan', 'Steps': 'Passos', 'Units': 'Unidades', 'Height, feet': 'Altura, pés', 'Height, inches': 'Altura, polegadas',
     'What do the activity levels mean?': 'O que significam os níveis de atividade?', 'Activity levels explained': 'Níveis de atividade explicados',
     'Close': 'Fechar', 'Pace': 'Ritmo', 'Suggested deficit range': 'Margem de défice sugerida',
     'Area chart of projected weight by week': 'Gráfico da evolução prevista do peso por semana',
@@ -134,7 +134,7 @@
     'Every morning at 7:00 your time: four meals with ingredients and method, sized to': 'Toda manhã às 7h (no seu horário): quatro refeições com ingredientes e modo de preparo, na medida de',
     'your calories': 'suas calorias', 'Subscribe': 'Inscrever-se',
     '. Plus your shopping list for the week every Saturday.': '. E, aos sábados, a lista de compras da semana.',
-    'I agree to receive a daily meal-plan email from FitMe. We store your email, time zone and calorie settings to send it, and you can unsubscribe at any time.': 'Aceito receber um e-mail diário com o plano de refeições do FitMe. Guardamos seu e-mail, fuso horário e configurações de calorias para enviá-lo, e você pode cancelar a inscrição a qualquer momento.',
+    'I agree to receive a daily meal-plan email from Fitmeplan. We store your email, time zone and calorie settings to send it, and you can unsubscribe at any time.': 'Aceito receber um e-mail diário com o plano de refeições do Fitmeplan. Guardamos seu e-mail, fuso horário e configurações de calorias para enviá-lo, e você pode cancelar a inscrição a qualquer momento.',
     'Optional: allow cookies that measure our ads. Same as accepting the cookie banner; you can change it anytime in Cookie settings.': 'Opcional: permitir os cookies que medem nossos anúncios. É o mesmo que aceitar o aviso de cookies; você pode mudar quando quiser nas Configurações de cookies.',
     'Privacy policy': 'Política de privacidade',
     'See my meal plan': 'Ver meu plano de refeições',
@@ -143,7 +143,7 @@
     'Back to my plan': 'Voltar ao meu plano',
     'Meal plan nutrition is estimated from standard ingredient values; portions are rounded for real kitchens, so daily totals land near, not exactly on, your target. Check labels if you have allergies. Not medical advice.': 'Os valores nutricionais das receitas são estimados a partir de valores-padrão dos ingredientes; as porções são arredondadas para a cozinha do dia a dia, então os totais diários ficam perto da sua meta, mas não exatamente nela. Confira os rótulos se tiver alergias. Não é orientação médica.',
     // attributes
-    'FitMe home': 'Página inicial do FitMe', 'Steps': 'Etapas', 'Units': 'Unidades', 'Height, feet': 'Altura, pés', 'Height, inches': 'Altura, polegadas',
+    'Fitmeplan home': 'Página inicial do Fitmeplan', 'Steps': 'Etapas', 'Units': 'Unidades', 'Height, feet': 'Altura, pés', 'Height, inches': 'Altura, polegadas',
     'What do the activity levels mean?': 'O que significam os níveis de atividade?', 'Activity levels explained': 'Níveis de atividade explicados',
     'Close': 'Fechar', 'Pace': 'Ritmo', 'Suggested deficit range': 'Faixa de déficit sugerida',
     'Area chart of projected weight by week': 'Gráfico da evolução prevista do peso por semana',
@@ -163,7 +163,7 @@
   var STR = {
     en: {
       locale: undefined, htmlLang: 'en',
-      title: 'FitMe: know exactly what to eat to lose weight',
+      title: 'Fitmeplan: know exactly what to eat to lose weight',
       weeks: function (n) { return n + (n === 1 ? ' week' : ' weeks'); },
       months: function (n) { return n + (n === 1 ? ' month' : ' months'); }, reachBy: function (w) { return 'You could reach ' + w + ' by'; }, protADay: 'protein a day', mealsLine: function (k, p) { return k + ' and ' + p + ' g of protein a day'; }, protLine: function (p) { return p + ' g protein'; }, dayLine: function (d, k, p, c, f) { return d + ' adds up to ' + k + ' and ' + p + ' of protein, with ' + c + ' g carbs and ' + f + ' g fat.'; },
       notWithin: 'not within 2 years',
@@ -204,14 +204,14 @@
         invalid_intake: 'Your daily intake looks off. Check your details above.', not_configured: 'Email sign-up opens soon. Please check back in a few days.',
         send_failed: 'We couldn’t send the confirmation email. Please try again in a moment.',
         updated: 'Done: your plan is updated. Your next email uses the new portions.', sending: 'Sending…', ok: 'Almost done: check your inbox and tap the link to confirm.', applied: "Done: you'd already confirmed this email, so your plan is updated straight away. Your next email uses the new portions.", rate: 'Too many tries. Please wait a minute and try again.',
-        error: 'Something went wrong. Please try again.', preview: 'Sign-up works on the live FitMe site (fitmeplan.com). It isn’t available in this preview.'
+        error: 'Something went wrong. Please try again.', preview: 'Sign-up works on the live Fitmeplan site (fitmeplan.com). It isn’t available in this preview.'
       },
       subscribed: 'You’re subscribed. Your first meal plan arrives tomorrow at 7:00.',
       unsubscribed: 'You’ve been unsubscribed and your details deleted.'
     },
     pt: {
       locale: 'pt-PT', htmlLang: 'pt-PT',
-      title: 'FitMe: descobre exatamente o que comer para perder peso',
+      title: 'Fitmeplan: descobre exatamente o que comer para perder peso',
       weeks: function (n) { return n + (n === 1 ? ' semana' : ' semanas'); },
       months: function (n) { return n + (n === 1 ? ' mês' : ' meses'); }, reachBy: function (w) { return 'Podes chegar aos ' + w + ' a'; }, protADay: 'de proteína por dia', mealsLine: function (k, p) { return k + ' e ' + p + ' g de proteína por dia'; }, protLine: function (p) { return p + ' g de proteína'; }, dayLine: function (d, k, p, c, f) { return d + ': ' + k + ' e ' + p + ' de proteína, com ' + c + ' g de hidratos e ' + f + ' g de gordura.'; },
       notWithin: 'não em 2 anos',
@@ -251,14 +251,14 @@
         invalid_intake: 'A tua ingestão diária parece estranha. Confirma os teus dados.', not_configured: 'A subscrição por email abre em breve. Volta dentro de alguns dias.',
         send_failed: 'Não conseguimos enviar o email de confirmação. Tenta novamente daqui a pouco.',
         updated: 'Feito: o teu plano foi atualizado. O próximo email já usa as novas porções.', sending: 'A enviar…', ok: 'Quase pronto: abre o teu email e carrega no link para confirmar.', applied: 'Feito: já tinhas confirmado este email, por isso o teu plano foi atualizado logo. O próximo email já usa as novas porções.', rate: 'Demasiadas tentativas. Espera um minuto e tenta outra vez.',
-        error: 'Algo correu mal. Tenta novamente.', preview: 'A subscrição funciona no site do FitMe (fitmeplan.com). Não está disponível nesta pré-visualização.'
+        error: 'Algo correu mal. Tenta novamente.', preview: 'A subscrição funciona no site do Fitmeplan (fitmeplan.com). Não está disponível nesta pré-visualização.'
       },
       subscribed: 'Subscrição confirmada. O teu primeiro plano de refeições chega amanhã às 7:00.',
       unsubscribed: 'Subscrição cancelada e os teus dados foram apagados.'
     },
     br: {
       locale: 'pt-BR', htmlLang: 'pt-BR',
-      title: 'FitMe: saiba exatamente o que comer para emagrecer',
+      title: 'Fitmeplan: saiba exatamente o que comer para emagrecer',
       weeks: function (n) { return n + (n === 1 ? ' semana' : ' semanas'); },
       months: function (n) { return n + (n === 1 ? ' mês' : ' meses'); }, reachBy: function (w) { return 'Você pode chegar a ' + w + ' em'; }, protADay: 'de proteína por dia', mealsLine: function (k, p) { return k + ' e ' + p + ' g de proteína por dia'; }, protLine: function (p) { return p + ' g de proteína'; }, dayLine: function (d, k, p, c, f) { return d + ': ' + k + ' e ' + p + ' de proteína, com ' + c + ' g de carboidratos e ' + f + ' g de gordura.'; },
       notWithin: 'não em 2 anos',
@@ -298,7 +298,7 @@
         invalid_intake: 'Sua ingestão diária parece estranha. Confira seus dados.', not_configured: 'A inscrição por e-mail abre em breve. Volte daqui a alguns dias.',
         send_failed: 'Não conseguimos enviar o e-mail de confirmação. Tente de novo daqui a pouco.',
         updated: 'Pronto: seu plano foi atualizado. O próximo e-mail já usa as novas porções.', sending: 'Enviando…', ok: 'Quase lá: abra seu e-mail e toque no link para confirmar.', applied: 'Pronto: você já tinha confirmado este e-mail, então seu plano foi atualizado na hora. O próximo e-mail já usa as novas porções.', rate: 'Muitas tentativas. Espere um minuto e tente de novo.',
-        error: 'Algo deu errado. Tente de novo.', preview: 'A inscrição funciona no site do FitMe (fitmeplan.com). Não está disponível nesta prévia.'
+        error: 'Algo deu errado. Tente de novo.', preview: 'A inscrição funciona no site do Fitmeplan (fitmeplan.com). Não está disponível nesta prévia.'
       },
       subscribed: 'Inscrição confirmada. Seu primeiro plano de refeições chega amanhã às 7h.',
       unsubscribed: 'Inscrição cancelada e seus dados foram apagados.'

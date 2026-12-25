@@ -1,4 +1,4 @@
-/* FitMe meal plan: Brazilian Portuguese (pt-BR) translations, used on /br/.
+/* Fitmeplan meal plan: Brazilian Portuguese (pt-BR) translations, used on /br/.
    Same shape as meals.pt.js: recipes are matched by meal slot and position, so their order must follow POOL / POOL_VEG in meals.js.
    x = the recipe's herbs/spices/seasoning lines ('~' lines), in order. */
 globalThis.FITME_MEALS_BR = {

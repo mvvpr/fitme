@@ -218,7 +218,7 @@ export const BR_EXTRA = {
   'creamy-chicken-pea-pasta': {
     intro: [
       'Macarrão cremoso sem creme de leite e sem requeijão: o molho aqui vem do queijo cottage batido, que derrete no macarrão quente e deixa tudo liso. Com frango, ervilha e espinafre, são 55 g de proteína por cerca de 600 calorias.',
-      'É uma das receitas com mais proteína do plano FitMe, e fica pronta em 20 minutos.',
+      'É uma das receitas com mais proteína do Fitmeplan, e fica pronta em 20 minutos.',
     ],
     tips: [
       'Bata o cottage no liquidificador ou mixer para o molho ficar bem liso. Amassado no garfo fica mais rústico, mas funciona.',

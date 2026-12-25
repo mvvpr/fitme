@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Your account · FitMe</title>
+<title>Your account · Fitmeplan</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
 <body>
 <div class="wrap ongreen">
 <header>
-  <a class="brand" id="home" href="/"><img src="/img/email/mark.png" alt=""><b style="font-weight:inherit">Fit<span>Me</span></b></a>
+  <a class="brand" id="home" href="/"><svg class="logo" viewBox="0 0 191 64" role="img" aria-label="Fitmeplan"><use href="/brand/logo.svg#l"/></svg></a>
 </header>
 <main id="loading"><p class="muted" data-t="loading">Loading…</p></main>
 <main id="acct" hidden>
@@ -61,7 +61,7 @@
     </div>
     <p class="err" id="lerr" role="alert" hidden></p>
   </form>
-  <p class="part" style="display:flex;gap:24px;flex-wrap:wrap;"><a class="linkbtn" id="toMeals" data-home href="/" data-t="toPlan">Go to FitMe</a><button class="linkbtn" type="button" id="out" data-t="logout">Log out</button></p>
+  <p class="part" style="display:flex;gap:24px;flex-wrap:wrap;"><a class="linkbtn" id="toMeals" data-home href="/" data-t="toPlan">Go to Fitmeplan</a><button class="linkbtn" type="button" id="out" data-t="logout">Log out</button></p>
 </main>
 </div>
 <script>
@@ -85,7 +85,7 @@
       eFail: "Sorry, we couldn't save. Please try again.",
       loading: "Loading…",
       h: "Your account",
-      toPlan: "Go to FitMe",
+      toPlan: "Go to Fitmeplan",
       logout: "Log out",
       P: {"chicken": "Chicken", "beef": "Beef", "pork": "Pork", "fish": "Fish", "eggs": "Eggs", "tofu": "Tofu", "beans": "Beans"},
       loc: "en-GB",
@@ -103,11 +103,11 @@
       planSaved: "Saved. Your next email uses these.",
       saveChanges: "Save proteins",
       intH: "Want extra help?",
-      intHint: "Tick if you're interested and FitMe may email you about it. You can untick at any time.",
+      intHint: "Tick if you're interested and Fitmeplan may email you about it. You can untick at any time.",
       profH: "Your details (optional)",
       phHint: "With country code. We won't call or message you.",
       langLead: "For your emails, your account and the whole site.",
-      pendingNote: "You haven't confirmed your email yet, so your meal plan isn't being sent. Look for the confirmation email from FitMe in your inbox."
+      pendingNote: "You haven't confirmed your email yet, so your meal plan isn't being sent. Look for the confirmation email from Fitmeplan in your inbox."
     },
     pt: {
       title: "A tua conta",
@@ -127,7 +127,7 @@
       eFail: "Não conseguimos guardar. Tenta outra vez.",
       loading: "A carregar…",
       h: "A tua conta",
-      toPlan: "Ir para o FitMe",
+      toPlan: "Ir para o Fitmeplan",
       logout: "Sair",
       P: {"chicken": "Frango", "beef": "Vaca", "pork": "Porco", "fish": "Peixe", "eggs": "Ovos", "tofu": "Tofu", "beans": "Feijão"},
       loc: "pt-PT",
@@ -145,11 +145,11 @@
       planSaved: "Guardado. O próximo email já usa estas.",
       saveChanges: "Guardar proteínas",
       intH: "Queres mais ajuda?",
-      intHint: "Assinala se tiveres interesse e o FitMe pode enviar-te um email sobre isso. Podes desmarcar quando quiseres.",
+      intHint: "Assinala se tiveres interesse e o Fitmeplan pode enviar-te um email sobre isso. Podes desmarcar quando quiseres.",
       profH: "Os teus dados (opcional)",
       phHint: "Com o indicativo do país. Não te vamos ligar nem enviar mensagens.",
       langLead: "Para os teus emails, a tua conta e todo o site.",
-      pendingNote: "Ainda não confirmaste o teu email, por isso o plano de refeições não está a ser enviado. Procura o email de confirmação do FitMe na tua caixa de entrada."
+      pendingNote: "Ainda não confirmaste o teu email, por isso o plano de refeições não está a ser enviado. Procura o email de confirmação do Fitmeplan na tua caixa de entrada."
     },
     br: {
       title: "Sua conta",
@@ -169,7 +169,7 @@
       eFail: "Não conseguimos salvar. Tente de novo.",
       loading: "Carregando…",
       h: "Sua conta",
-      toPlan: "Ir para o FitMe",
+      toPlan: "Ir para o Fitmeplan",
       logout: "Sair",
       P: {"chicken": "Frango", "beef": "Carne bovina", "pork": "Porco", "fish": "Peixe", "eggs": "Ovos", "tofu": "Tofu", "beans": "Feijão"},
       loc: "pt-BR",
@@ -187,11 +187,11 @@
       planSaved: "Salvo. O próximo e-mail já usa essas.",
       saveChanges: "Salvar proteínas",
       intH: "Quer mais ajuda?",
-      intHint: "Marque se tiver interesse e o FitMe pode te mandar um e-mail sobre isso. Você pode desmarcar quando quiser.",
+      intHint: "Marque se tiver interesse e o Fitmeplan pode te mandar um e-mail sobre isso. Você pode desmarcar quando quiser.",
       profH: "Seus dados (opcional)",
       phHint: "Com o código do país. Não vamos te ligar nem mandar mensagens.",
       langLead: "Para seus e-mails, sua conta e todo o site.",
-      pendingNote: "Você ainda não confirmou seu e-mail, então o plano de refeições não está sendo enviado. Procure o e-mail de confirmação do FitMe na sua caixa de entrada."
+      pendingNote: "Você ainda não confirmou seu e-mail, então o plano de refeições não está sendo enviado. Procure o e-mail de confirmação do Fitmeplan na sua caixa de entrada."
     }
   };
   var path = /^\/br(\/|$)/.test(location.pathname) ? 'br' : /^\/pt(\/|$)/.test(location.pathname) ? 'pt' : 'en';
@@ -201,7 +201,7 @@
   if (ck && ck[1] !== path) { location.replace(langUrl(ck[1])); return; }
   var L = T[path];
   document.documentElement.lang = path === 'br' ? 'pt-BR' : path === 'pt' ? 'pt-PT' : 'en';
-  document.title = L.title + ' · FitMe';
+  document.title = L.title + ' · Fitmeplan';
   var home = path === 'en' ? '/' : '/' + path + '/';
   document.getElementById('home').href = home;
   document.querySelectorAll('[data-t]').forEach(function (el) { el.innerHTML = L[el.dataset.t]; });

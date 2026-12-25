@@ -1,9 +1,9 @@
-// POST /api/apply — nutritionist application from /workwithus/nutri/: stores it, emails FitMe, and replies to the applicant.
+// POST /api/apply — nutritionist application from /workwithus/nutri/: stores it, emails Fitmeplan, and replies to the applicant.
 import type { Config, Context } from "@netlify/functions";
 import "../../public/email-check.js";
 import { applications, sha256, mailConfig, sendMail, renderApplicationReply, renderApplicationNotice, cleanSrc, countryOf, type Application } from "../lib/core.mts";
 
-const CONSENT_TEXT = "Concordo que o FitMe guarde estes dados por até 6 meses para avaliar minha candidatura e falar comigo. (2026-12-24)";
+const CONSENT_TEXT = "Concordo que o Fitmeplan guarde estes dados por até 6 meses para avaliar minha candidatura e falar comigo. (2026-12-24)";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const line = (v: unknown, max: number) => (typeof v === "string" ? v : "").replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
 

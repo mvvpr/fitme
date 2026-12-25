@@ -39,11 +39,11 @@ export const SPRINT_GUIDES = [
     sources: BREAKFAST_SOURCES,
     en: {
       slug: 'high-protein-breakfast',
-      title: 'High protein breakfast ideas for weight loss (24 g+ protein) | FitMe',
+      title: 'High protein breakfast ideas for weight loss (24 g+ protein) | Fitmeplan',
       description: '6 high protein breakfasts with 24 g of protein or more, the calories in each, and the simple breakfast I ate every day while losing 12 kg.',
       h1: 'High protein breakfast: 6 ideas with 24 g of protein or more',
       faqHeading: 'Questions people ask', sourcesLabel: 'Sources',
-      body: `A high protein breakfast that helps you lose weight does two things: it gives you real protein, and it fits inside your calories for the day. Below is the breakfast I ate almost every day while losing 12 kg, the 6 breakfasts in the FitMe plan, and the morning habits that quietly cost you calories.
+      body: `A high protein breakfast that helps you lose weight does two things: it gives you real protein, and it fits inside your calories for the day. Below is the breakfast I ate almost every day while losing 12 kg, the 6 breakfasts in the Fitmeplan, and the morning habits that quietly cost you calories.
 
 ### My everyday breakfast
 
@@ -65,7 +65,7 @@ In a [2013 study](https://pmc.ncbi.nlm.nih.gov/articles/PMC3718776/), overweight
 
 What matters most is your total for the day. In a [2022 trial](https://pmc.ncbi.nlm.nih.gov/articles/PMC9605877/), people on the same calories lost the same weight whether their biggest meal was breakfast or dinner, but a big breakfast left them less hungry. If mornings are when you're hungriest, put the protein there.
 
-### 6 high protein breakfasts from the FitMe plan
+### 6 high protein breakfasts from the Fitmeplan
 
 Each has 24 g of protein or more and uses supermarket ingredients.
 
@@ -104,7 +104,7 @@ Pick one combination and repeat it all week. That's what helped me most: breakfa
 
 **Can I have whey protein for breakfast?** Yes. It isn't required and doesn't speed up weight loss: it's just an easy way to get protein in. The trick is finding a flavour you like.
 
-**How many calories should breakfast be?** It depends on your total. Mine was 250 to 400 kcal; the FitMe breakfasts are 410 to 570 kcal and get scaled to your calories in the plan.
+**How many calories should breakfast be?** It depends on your total. Mine was 250 to 400 kcal; the Fitmeplan breakfasts are 410 to 570 kcal and get scaled to your calories in the plan.
 
 For more foods to build meals from, see the [high protein low calorie foods list](/guides/high-protein-foods/). For the afternoon, see [low calorie snacks that keep you full](/guides/low-calorie-snacks/).
 
@@ -114,11 +114,11 @@ For more foods to build meals from, see the [high protein low calorie foods list
     },
     pt: {
       slug: 'pequeno-almoco-saudavel',
-      title: 'Pequeno-almoço saudável para emagrecer: 6 ideias com muita proteína | FitMe',
+      title: 'Pequeno-almoço saudável para emagrecer: 6 ideias com muita proteína | Fitmeplan',
       description: 'Pequeno-almoço saudável para perder peso: 6 receitas com 24 g de proteína ou mais, calorias por dose e o pequeno-almoço simples que eu comia todos os dias.',
       h1: 'Pequeno-almoço saudável: 6 ideias com muita proteína',
       faqHeading: 'Perguntas frequentes', sourcesLabel: 'Fontes',
-      body: `Um pequeno-almoço saudável que ajuda a perder peso tem duas coisas: proteína a sério e calorias que cabem no teu dia. Em baixo está o pequeno-almoço que comi quase todos os dias enquanto perdia 12 kg, as 6 opções do plano FitMe e os erros que mais pesam de manhã.
+      body: `Um pequeno-almoço saudável que ajuda a perder peso tem duas coisas: proteína a sério e calorias que cabem no teu dia. Em baixo está o pequeno-almoço que comi quase todos os dias enquanto perdia 12 kg, as 6 opções do Fitmeplan e os erros que mais pesam de manhã.
 
 ### O meu pequeno-almoço de todos os dias
 
@@ -140,7 +140,7 @@ Num [estudo de 2013](https://pmc.ncbi.nlm.nih.gov/articles/PMC3718776/), jovens 
 
 O que conta é o total do dia. Num [ensaio de 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9605877/), quem comeu as mesmas calorias perdeu o mesmo peso com um pequeno-almoço grande ou com um jantar grande, mas o pequeno-almoço grande deixou as pessoas com menos fome. Se a manhã é a tua hora de fome, põe a proteína aí.
 
-### 6 pequenos-almoços do plano FitMe
+### 6 pequenos-almoços do Fitmeplan
 
 Todos têm 24 g de proteína ou mais e usam ingredientes de supermercado.
 
@@ -179,7 +179,7 @@ Escolhe uma combinação e repete durante a semana. Foi o que mais me ajudou: o 
 
 **Posso tomar whey ao pequeno-almoço?** Podes. Não é obrigatório e não acelera a perda de peso: é só uma forma prática de garantir proteína. O segredo é encontrar um sabor de que gostes.
 
-**Quantas calorias deve ter o pequeno-almoço?** Depende do teu total. O meu ficava entre 250 e 400 kcal; as opções do FitMe ficam entre 410 e 570 kcal e são ajustadas às tuas calorias no plano.
+**Quantas calorias deve ter o pequeno-almoço?** Depende do teu total. O meu ficava entre 250 e 400 kcal; as opções do Fitmeplan ficam entre 410 e 570 kcal e são ajustadas às tuas calorias no plano.
 
 Para mais alimentos com proteína, vê os [alimentos ricos em proteína](/pt/guias/alimentos-ricos-em-proteina/). Para o lanche, vê os [snacks saudáveis para emagrecer](/pt/guias/snacks-saudaveis-para-emagrecer/).
 
@@ -189,11 +189,11 @@ Para mais alimentos com proteína, vê os [alimentos ricos em proteína](/pt/gui
     },
     br: {
       slug: 'cafe-da-manha-fit',
-      title: 'Café da manhã fit: 6 ideias com 24 g de proteína ou mais | FitMe',
+      title: 'Café da manhã fit: 6 ideias com 24 g de proteína ou mais | Fitmeplan',
       description: 'Café da manhã fit para emagrecer: 6 receitas com 24 g de proteína ou mais, calorias por porção e o café da manhã simples que eu comia todo dia.',
       h1: 'Café da manhã fit: 6 ideias com muita proteína',
       faqHeading: 'Perguntas frequentes', sourcesLabel: 'Fontes',
-      body: `Um café da manhã fit que ajuda a emagrecer tem duas coisas: proteína de verdade e calorias que cabem no seu dia. Abaixo está o café da manhã que eu comi quase todos os dias enquanto perdia 12 kg, as 6 opções do cardápio FitMe e os erros que mais pesam de manhã.
+      body: `Um café da manhã fit que ajuda a emagrecer tem duas coisas: proteína de verdade e calorias que cabem no seu dia. Abaixo está o café da manhã que eu comi quase todos os dias enquanto perdia 12 kg, as 6 opções do cardápio Fitmeplan e os erros que mais pesam de manhã.
 
 ### O meu café da manhã de todo dia
 
@@ -215,7 +215,7 @@ Num [estudo de 2013](https://pmc.ncbi.nlm.nih.gov/articles/PMC3718776/), jovens 
 
 O que manda é o total do dia. Num [ensaio de 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9605877/), quem comeu as mesmas calorias perdeu o mesmo peso com o café da manhã grande ou com o jantar grande, mas o café da manhã grande deixou as pessoas com menos fome. Se a manhã é a sua hora de fome, coloque a proteína ali.
 
-### 6 cafés da manhã fit do cardápio FitMe
+### 6 cafés da manhã fit do cardápio Fitmeplan
 
 Todos têm 24 g de proteína ou mais e usam ingredientes de supermercado.
 
@@ -254,7 +254,7 @@ Escolha uma combinação e repita durante a semana. Foi o que mais me ajudou: o 
 
 **Posso tomar whey no café da manhã?** Pode. Não é obrigatório e não acelera o emagrecimento: é só um jeito prático de garantir proteína. O segredo é achar um sabor que você goste.
 
-**Quantas calorias deve ter o café da manhã?** Depende do seu total. O meu ficava entre 250 e 400 kcal; as opções do FitMe ficam entre 410 e 570 kcal e são ajustadas às suas calorias no plano.
+**Quantas calorias deve ter o café da manhã?** Depende do seu total. O meu ficava entre 250 e 400 kcal; as opções do Fitmeplan ficam entre 410 e 570 kcal e são ajustadas às suas calorias no plano.
 
 Para mais alimentos com proteína, veja os [alimentos ricos em proteína](/br/guias/alimentos-ricos-em-proteina/). Para o lanche da tarde, veja os [lanches para emagrecer](/br/guias/lanches-para-emagrecer/).
 
@@ -269,7 +269,7 @@ Para mais alimentos com proteína, veja os [alimentos ricos em proteína](/br/gu
     sources: TEN_KG_SOURCES,
     en: {
       slug: 'how-long-to-lose-10kg',
-      title: 'How long does it take to lose 10 kg? An honest answer | FitMe',
+      title: 'How long does it take to lose 10 kg? An honest answer | Fitmeplan',
       description: 'How long it takes to lose 10 kg (about 22 lb) safely, why "10 kg in a month" doesn\'t add up, and how I lost 12 kg in about 3 months. Work out your own date.',
       h1: 'How long does it take to lose 10 kg?',
       faqHeading: 'Questions people ask', sourcesLabel: 'Sources',
@@ -286,7 +286,7 @@ Para mais alimentos com proteína, veja os [alimentos ricos em proteína](/br/gu
 | 0.75 kg (1.5 lb) | 825 kcal | about 13 weeks |
 | 1 kg (2 lb) | 1,100 kcal | about 10 weeks |
 
-The table uses the classic rule of about 7,700 kcal per kg of fat. It's a simplification: [diet studies](https://pmc.ncbi.nlm.nih.gov/articles/PMC3810417/) show weight doesn't come off in a straight line. As you get lighter you burn less, so loss slows down. The [FitMe calculator](/calorie-deficit-calculator/) allows for that and gives you your own date.
+The table uses the classic rule of about 7,700 kcal per kg of fat. It's a simplification: [diet studies](https://pmc.ncbi.nlm.nih.gov/articles/PMC3810417/) show weight doesn't come off in a straight line. As you get lighter you burn less, so loss slows down. The [Fitmeplan calculator](/calorie-deficit-calculator/) allows for that and gives you your own date.
 
 ### Why the first month fools you
 
@@ -298,7 +298,7 @@ So I didn't go by the scale alone. What really kept me going was the mirror. My 
 
 Losing 10 kg in 30 days means about 2.3 kg a week. By the same rule that needs a deficit of more than 2,500 kcal a day, which is more than many people eat in a whole day. And part of what comes off in the first month is water, which comes back.
 
-FitMe never sets your calories below 1,200 a day for women or 1,500 for men. A pace you can keep beats a fast one you drop.
+Fitmeplan never sets your calories below 1,200 a day for women or 1,500 for men. A pace you can keep beats a fast one you drop.
 
 ### What actually moved the scale
 
@@ -332,7 +332,7 @@ For the basics behind all this, read the [calorie deficit guide](/guides/calorie
     },
     pt: {
       slug: 'quanto-tempo-para-perder-10-kg',
-      title: 'Quanto tempo demora a perder 10 kg? A resposta honesta | FitMe',
+      title: 'Quanto tempo demora a perder 10 kg? A resposta honesta | Fitmeplan',
       description: 'Quanto tempo demora a perder 10 kg com saúde, porque "10 kg num mês" não bate certo e como perdi 12 kg em cerca de 3 meses. Calcula a tua data.',
       h1: 'Quanto tempo demora a perder 10 kg?',
       faqHeading: 'Perguntas frequentes', sourcesLabel: 'Fontes',
@@ -349,7 +349,7 @@ For the basics behind all this, read the [calorie deficit guide](/guides/calorie
 | 0,75 kg | 825 kcal | cerca de 13 semanas |
 | 1 kg | 1100 kcal | cerca de 10 semanas |
 
-A tabela usa a regra clássica de cerca de 7700 kcal por kg de gordura. É uma simplificação: [estudos com dieta](https://pmc.ncbi.nlm.nih.gov/articles/PMC3810417/) mostram que o peso não desce em linha reta. À medida que ficas mais leve, gastas menos e a perda abranda. A [calculadora do FitMe](/pt/calculadora-defice-calorico/) já conta com isso e mostra a tua própria data.
+A tabela usa a regra clássica de cerca de 7700 kcal por kg de gordura. É uma simplificação: [estudos com dieta](https://pmc.ncbi.nlm.nih.gov/articles/PMC3810417/) mostram que o peso não desce em linha reta. À medida que ficas mais leve, gastas menos e a perda abranda. A [calculadora do Fitmeplan](/pt/calculadora-defice-calorico/) já conta com isso e mostra a tua própria data.
 
 ### Porque é que o primeiro mês engana
 
@@ -361,7 +361,7 @@ Por isso não me guiava só pela balança. O que mais me motivava era o espelho.
 
 Perder 10 kg em 30 dias seria cerca de 2,3 kg por semana. Pela mesma regra, isso pede um défice de mais de 2500 kcal por dia, mais do que muita gente come num dia inteiro. Parte do que desce no primeiro mês é água, que volta.
 
-O FitMe nunca põe as tuas calorias abaixo de 1200 por dia para mulheres ou 1500 para homens. Um ritmo que consegues manter vale mais do que um rápido que abandonas.
+O Fitmeplan nunca põe as tuas calorias abaixo de 1200 por dia para mulheres ou 1500 para homens. Um ritmo que consegues manter vale mais do que um rápido que abandonas.
 
 ### O que fez a balança mexer
 
@@ -395,7 +395,7 @@ Para perceber a base de tudo, lê o guia do [défice calórico](/pt/guias/defice
     },
     br: {
       slug: 'como-perder-10kg', updated: '2026-12-20',
-      title: 'Como perder 10 kg: em 1 mês ou em 3 meses? A conta real | FitMe',
+      title: 'Como perder 10 kg: em 1 mês ou em 3 meses? A conta real | Fitmeplan',
       description: 'Quanto tempo leva para perder 10 kg com saúde, quanto dá para perder em 1 mês e em 3 meses, e como eu perdi 12 kg em cerca de 3 meses. Calcule a sua data.',
       h1: 'Quanto tempo leva para perder 10 kg?',
       faqHeading: 'Perguntas frequentes', sourcesLabel: 'Fontes',
@@ -412,7 +412,7 @@ Para perceber a base de tudo, lê o guia do [défice calórico](/pt/guias/defice
 | 0,75 kg | 825 kcal | cerca de 13 semanas |
 | 1 kg | 1.100 kcal | cerca de 10 semanas |
 
-A tabela usa a regra clássica de cerca de 7.700 kcal por kg de gordura. É uma simplificação: [estudos com dieta](https://pmc.ncbi.nlm.nih.gov/articles/PMC3810417/) mostram que o peso não cai em linha reta. Conforme você fica mais leve, gasta menos e a perda desacelera. A [calculadora do FitMe](/br/calculadora-deficit-calorico/) já leva isso em conta e mostra a sua própria data.
+A tabela usa a regra clássica de cerca de 7.700 kcal por kg de gordura. É uma simplificação: [estudos com dieta](https://pmc.ncbi.nlm.nih.gov/articles/PMC3810417/) mostram que o peso não cai em linha reta. Conforme você fica mais leve, gasta menos e a perda desacelera. A [calculadora do Fitmeplan](/br/calculadora-deficit-calorico/) já leva isso em conta e mostra a sua própria data.
 
 ### Por que o primeiro mês engana
 
@@ -436,7 +436,7 @@ No primeiro mês a balança pode mostrar um pouco mais, por causa da água. Os 1
 
 Perder 10 kg em 30 dias seria cerca de 2,3 kg por semana. Pela mesma regra, isso pede um déficit de mais de 2.500 kcal por dia, mais do que muita gente come no dia inteiro. Uma parte do que cai no primeiro mês é água, que volta.
 
-O FitMe nunca coloca as suas calorias abaixo de 1.200 por dia para mulheres ou 1.500 para homens. Um ritmo que você consegue manter vale mais do que um rápido que você abandona.
+O Fitmeplan nunca coloca as suas calorias abaixo de 1.200 por dia para mulheres ou 1.500 para homens. Um ritmo que você consegue manter vale mais do que um rápido que você abandona.
 
 ### O que fez a balança mexer
 
@@ -477,7 +477,7 @@ Para entender a base de tudo, leia o guia do [déficit calórico](/br/guias/defi
     sources: NLW_SOURCES,
     en: {
       slug: 'not-losing-weight-calorie-deficit',
-      title: 'Not losing weight in a calorie deficit? 7 reasons | FitMe',
+      title: 'Not losing weight in a calorie deficit? 7 reasons | Fitmeplan',
       description: 'Eating less but the scale won\'t move? The 7 most common reasons, from portions you don\'t weigh to weekends, and what finally moved it for me.',
       h1: 'Not losing weight in a calorie deficit? 7 reasons',
       faqHeading: 'Questions people ask', sourcesLabel: 'Sources',
@@ -555,7 +555,7 @@ For how to set your deficit in the first place, read the [calorie deficit guide]
     },
     pt: {
       slug: 'nao-consigo-emagrecer',
-      title: 'Não consigo emagrecer em défice calórico: 7 razões | FitMe',
+      title: 'Não consigo emagrecer em défice calórico: 7 razões | Fitmeplan',
       description: 'Comes menos mas a balança não mexe? As 7 razões mais comuns, das doses que não pesas aos fins de semana, e o que finalmente resultou comigo.',
       h1: 'Não consigo emagrecer em défice calórico: 7 razões',
       faqHeading: 'Perguntas frequentes', sourcesLabel: 'Fontes',
@@ -633,7 +633,7 @@ Para definires o teu défice desde o início, lê o guia do [défice calórico](
     },
     br: {
       slug: 'nao-consigo-emagrecer',
-      title: 'Estou em déficit calórico e não emagreço: 7 motivos | FitMe',
+      title: 'Estou em déficit calórico e não emagreço: 7 motivos | Fitmeplan',
       description: 'Comendo menos e a balança não sai do lugar? Os 7 motivos mais comuns, das porções que você não pesa até o fim de semana, e o que funcionou para mim.',
       h1: 'Estou em déficit calórico e não emagreço: 7 motivos',
       faqHeading: 'Perguntas frequentes', sourcesLabel: 'Fontes',
@@ -716,7 +716,7 @@ Para definir seu déficit desde o começo, leia o guia de [déficit calórico](/
     sources: XMAS_SOURCES,
     en: {
       slug: 'christmas-without-weight-gain',
-      title: 'How not to gain weight at Christmas (and still enjoy dinner) | FitMe',
+      title: 'How not to gain weight at Christmas (and still enjoy dinner) | Fitmeplan',
       description: 'Enjoy Christmas Eve and Christmas Day, then go back to your plan on the 26th. How much weight people really gain over the holidays, and why two days don\'t undo a deficit.',
       h1: 'How not to gain weight at Christmas',
       faqHeading: 'Questions people ask', sourcesLabel: 'Sources',
@@ -742,7 +742,7 @@ What the scale shows on the 26th is largely water. Your body stores extra carboh
 - **Leftovers go into the plan.** Roast meat makes the protein for tomorrow's lunch. Sweets get split into portions and counted, not finished in one go.
 - **Judge by the week, not the day.** If you weigh yourself, compare next week with this one, not with the 23rd.
 
-If you get the FitMe daily email, the 26th already comes with that day's menu. You don't have to decide anything.
+If you get the Fitmeplan daily email, the 26th already comes with that day's menu. You don't have to decide anything.
 
 ### And New Year?
 
@@ -764,7 +764,7 @@ For the basics, read the [calorie deficit guide](/guides/calorie-deficit/), or t
     },
     br: {
       slug: 'natal-sem-engordar',
-      title: 'Como não engordar no Natal (sem abrir mão da ceia) | FitMe',
+      title: 'Como não engordar no Natal (sem abrir mão da ceia) | Fitmeplan',
       description: 'Como não engordar no Natal: aproveite a ceia do dia 24 e o almoço do dia 25 e volte ao plano no dia 26. Quanto se engorda de verdade nas festas e o que fazer depois.',
       h1: 'Como não engordar no Natal',
       faqHeading: 'Perguntas frequentes', sourcesLabel: 'Fontes',
@@ -790,7 +790,7 @@ O que a balança mostra no dia 26 é, em boa parte, água. O corpo guarda o carb
 - **As sobras entram no plano.** A carne assada vira a proteína da marmita do dia seguinte. Panetone e doces, divida em porções e conte, em vez de acabar com tudo de uma vez.
 - **Olhe a semana, não o dia.** Se for se pesar, compare com a semana seguinte, não com o dia 23.
 
-Se você recebe o cardápio do FitMe por e-mail, o dia 26 já chega com o cardápio do dia. Não precisa decidir nada.
+Se você recebe o cardápio do Fitmeplan por e-mail, o dia 26 já chega com o cardápio do dia. Não precisa decidir nada.
 
 ### E o Ano Novo?
 

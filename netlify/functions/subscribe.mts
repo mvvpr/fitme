@@ -6,7 +6,7 @@ import "../../public/email-check.js";
 import { subscribers, sha256, subKey, tokKey, unsKey, newToken, validTimeZone, mailConfig, sendMail, renderConfirmEmail, sendMetaEvents, sendPinterestEvents, requestUser, FBP_RE, FBC_RE, EPIK_RE, EVENT_ID_RE, asLang, cleanProts, cleanSrc, countryOf, currentUser, renderPlanUpdatedEmail, sitePath, sessKey, sessionHeaders, SESSION_TTL_MS, type Subscriber } from "../lib/core.mts";
 import { verifyGoogle, isJson, type GoogleUser } from "../lib/google.mts";
 
-const CONSENT_TEXT = "I agree to receive a daily meal-plan email from FitMe. We store your email, time zone and calorie settings to send it, and you can unsubscribe at any time. (privacy policy version 2026-11-13)";
+const CONSENT_TEXT = "I agree to receive a daily meal-plan email from Fitmeplan. We store your email, time zone and calorie settings to send it, and you can unsubscribe at any time. (privacy policy version 2026-11-13)";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export default async (req: Request, context: Context) => {

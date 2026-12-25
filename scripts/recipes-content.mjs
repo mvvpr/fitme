@@ -8,23 +8,23 @@ import { RECIPES_2, SCHEMA_2 } from './recipes-content-2.mjs';
 
 export const HUB = {
   en: {
-    path: '/recipes/', title: 'High protein recipes for weight loss | FitMe',
+    path: '/recipes/', title: 'High protein recipes for weight loss | Fitmeplan',
     h1: 'High protein recipes',
     description: 'Simple high protein breakfasts, main meals and snacks with calories and macros per portion, made with supermarket ingredients.',
-    intro: 'Every recipe here is in the FitMe meal plan. They use ingredients you can find in any supermarket, and each one shows calories, protein, carbs and fat per portion.',
+    intro: 'Every recipe here is in the Fitmeplan meal plan. They use ingredients you can find in any supermarket, and each one shows calories, protein, carbs and fat per portion.',
     breakfast: 'Breakfasts', main: 'Lunch and dinner', snack: 'Snacks',
     cta: 'Get a free week of these meals, sized to your goal', ctaHref: '/',
   },
   pt: {
-    path: '/pt/receitas/', title: 'Receitas saudáveis e proteicas para perder peso | FitMe',
+    path: '/pt/receitas/', title: 'Receitas saudáveis e proteicas para perder peso | Fitmeplan',
     h1: 'Receitas saudáveis e proteicas',
     description: 'Pequenos-almoços, refeições e lanches ricos em proteína, com calorias e macros por dose, feitos com ingredientes de supermercado.',
-    intro: 'Todas estas receitas fazem parte do plano FitMe. Usam ingredientes que encontras em qualquer supermercado e cada uma mostra as calorias, a proteína, os hidratos e a gordura por dose.',
+    intro: 'Todas estas receitas fazem parte do Fitmeplan. Usam ingredientes que encontras em qualquer supermercado e cada uma mostra as calorias, a proteína, os hidratos e a gordura por dose.',
     breakfast: 'Pequenos-almoços', main: 'Almoço e jantar', snack: 'Lanches',
     cta: 'Recebe uma semana destas refeições, ajustada ao teu objetivo', ctaHref: '/pt/',
   },
   br: {
-    path: '/br/receitas/', title: 'Receitas fit fáceis para emagrecer, com calorias e proteína | FitMe',
+    path: '/br/receitas/', title: 'Receitas fit fáceis para emagrecer, com calorias e proteína | Fitmeplan',
     h1: 'Receitas fit fáceis e com bastante proteína',
     description: '39 receitas fit para emagrecer: almoço, jantar, café da manhã e lanche, com calorias e proteína por porção. Muitas ficam prontas em até 20 minutos.',
     intro: 'São 39 receitas fitness simples, feitas com ingredientes de supermercado, do almoço da semana ao bolo de banana fit. Cada uma mostra calorias, proteína, carboidratos e gordura por porção.',
@@ -40,7 +40,7 @@ export const RECIPES = [
     en: {
       slug: 'high-protein-chicken-curry',
       h1: 'High protein chicken curry with chickpeas and spinach',
-      title: 'High protein chicken curry (51 g protein, 30 min) | FitMe',
+      title: 'High protein chicken curry (51 g protein, 30 min) | Fitmeplan',
       description: 'A chicken, chickpea and spinach curry with 51 g of protein per portion and about 605 calories, rice included. One pan, 30 minutes.',
       intro: ['This is the curry for a weeknight when you want something that feels like a takeaway. Chicken and chickpeas together give you 51 g of protein per portion. Greek yogurt stirred in at the end does the job of cream.'],
       fits: 'At about 605 kcal, this curry is roughly a third of an 1,800-calorie day, so it works as a main meal for most people in a calorie deficit. The protein is what keeps you full until the next meal.',
@@ -49,7 +49,7 @@ export const RECIPES = [
     pt: {
       slug: 'caril-de-frango-proteico',
       h1: 'Caril de frango proteico com grão e espinafres',
-      title: 'Caril de frango proteico (51 g de proteína, 30 min) | FitMe',
+      title: 'Caril de frango proteico (51 g de proteína, 30 min) | Fitmeplan',
       description: 'Caril de frango com grão e espinafres: 51 g de proteína e cerca de 605 calorias por dose, já com o arroz. Uma panela, 30 minutos.',
       intro: ['Um caril para um dia de semana, com o conforto de um take-away e muito menos gordura. O frango e o grão dão 51 g de proteína por dose. No fim, o iogurte grego faz o papel das natas.'],
       fits: 'Com cerca de 605 kcal, este caril ocupa mais ou menos um terço de um dia de 1800 calorias. Funciona bem como refeição principal para quem está em deficit calórico (ou défice calórico), e a proteína ajuda a chegar saciado à refeição seguinte.',
@@ -58,7 +58,7 @@ export const RECIPES = [
     br: {
       slug: 'curry-de-frango-fit',
       h1: 'Curry de frango fit com grão-de-bico e espinafre',
-      title: 'Curry de frango fit (51 g de proteína, 30 min) | FitMe',
+      title: 'Curry de frango fit (51 g de proteína, 30 min) | Fitmeplan',
       description: 'Curry de frango com grão-de-bico e espinafre: 51 g de proteína e cerca de 605 calorias por porção, com o arroz. Uma panela só, 30 minutos.',
       intro: ['Um curry para o meio da semana, com cara de comida de restaurante e bem menos gordura. Frango e grão-de-bico juntos dão 51 g de proteína por porção. No final, o iogurte grego entra no lugar do creme de leite.'],
       fits: 'Com cerca de 605 kcal, este curry é mais ou menos um terço de um dia de 1.800 calorias. Funciona como refeição principal para quem está em deficit calórico, e a proteína segura a fome até a próxima refeição.',
@@ -70,7 +70,7 @@ export const RECIPES = [
     en: {
       slug: 'lemon-garlic-chicken-traybake',
       h1: 'Lemon and garlic chicken traybake with potatoes and broccoli',
-      title: 'Lemon garlic chicken traybake (42 g protein) | FitMe',
+      title: 'Lemon garlic chicken traybake (42 g protein) | Fitmeplan',
       description: 'A one-tray lemon and garlic chicken with potatoes and broccoli: 42 g of protein and about 465 calories per portion. Good cold for lunch the next day.',
       intro: ['One tray, five main ingredients and very little washing up. You get 42 g of protein for about 465 calories, potatoes included. It is just as good cold, so it is worth making a double batch for tomorrow\'s lunch.'],
       fits: 'At about 465 kcal, this is around a quarter of an 1,800-calorie day. That leaves plenty of room for breakfast, a snack and another main meal while staying in a deficit.',
@@ -79,7 +79,7 @@ export const RECIPES = [
     pt: {
       slug: 'frango-com-limao-e-alho-no-forno',
       h1: 'Frango com limão e alho no forno, com batatas e brócolos',
-      title: 'Frango com limão e alho no forno (42 g de proteína) | FitMe',
+      title: 'Frango com limão e alho no forno (42 g de proteína) | Fitmeplan',
       description: 'Frango no forno com limão, alho, batatas e brócolos, tudo num só tabuleiro: 42 g de proteína e cerca de 465 calorias por dose.',
       intro: ['Um tabuleiro, cinco ingredientes principais e quase nada para lavar. São 42 g de proteína e cerca de 465 calorias por dose, já com as batatas. Frio também sabe bem, por isso vale a pena fazer a dobrar e levar para o almoço do dia seguinte.'],
       fits: 'Com cerca de 465 kcal, este prato é mais ou menos um quarto de um dia de 1800 calorias. Sobra espaço para o pequeno-almoço, um lanche e outra refeição sem sair do deficit calórico.',
@@ -88,7 +88,7 @@ export const RECIPES = [
     br: {
       slug: 'frango-com-limao-e-alho-fit',
       h1: 'Frango com limão e alho, batata e brócolis: receita fit para marmita',
-      title: 'Frango com limão e alho, batata e brócolis (42 g de proteína) | FitMe',
+      title: 'Frango com limão e alho, batata e brócolis (42 g de proteína) | Fitmeplan',
       description: 'Receita fit de frango assado com batata e brócolis: 42 g de proteína e cerca de 465 calorias por porção. Uma assadeira só, e vira marmita.',
       intro: ['Uma assadeira, cinco ingredientes principais e quase nada para lavar depois. São 42 g de proteína e cerca de 465 calorias por porção, com a batata incluída. Frio, fica ótimo no almoço do dia seguinte, então vale fazer em dobro.'],
       fits: 'Com cerca de 465 kcal, este prato é cerca de um quarto de um dia de 1.800 calorias. Sobra espaço para café da manhã, lanche e jantar sem sair do deficit calórico.',
@@ -100,7 +100,7 @@ export const RECIPES = [
     en: {
       slug: 'high-protein-beef-chilli',
       h1: 'High protein beef and black bean chilli',
-      title: 'High protein beef chilli with black beans (44 g protein) | FitMe',
+      title: 'High protein beef chilli with black beans (44 g protein) | Fitmeplan',
       description: 'A lean beef and black bean chilli with 44 g of protein and about 595 calories per portion, rice included. Easy to double and freeze.',
       intro: ['Lean mince and black beans make a chilli that is filling without being heavy: 44 g of protein per portion, rice included. Smoked paprika and cumin do most of the work, so it tastes like it cooked for hours even though it takes 35 minutes.'],
       fits: 'At about 595 kcal, this chilli is roughly a third of an 1,800-calorie day. It is a good dinner after a long day, and doubling the batch gives you a ready meal for later in the week.',
@@ -109,7 +109,7 @@ export const RECIPES = [
     pt: {
       slug: 'chili-de-carne-com-feijao-preto',
       h1: 'Chili de carne de vaca magra com feijão preto',
-      title: 'Chili de carne com feijão preto (44 g de proteína) | FitMe',
+      title: 'Chili de carne com feijão preto (44 g de proteína) | Fitmeplan',
       description: 'Chili de carne picada de vaca magra com feijão preto: 44 g de proteína e cerca de 595 calorias por dose, com arroz. Fácil de fazer a dobrar.',
       intro: ['Carne picada magra e feijão preto dão um chili que enche sem pesar: 44 g de proteína por dose, já com o arroz. O pimentão-doce fumado e os cominhos fazem quase todo o trabalho, e em 35 minutos parece que esteve horas ao lume.'],
       fits: 'Com cerca de 595 kcal, este chili é mais ou menos um terço de um dia de 1800 calorias. É um bom jantar depois de um dia longo, e se fizeres a dobrar ficas com uma refeição pronta para outro dia.',
@@ -118,7 +118,7 @@ export const RECIPES = [
     br: {
       slug: 'chili-de-carne-com-feijao-preto',
       h1: 'Chili de carne magra com feijão preto',
-      title: 'Chili de carne magra com feijão preto (44 g de proteína) | FitMe',
+      title: 'Chili de carne magra com feijão preto (44 g de proteína) | Fitmeplan',
       description: 'Chili de carne moída magra com feijão preto: 44 g de proteína e cerca de 595 calorias por porção, com arroz. Rende bem para congelar.',
       intro: ['Patinho moído e feijão preto fazem um chili que sustenta sem pesar: 44 g de proteína por porção, com o arroz. A páprica defumada e o cominho fazem quase todo o trabalho, e em 35 minutos parece que ficou horas no fogo.'],
       fits: 'Com cerca de 595 kcal, este chili é mais ou menos um terço de um dia de 1.800 calorias. É um bom jantar para depois de um dia corrido, e fazendo em dobro você já deixa uma marmita pronta.',
@@ -130,7 +130,7 @@ export const RECIPES = [
     en: {
       slug: 'turkey-meatballs-wholewheat-spaghetti',
       h1: 'Turkey meatballs with wholewheat spaghetti',
-      title: 'High protein turkey meatballs with spaghetti (45 g protein) | FitMe',
+      title: 'High protein turkey meatballs with spaghetti (45 g protein) | Fitmeplan',
       description: 'Turkey meatballs in tomato sauce with wholewheat spaghetti: 45 g of protein and about 545 calories per portion. Ready in 35 minutes.',
       intro: ['Spaghetti and meatballs still fit a calorie deficit when the mince is turkey and the portion of pasta is measured. This version has 45 g of protein for about 545 calories, with spinach folded into the sauce.'],
       fits: 'At about 545 kcal, this is a little under a third of an 1,800-calorie day. It is a filling dinner that does not feel like diet food.',
@@ -139,7 +139,7 @@ export const RECIPES = [
     pt: {
       slug: 'almondegas-de-peru-com-esparguete',
       h1: 'Almôndegas de peru com esparguete integral',
-      title: 'Almôndegas de peru com esparguete (45 g de proteína) | FitMe',
+      title: 'Almôndegas de peru com esparguete (45 g de proteína) | Fitmeplan',
       description: 'Almôndegas de peru em molho de tomate com esparguete integral: 45 g de proteína e cerca de 545 calorias por dose. Prontas em 35 minutos.',
       intro: ['Esparguete com almôndegas também cabe num deficit calórico, desde que a carne seja de peru e a massa seja pesada. Esta versão tem 45 g de proteína e cerca de 545 calorias, com espinafres no molho.'],
       fits: 'Com cerca de 545 kcal, este prato fica um pouco abaixo de um terço de um dia de 1800 calorias. É um jantar que sacia e não sabe a comida de dieta.',
@@ -148,7 +148,7 @@ export const RECIPES = [
     br: {
       slug: 'almondegas-de-peru-com-espaguete-integral',
       h1: 'Almôndegas de peru com espaguete integral',
-      title: 'Almôndegas de peru com espaguete integral (45 g de proteína) | FitMe',
+      title: 'Almôndegas de peru com espaguete integral (45 g de proteína) | Fitmeplan',
       description: 'Almôndegas de peru ao molho de tomate com espaguete integral: 45 g de proteína e cerca de 545 calorias por porção. Prontas em 35 minutos.',
       intro: ['Macarrão com almôndega também cabe no deficit calórico, desde que a carne seja de peru e o macarrão seja pesado. Esta versão tem 45 g de proteína e cerca de 545 calorias, com espinafre no molho.'],
       fits: 'Com cerca de 545 kcal, este prato fica um pouco abaixo de um terço de um dia de 1.800 calorias. É um jantar que sustenta e não tem cara de comida de dieta.',
@@ -160,7 +160,7 @@ export const RECIPES = [
     en: {
       slug: 'honey-soy-pork-stir-fry',
       h1: 'Honey-soy pork stir-fry with rice',
-      title: 'Honey soy pork stir-fry with rice (39 g protein, 25 min) | FitMe',
+      title: 'Honey soy pork stir-fry with rice (39 g protein, 25 min) | Fitmeplan',
       description: 'A honey and soy pork stir-fry with peppers, broccoli and rice: 39 g of protein and about 480 calories per portion. Ready in 25 minutes.',
       intro: ['Lean pork tenderloin cut into thin strips cooks in four minutes, so this is quicker than ordering a takeaway. One teaspoon of honey and a spoon of soy sauce make the glaze, which keeps it to about 480 calories with the rice and 39 g of protein.'],
       fits: 'At about 480 kcal, this stir-fry is just over a quarter of an 1,800-calorie day. It works for lunch or dinner, and the rice can be cooked ahead.',
@@ -169,7 +169,7 @@ export const RECIPES = [
     pt: {
       slug: 'salteado-de-porco-com-soja-e-mel',
       h1: 'Salteado de porco com soja e mel, com arroz',
-      title: 'Salteado de porco com soja e mel (39 g de proteína, 25 min) | FitMe',
+      title: 'Salteado de porco com soja e mel (39 g de proteína, 25 min) | Fitmeplan',
       description: 'Salteado de lombinho de porco com soja, mel, pimento, brócolos e arroz: 39 g de proteína e cerca de 480 calorias por dose. Pronto em 25 minutos.',
       intro: ['O lombinho de porco cortado em tiras finas fica pronto em quatro minutos, mais depressa do que encomendar comida. Uma colher de chá de mel e uma de sopa de molho de soja chegam para o molho, e o prato fica por cerca de 480 calorias com o arroz e 39 g de proteína.'],
       fits: 'Com cerca de 480 kcal, este salteado é pouco mais de um quarto de um dia de 1800 calorias. Serve para almoço ou jantar, e o arroz pode ficar feito de véspera.',
@@ -178,7 +178,7 @@ export const RECIPES = [
     br: {
       slug: 'lombo-de-porco-no-shoyu-e-mel',
       h1: 'Tiras de lombo de porco no shoyu e mel com arroz',
-      title: 'Lombo de porco no shoyu e mel com arroz (39 g de proteína) | FitMe',
+      title: 'Lombo de porco no shoyu e mel com arroz (39 g de proteína) | Fitmeplan',
       description: 'Receita fit de tiras de lombo de porco no shoyu e mel com pimentão, brócolis e arroz: 39 g de proteína e cerca de 480 calorias por porção.',
       intro: ['Lombo de porco em tiras finas fica pronto em quatro minutos na frigideira, mais rápido que pedir delivery. Uma colher de chá de mel e uma de sopa de shoyu fazem o molho, e o prato fica em cerca de 480 calorias com o arroz e 39 g de proteína.'],
       fits: 'Com cerca de 480 kcal, este prato é pouco mais de um quarto de um dia de 1.800 calorias. Serve para almoço ou jantar, e o arroz pode ficar pronto na véspera.',
@@ -190,7 +190,7 @@ export const RECIPES = [
     en: {
       slug: 'paprika-pork-tenderloin-potatoes',
       h1: 'Paprika pork tenderloin with roast potatoes and green beans',
-      title: 'Paprika pork tenderloin with roast potatoes (38 g protein) | FitMe',
+      title: 'Paprika pork tenderloin with roast potatoes (38 g protein) | Fitmeplan',
       description: 'Smoked paprika pork tenderloin roasted on one tray with potatoes and green beans: 38 g of protein and about 460 calories per portion.',
       intro: ['Pork tenderloin is one of the leanest cuts in the supermarket, and a smoked paprika rub gives it a crust without any frying. Everything roasts on one tray: 38 g of protein for about 460 calories, potatoes included.'],
       fits: 'At about 460 kcal, this is around a quarter of an 1,800-calorie day. Slice the leftovers cold for the next day\'s lunch.',
@@ -199,7 +199,7 @@ export const RECIPES = [
     pt: {
       slug: 'lombinho-de-porco-com-pimentao-doce',
       h1: 'Lombinho de porco com pimentão-doce, batatas assadas e feijão-verde',
-      title: 'Lombinho de porco no forno com batatas (38 g de proteína) | FitMe',
+      title: 'Lombinho de porco no forno com batatas (38 g de proteína) | Fitmeplan',
       description: 'Lombinho de porco com pimentão-doce fumado, batatas assadas e feijão-verde, tudo num tabuleiro: 38 g de proteína e cerca de 460 calorias por dose.',
       intro: ['O lombinho é das carnes mais magras que encontras no supermercado, e o pimentão-doce fumado dá-lhe uma crosta sem precisar de fritar. Vai tudo ao forno no mesmo tabuleiro: 38 g de proteína e cerca de 460 calorias, já com as batatas.'],
       fits: 'Com cerca de 460 kcal, este prato é mais ou menos um quarto de um dia de 1800 calorias. O que sobrar, às fatias e frio, resolve o almoço do dia seguinte.',
@@ -208,7 +208,7 @@ export const RECIPES = [
     br: {
       slug: 'lombo-de-porco-com-paprica-e-batata',
       h1: 'Lombo de porco com páprica, batata assada e vagem',
-      title: 'Lombo de porco assado com batata e vagem (38 g de proteína) | FitMe',
+      title: 'Lombo de porco assado com batata e vagem (38 g de proteína) | Fitmeplan',
       description: 'Lombo de porco com páprica defumada, batata assada e vagem, tudo em uma assadeira: 38 g de proteína e cerca de 460 calorias por porção. Vira marmita.',
       intro: ['O lombo é um dos cortes mais magros do mercado, e a páprica defumada forma uma casquinha sem precisar fritar. Vai tudo ao forno na mesma assadeira: 38 g de proteína e cerca de 460 calorias, com a batata.'],
       fits: 'Com cerca de 460 kcal, este prato é cerca de um quarto de um dia de 1.800 calorias. Fatiado e frio, vira a marmita do dia seguinte.',
@@ -220,7 +220,7 @@ export const RECIPES = [
     en: {
       slug: 'greek-pork-couscous',
       h1: 'Greek-style pork with couscous and yogurt sauce',
-      title: 'Greek-style pork with couscous (44 g protein, 20 min) | FitMe',
+      title: 'Greek-style pork with couscous (44 g protein, 20 min) | Fitmeplan',
       description: 'Lemon and oregano pork medallions on couscous with tomato, cucumber and a garlic yogurt sauce: 44 g of protein and about 480 calories per portion.',
       intro: ['Couscous only needs boiling water and five minutes, which makes this the fastest main in the plan. Lemon and oregano pork, a quick garlic yogurt and chopped tomato and cucumber give you 44 g of protein for about 480 calories.'],
       fits: 'At about 480 kcal, this is just over a quarter of an 1,800-calorie day. It is light enough for lunch and filling enough for dinner.',
@@ -229,7 +229,7 @@ export const RECIPES = [
     pt: {
       slug: 'porco-a-grega-com-cuscuz',
       h1: 'Porco à grega com cuscuz e molho de iogurte',
-      title: 'Porco à grega com cuscuz (44 g de proteína, 20 min) | FitMe',
+      title: 'Porco à grega com cuscuz (44 g de proteína, 20 min) | Fitmeplan',
       description: 'Medalhões de porco com limão e orégãos, cuscuz com tomate e pepino e molho de iogurte com alho: 44 g de proteína e cerca de 480 calorias por dose.',
       intro: ['O cuscuz só precisa de água a ferver e cinco minutos, por isso este é o prato principal mais rápido do plano. Porco com limão e orégãos, um molho de iogurte com alho e tomate e pepino picados dão 44 g de proteína e cerca de 480 calorias.'],
       fits: 'Com cerca de 480 kcal, este prato é pouco mais de um quarto de um dia de 1800 calorias. É leve para o almoço e sacia ao jantar.',
@@ -238,7 +238,7 @@ export const RECIPES = [
     br: {
       slug: 'porco-a-grega-com-cuscuz-marroquino',
       h1: 'Porco à grega com cuscuz marroquino e molho de iogurte',
-      title: 'Porco à grega com cuscuz marroquino (44 g de proteína) | FitMe',
+      title: 'Porco à grega com cuscuz marroquino (44 g de proteína) | Fitmeplan',
       description: 'Medalhões de porco com limão e orégano, cuscuz marroquino com tomate e pepino e molho de iogurte com alho: 44 g de proteína e cerca de 480 calorias.',
       intro: ['O cuscuz marroquino só precisa de água fervente e cinco minutos, então este é o prato principal mais rápido do plano. Porco com limão e orégano, molho de iogurte com alho e tomate e pepino picados somam 44 g de proteína e cerca de 480 calorias.'],
       fits: 'Com cerca de 480 kcal, este prato é pouco mais de um quarto de um dia de 1.800 calorias. É leve para o almoço e sustenta no jantar.',
@@ -250,7 +250,7 @@ export const RECIPES = [
     en: {
       slug: 'high-protein-overnight-oats',
       h1: 'High protein berry overnight oats',
-      title: 'High protein overnight oats with berries (27 g protein) | FitMe',
+      title: 'High protein overnight oats with berries (27 g protein) | Fitmeplan',
       description: 'Overnight oats with Greek yogurt and berries: 27 g of protein and about 410 calories per portion. Five minutes the night before, no cooking.',
       intro: ['Five minutes the night before and breakfast is waiting in the fridge. Greek yogurt brings the protein to 27 g per portion without any protein powder. Frozen berries work as well as fresh and cost less.'],
       fits: 'At about 410 kcal, these oats are a little under a quarter of an 1,800-calorie day. A protein-heavy breakfast makes the gap until lunch much easier.',
@@ -259,7 +259,7 @@ export const RECIPES = [
     pt: {
       slug: 'aveia-de-vespera-com-frutos-vermelhos',
       h1: 'Aveia de véspera proteica com frutos vermelhos',
-      title: 'Aveia de véspera proteica com frutos vermelhos (27 g de proteína) | FitMe',
+      title: 'Aveia de véspera proteica com frutos vermelhos (27 g de proteína) | Fitmeplan',
       description: 'Pequeno-almoço proteico de aveia de véspera com iogurte grego e frutos vermelhos: 27 g de proteína e cerca de 410 calorias. Sem cozinhar.',
       intro: ['Cinco minutos na noite anterior e o pequeno-almoço fica à tua espera no frigorífico. O iogurte grego leva a proteína a 27 g por dose, sem proteína em pó. Os frutos vermelhos congelados funcionam tão bem como os frescos e são mais baratos.'],
       fits: 'Com cerca de 410 kcal, este pequeno-almoço é um pouco menos de um quarto de um dia de 1800 calorias. Começar o dia com proteína torna a manhã até ao almoço bem mais fácil.',
@@ -268,7 +268,7 @@ export const RECIPES = [
     br: {
       slug: 'overnight-oats-proteico',
       h1: 'Overnight oats proteico com frutas vermelhas',
-      title: 'Overnight oats proteico com frutas vermelhas (27 g de proteína) | FitMe',
+      title: 'Overnight oats proteico com frutas vermelhas (27 g de proteína) | Fitmeplan',
       description: 'Café da manhã proteico: overnight oats com iogurte grego e frutas vermelhas, 27 g de proteína e cerca de 410 calorias. Sem fogão, sem whey.',
       intro: ['Cinco minutos na noite anterior e o café da manhã já está pronto na geladeira. O iogurte grego leva a proteína a 27 g por porção, sem whey. Frutas vermelhas congeladas funcionam tão bem quanto as frescas e saem mais em conta.'],
       fits: 'Com cerca de 410 kcal, este café da manhã é um pouco menos de um quarto de um dia de 1.800 calorias. Começar o dia com proteína deixa a manhã até o almoço bem mais tranquila.',
@@ -280,7 +280,7 @@ export const RECIPES = [
     en: {
       slug: 'spinach-parmesan-omelette',
       h1: 'Spinach and parmesan omelette with toast',
-      title: 'High protein spinach omelette (30 g protein, 12 min) | FitMe',
+      title: 'High protein spinach omelette (30 g protein, 12 min) | Fitmeplan',
       description: 'A three-egg spinach and parmesan omelette with wholegrain toast: 30 g of protein and about 410 calories per portion. Ready in 12 minutes.',
       intro: ['Three eggs, a handful of spinach and a little parmesan: 30 g of protein in 12 minutes. The toast keeps you going until lunch, and the whole thing uses one pan.'],
       fits: 'At about 410 kcal, this omelette is a little under a quarter of an 1,800-calorie day. It also works as a quick lunch or a light dinner.',
@@ -289,7 +289,7 @@ export const RECIPES = [
     pt: {
       slug: 'omelete-de-espinafres-e-parmesao',
       h1: 'Omelete de espinafres e parmesão com torrada',
-      title: 'Omelete de espinafres proteica (30 g de proteína, 12 min) | FitMe',
+      title: 'Omelete de espinafres proteica (30 g de proteína, 12 min) | Fitmeplan',
       description: 'Omelete de três ovos com espinafres, parmesão e torrada integral: 30 g de proteína e cerca de 410 calorias por dose. Pronta em 12 minutos.',
       intro: ['Três ovos, um punhado de espinafres e um pouco de parmesão: 30 g de proteína em 12 minutos. A torrada aguenta-te até ao almoço, e só suja uma frigideira.'],
       fits: 'Com cerca de 410 kcal, esta omelete é um pouco menos de um quarto de um dia de 1800 calorias. Também serve como almoço rápido ou jantar leve.',
@@ -298,7 +298,7 @@ export const RECIPES = [
     br: {
       slug: 'omelete-de-espinafre-e-parmesao',
       h1: 'Omelete de espinafre e parmesão com torrada',
-      title: 'Omelete proteica de espinafre (30 g de proteína, 12 min) | FitMe',
+      title: 'Omelete proteica de espinafre (30 g de proteína, 12 min) | Fitmeplan',
       description: 'Omelete de três ovos com espinafre, parmesão e torrada integral: 30 g de proteína e cerca de 410 calorias por porção. Pronta em 12 minutos.',
       intro: ['Três ovos, um punhado de espinafre e um pouco de parmesão: 30 g de proteína em 12 minutos. A torrada segura até o almoço, e só suja uma frigideira.'],
       fits: 'Com cerca de 410 kcal, esta omelete é um pouco menos de um quarto de um dia de 1.800 calorias. Também serve como almoço rápido ou jantar leve.',
@@ -311,7 +311,7 @@ export const RECIPES = [
     en: {
       slug: 'high-protein-chicken-fried-rice',
       h1: 'High protein chicken fried rice with egg and peas',
-      title: 'High protein chicken fried rice (46 g protein, 25 min) | FitMe',
+      title: 'High protein chicken fried rice (46 g protein, 25 min) | Fitmeplan',
       description: 'Chicken and egg fried rice with 46 g of protein and about 595 calories per portion. One wok, 25 minutes, and better than most takeaways.',
       intro: ['Fried rice is the takeaway most people miss when they start counting calories. This version uses two teaspoons of oil per portion, a fraction of what a takeaway uses, and the chicken and egg give you 46 g of protein per portion. Cook the rice the day before if you can. It fries properly instead of turning sticky.'],
       fits: 'At about 595 kcal per portion, this is roughly a third of an 1,800-calorie day, so it works as a main meal in a calorie deficit. Make a double batch: it reheats well for the next day\'s lunch.',
@@ -320,7 +320,7 @@ export const RECIPES = [
     pt: {
       slug: 'arroz-chau-chau-com-frango',
       h1: 'Arroz chau-chau com frango e ovo, versão proteica',
-      title: 'Arroz chau-chau com frango proteico (46 g de proteína) | FitMe',
+      title: 'Arroz chau-chau com frango proteico (46 g de proteína) | Fitmeplan',
       description: 'Arroz chau-chau caseiro com frango, ovo e ervilhas: 46 g de proteína e cerca de 595 calorias por dose. Uma frigideira, 25 minutos.',
       intro: ['O arroz chau-chau do restaurante chinês é dos pratos de que mais se sente falta quando se começa a contar calorias. Esta versão leva duas colheres de chá de azeite por dose, e o frango e o ovo dão 46 g de proteína por dose. Se puderes, coze o arroz na véspera: frito no dia seguinte, fica solto e não empapa.'],
       fits: 'Com cerca de 595 kcal por dose, é mais ou menos um terço de um dia de 1800 calorias, por isso funciona como refeição principal em deficit calórico. Faz a dobrar: aquece bem para o almoço do dia seguinte.',
@@ -329,7 +329,7 @@ export const RECIPES = [
     br: {
       slug: 'arroz-frito-com-frango-fit',
       h1: 'Arroz frito com frango e ovo: receita fit para marmita',
-      title: 'Arroz frito com frango fit (46 g de proteína, 25 min) | FitMe',
+      title: 'Arroz frito com frango fit (46 g de proteína, 25 min) | Fitmeplan',
       description: 'Receita fit de arroz frito com frango, ovo e ervilha: 46 g de proteína e cerca de 595 calorias por porção. Uma frigideira só, e vira marmita.',
       intro: ['Arroz frito de restaurante chinês costuma vir encharcado de óleo. Aqui vão duas colheres de chá de azeite por porção, e o frango com o ovo garante 46 g de proteína por porção. Se der, cozinhe o arroz no dia anterior: ele fica soltinho e frita de verdade.'],
       fits: 'Com cerca de 595 kcal por porção, é mais ou menos um terço de um dia de 1.800 calorias, então funciona como refeição principal no deficit calórico. Faça em dobro: esquenta bem na marmita do dia seguinte.',
@@ -341,7 +341,7 @@ export const RECIPES = [
     en: {
       slug: 'pesto-chicken-traybake-couscous',
       h1: 'Pesto chicken traybake with roasted veg and couscous',
-      title: 'Pesto chicken traybake with couscous (42 g protein) | FitMe',
+      title: 'Pesto chicken traybake with couscous (42 g protein) | Fitmeplan',
       description: 'A one-tray pesto chicken with roasted courgette, peppers and tomatoes over couscous: 42 g of protein and about 535 calories per portion.',
       intro: ['Pesto is calorie-dense, so the trick is using less of it and putting it where you taste it: half on the chicken before roasting, half stirred through the vegetables at the end. That keeps this traybake at about 535 calories per portion with 42 g of protein. The couscous needs a kettle and five minutes, nothing else.'],
       fits: 'At about 535 kcal per portion, this is a little under a third of an 1,800-calorie day. It is a filling main meal that leaves room for breakfast, a snack and another main while you stay in a calorie deficit.',
@@ -350,7 +350,7 @@ export const RECIPES = [
     pt: {
       slug: 'frango-com-pesto-no-forno',
       h1: 'Frango com pesto no forno, legumes assados e cuscuz',
-      title: 'Frango com pesto no forno e cuscuz (42 g de proteína) | FitMe',
+      title: 'Frango com pesto no forno e cuscuz (42 g de proteína) | Fitmeplan',
       description: 'Frango com pesto no forno, com curgete, pimento e tomate cherry assados e cuscuz: 42 g de proteína e cerca de 535 calorias por dose.',
       intro: ['O pesto tem muitas calorias, por isso o segredo é usar menos e pô-lo onde se sente: metade no frango antes de ir ao forno, metade nos legumes no fim. Assim, este tabuleiro fica em cerca de 535 calorias por dose, com 42 g de proteína. O cuscuz só precisa de água a ferver e cinco minutos.'],
       fits: 'Com cerca de 535 kcal por dose, é um pouco menos de um terço de um dia de 1800 calorias. É uma refeição que sacia e deixa margem para o pequeno-almoço, um lanche e outra refeição sem sair do deficit calórico.',
@@ -359,7 +359,7 @@ export const RECIPES = [
     br: {
       slug: 'frango-ao-pesto-com-legumes-assados',
       h1: 'Frango ao pesto com legumes assados e cuscuz marroquino',
-      title: 'Frango ao pesto no forno com cuscuz (42 g de proteína) | FitMe',
+      title: 'Frango ao pesto no forno com cuscuz (42 g de proteína) | Fitmeplan',
       description: 'Receita fit de frango ao pesto com abobrinha, pimentão e tomate-cereja assados e cuscuz marroquino: 42 g de proteína e cerca de 535 calorias por porção.',
       intro: ['Pesto tem bastante caloria, então o segredo é usar menos e colocar onde faz diferença: metade no frango antes de assar, metade nos legumes no final. Assim, a assadeira fica em cerca de 535 calorias por porção, com 42 g de proteína. O cuscuz só pede água fervente e cinco minutos.'],
       fits: 'Com cerca de 535 kcal por porção, é um pouco menos de um terço de um dia de 1.800 calorias. Sustenta bem e ainda sobra espaço para café da manhã, lanche e jantar sem sair do deficit calórico. Vai bem na marmita, frio ou quente.',
@@ -371,7 +371,7 @@ export const RECIPES = [
     en: {
       slug: 'high-protein-beef-mince-wraps',
       h1: 'High protein beef mince wraps with sweetcorn and tomato salsa',
-      title: 'High protein beef mince wraps (39 g protein, 20 min) | FitMe',
+      title: 'High protein beef mince wraps (39 g protein, 20 min) | Fitmeplan',
       description: 'Spiced lean beef mince wraps with sweetcorn, tomato salsa and yogurt: 39 g of protein and about 510 calories per portion. Ready in 20 minutes.',
       intro: ['These are fajita-night wraps without the soured cream and cheese that usually double the calories. Lean beef mince and a spoon of Greek yogurt give you 39 g of protein per portion for about 510 calories. If you are taking it to work, pack the filling separately and roll the wrap at lunchtime so it doesn\'t go soggy.'],
       fits: 'At about 510 kcal per portion, this is a little over a quarter of an 1,800-calorie day, so it fits a calorie deficit as a main meal with room to spare.',
@@ -380,7 +380,7 @@ export const RECIPES = [
     pt: {
       slug: 'wraps-de-carne-picada',
       h1: 'Wraps de carne picada com milho e salsa de tomate',
-      title: 'Wraps de carne picada proteicos (39 g de proteína) | FitMe',
+      title: 'Wraps de carne picada proteicos (39 g de proteína) | Fitmeplan',
       description: 'Wraps de carne picada de vaca magra com milho, salsa de tomate e iogurte: 39 g de proteína e cerca de 510 calorias por dose, em 20 minutos.',
       intro: ['São os wraps de sexta à noite, mas sem as natas ácidas e o queijo que costumam duplicar as calorias. A carne picada magra e uma colher de iogurte grego dão 39 g de proteína por dose, para cerca de 510 calorias. Se os levares para o trabalho, guarda o recheio à parte e enrola na hora, para a tortilha não amolecer.'],
       fits: 'Com cerca de 510 kcal por dose, é um pouco mais de um quarto de um dia de 1800 calorias. Encaixa bem num deficit calórico como refeição principal, com margem para o resto do dia.',
@@ -389,7 +389,7 @@ export const RECIPES = [
     br: {
       slug: 'wrap-de-carne-moida-fit',
       h1: 'Wrap de carne moída fit com milho e vinagrete',
-      title: 'Wrap de carne moída fit (39 g de proteína, 20 min) | FitMe',
+      title: 'Wrap de carne moída fit (39 g de proteína, 20 min) | Fitmeplan',
       description: 'Receita fit de wrap de carne moída magra com milho, vinagrete e iogurte: 39 g de proteína e cerca de 510 calorias por porção. Pronto em 20 minutos.',
       intro: ['É o wrap de sexta à noite, sem o creme azedo e o queijo que costumam dobrar as calorias. Carne moída magra e uma colher de iogurte grego dão 39 g de proteína por porção, com cerca de 510 calorias. Para a marmita, leve o recheio em um pote separado e monte na hora, para a tortilha não ficar mole.'],
       fits: 'Com cerca de 510 kcal por porção, é um pouco mais de um quarto de um dia de 1.800 calorias. Cabe tranquilo no deficit calórico como refeição principal.',
@@ -401,29 +401,29 @@ export const RECIPES = [
     en: {
       slug: 'high-protein-creamy-chicken-pasta',
       h1: 'High protein pasta with creamy chicken, peas and spinach (no cream)',
-      title: 'High protein pasta: creamy chicken, 55 g protein, 20 min | FitMe',
+      title: 'High protein pasta: creamy chicken, 55 g protein, 20 min | Fitmeplan',
       description: 'High protein pasta with creamy chicken: 55 g of protein and about 600 calories a portion in 20 minutes. The sauce is cottage cheese, not cream.',
       also: ['More high protein pasta', [['creamy-tuna-pea-pasta', '52 g of protein in 15 minutes, mostly from the cupboard'], ['turkey-meatballs-spaghetti', '45 g of protein, and the meatballs freeze well'], ['creamy-pea-pasta-eggs', '45 g of protein, vegetarian'], ['creamy-tomato-spaghetti', '33 g of protein, vegetarian']]],
       intro: ['The creamy sauce here is blended cottage cheese. It tastes like a light carbonara, adds protein where cream would add mostly fat, and helps this pasta reach 55 g of protein per portion. The one rule: take the pan off the heat before the cheese goes in, or it turns grainy.'],
-      fits: 'At about 600 kcal per portion, this is a third of an 1,800-calorie day. It is the most protein of any main on FitMe, which makes it a good dinner after training.',
+      fits: 'At about 600 kcal per portion, this is a third of an 1,800-calorie day. It is the most protein of any main on Fitmeplan, which makes it a good dinner after training.',
       tips: [],
     },
     pt: {
       slug: 'massa-cremosa-de-frango-sem-natas',
       h1: 'Massa cremosa de frango sem natas, com ervilhas e espinafres',
-      title: 'Massa cremosa de frango sem natas (55 g de proteína) | FitMe',
+      title: 'Massa cremosa de frango sem natas (55 g de proteína) | Fitmeplan',
       description: 'Massa com frango cremosa feita com queijo cottage triturado em vez de natas: 55 g de proteína e cerca de 600 calorias por dose, em 20 minutos.',
       intro: ['O molho cremoso desta massa é queijo cottage triturado. Lembra uma carbonara leve, junta proteína onde as natas juntariam sobretudo gordura, e ajuda esta massa a chegar aos 55 g de proteína por dose. A única regra: tira o tacho do lume antes de juntar o queijo, senão fica granulado.'],
-      fits: 'Com cerca de 600 kcal por dose, é um terço de um dia de 1800 calorias. É o prato principal com mais proteína do FitMe, bom para um jantar depois do treino.',
+      fits: 'Com cerca de 600 kcal por dose, é um terço de um dia de 1800 calorias. É o prato principal com mais proteína do Fitmeplan, bom para um jantar depois do treino.',
       tips: [],
     },
     br: {
       slug: 'macarrao-cremoso-com-frango-fit',
       h1: 'Macarrão cremoso com frango fit, sem creme de leite',
-      title: 'Macarrão cremoso com frango fit (55 g de proteína) | FitMe',
+      title: 'Macarrão cremoso com frango fit (55 g de proteína) | Fitmeplan',
       description: 'Receita fit de macarrão com frango cremoso, feito com cottage batido no lugar do creme de leite: 55 g de proteína e cerca de 600 calorias por porção.',
       intro: ['O molho cremoso deste macarrão é queijo cottage batido. Lembra uma carbonara leve, soma proteína onde o creme de leite somaria quase só gordura, e ajuda este macarrão a chegar a 55 g de proteína por porção. A única regra: tire a panela do fogo antes de colocar o queijo, senão ele talha.'],
-      fits: 'Com cerca de 600 kcal por porção, é um terço de um dia de 1.800 calorias. É o prato principal com mais proteína do FitMe, ótimo para o jantar depois do treino ou para a marmita.',
+      fits: 'Com cerca de 600 kcal por porção, é um terço de um dia de 1.800 calorias. É o prato principal com mais proteína do Fitmeplan, ótimo para o jantar depois do treino ou para a marmita.',
       tips: [],
     },
   },
@@ -432,7 +432,7 @@ export const RECIPES = [
     en: {
       slug: 'high-protein-porridge',
       h1: 'High protein porridge with apple and cinnamon',
-      title: 'High protein porridge, no protein powder (24 g protein) | FitMe',
+      title: 'High protein porridge, no protein powder (24 g protein) | Fitmeplan',
       description: 'Apple and cinnamon porridge with 24 g of protein per portion and no protein powder: Greek yogurt does the work. About 435 calories, 8 minutes.',
       intro: ['Most high protein porridge recipes ask for a scoop of protein powder. This one gets to 24 g of protein per portion with milk and Greek yogurt, which you probably already have. Stir half the yogurt in off the heat so it stays creamy rather than splitting.'],
       fits: 'At about 435 kcal per portion, this breakfast is roughly a quarter of an 1,800-calorie day. Oats and protein together keep you full through the morning, which makes the rest of a calorie deficit easier.',
@@ -441,7 +441,7 @@ export const RECIPES = [
     pt: {
       slug: 'papas-de-aveia-proteicas',
       h1: 'Papas de aveia proteicas com maçã e canela',
-      title: 'Papas de aveia proteicas sem whey (24 g de proteína) | FitMe',
+      title: 'Papas de aveia proteicas sem whey (24 g de proteína) | Fitmeplan',
       description: 'Papas de aveia com maçã e canela, com 24 g de proteína por dose e sem proteína em pó: o iogurte grego faz o trabalho. Cerca de 435 calorias.',
       intro: ['A maioria das receitas de papas de aveia proteicas pede uma dose de whey. Esta chega aos 24 g de proteína por dose com leite e iogurte grego, que já deves ter no frigorífico. Junta metade do iogurte fora do lume, para ficar cremoso e não talhar.'],
       fits: 'Com cerca de 435 kcal por dose, este pequeno-almoço é mais ou menos um quarto de um dia de 1800 calorias. A aveia e a proteína juntas aguentam bem a manhã, o que torna o deficit calórico mais fácil de cumprir.',
@@ -450,7 +450,7 @@ export const RECIPES = [
     br: {
       slug: 'mingau-de-aveia-proteico',
       h1: 'Mingau de aveia proteico com maçã e canela',
-      title: 'Mingau de aveia proteico sem whey (24 g de proteína) | FitMe',
+      title: 'Mingau de aveia proteico sem whey (24 g de proteína) | Fitmeplan',
       description: 'Mingau de aveia fit com maçã e canela: 24 g de proteína por porção sem whey, só com leite e iogurte grego. Cerca de 435 calorias, 8 minutos.',
       intro: ['Quase toda receita de mingau proteico pede uma dose de whey. Este chega a 24 g de proteína por porção só com leite e iogurte grego, que você provavelmente já tem na geladeira. Misture metade do iogurte fora do fogo, para ficar cremoso e não talhar.'],
       fits: 'Com cerca de 435 kcal por porção, este café da manhã é mais ou menos um quarto de um dia de 1.800 calorias. Aveia e proteína juntas seguram a fome a manhã toda, o que deixa o deficit calórico mais fácil.',
@@ -462,7 +462,7 @@ export const RECIPES = [
     en: {
       slug: 'high-protein-breakfast-wrap',
       h1: 'High protein breakfast wrap with scrambled eggs and spinach',
-      title: 'High protein breakfast wrap (26 g protein, 10 min) | FitMe',
+      title: 'High protein breakfast wrap (26 g protein, 10 min) | Fitmeplan',
       description: 'Scrambled egg, spinach and tomato breakfast wrap with 26 g of protein and about 440 calories per portion. Ten minutes, and easy to eat on the go.',
       intro: ['Two spoonfuls of cottage cheese whisked into the eggs are what make these scrambled eggs creamy without butter, and they add protein: 26 g per portion in total. Take the pan off the heat while the eggs still look slightly wet. They finish cooking inside the wrap.'],
       fits: 'At about 440 kcal per portion, this wrap is roughly a quarter of an 1,800-calorie day, a solid breakfast that fits a calorie deficit and travels well.',
@@ -471,7 +471,7 @@ export const RECIPES = [
     pt: {
       slug: 'wrap-de-ovos-mexidos-com-espinafres',
       h1: 'Wrap de ovos mexidos com espinafres: pequeno-almoço proteico',
-      title: 'Wrap de ovos mexidos proteico (26 g de proteína) | FitMe',
+      title: 'Wrap de ovos mexidos proteico (26 g de proteína) | Fitmeplan',
       description: 'Pequeno-almoço proteico: wrap de ovos mexidos com espinafres e tomate cherry, com 26 g de proteína e cerca de 440 calorias por dose.',
       intro: ['Duas colheres de queijo cottage batidas com os ovos deixam os ovos mexidos cremosos sem manteiga e ainda juntam proteína: 26 g por dose no total. Tira a frigideira do lume quando os ovos ainda parecerem húmidos. Acabam de cozinhar dentro do wrap.'],
       fits: 'Com cerca de 440 kcal por dose, este wrap é mais ou menos um quarto de um dia de 1800 calorias. É um pequeno-almoço que sacia, encaixa no deficit calórico e se come bem fora de casa.',
@@ -480,7 +480,7 @@ export const RECIPES = [
     br: {
       slug: 'wrap-de-ovo-fit',
       h1: 'Wrap de ovo fit com espinafre: café da manhã proteico',
-      title: 'Wrap de ovo fit para o café da manhã (26 g de proteína) | FitMe',
+      title: 'Wrap de ovo fit para o café da manhã (26 g de proteína) | Fitmeplan',
       description: 'Café da manhã proteico: wrap de ovos mexidos com espinafre e tomate-cereja, com 26 g de proteína e cerca de 440 calorias por porção.',
       intro: ['Duas colheres de queijo cottage batidas com os ovos deixam o ovo mexido cremoso sem manteiga e ainda somam proteína: 26 g por porção no total. Tire a frigideira do fogo quando os ovos ainda estiverem meio molhados. Eles terminam de cozinhar dentro do wrap.'],
       fits: 'Com cerca de 440 kcal por porção, este wrap é mais ou menos um quarto de um dia de 1.800 calorias. É um café da manhã que sustenta, cabe no deficit calórico e dá para comer no caminho.',
