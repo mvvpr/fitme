@@ -142,7 +142,7 @@ ${alt}
 <body>
 <div class="wrap">
 <header>
-  <a class="brand" href="${HOME[lang]}"><img src="/brand/fitme-icon-512.png" alt="" width="34" height="34"><b>Fit<span>Me</span></b></a>
+  <a class="brand" href="${HOME[lang]}"><svg class="logo" viewBox="0 0 191 64" role="img" aria-label="FitMe plan"><use href="/brand/logo.svg#l"/></svg></a>
   <nav class="site-nav" aria-label="${lang === 'en' ? 'Main menu' : 'Menu principal'}">${[[CALC[lang].path, NAV_CALC[lang]], [HUB[lang].path, L[lang].recipes], [GUIDE_HUB[lang].path, GUIDE_HUB[lang].label]].map(([h, n]) => `<a href="${h}"${canonical === h ? ' aria-current="page"' : canonical.startsWith(h) ? ' aria-current="true"' : ''}>${n}</a>`).join('')}</nav>
 </header>
 ${body}
@@ -177,7 +177,7 @@ function card(r, lang, eager) {
 function shareBlock(r, lang, d) {
   const t = L[lang], link = SITE + url(lang, r[lang].slug);
   const btn = (ch, label, extra = '') => `<button type="button" class="sh sh-${ch}" data-ch="${ch}"${extra}>${label}</button>`;
-  return `<section class="share" aria-label="${esc(t.share)}" data-url="${esc(link)}" data-text="${esc(t.shareText(d.name, d.kcal, d.p))}" data-img="${SITE}${hasPhoto(r.img) ? `/img/meals/${r.img}-1200.webp` : `/img/og/fitme-${lang}.jpg`}" data-copied="${esc(t.copied)}" data-ig="${esc(t.igCopied)}" data-ig-open="${esc(t.igOpen)}" data-manual="${esc(t.manual)}" data-recipe="${esc(r[lang].slug)}">
+  return `<section class="share" aria-label="${esc(t.share)}" data-url="${esc(link)}" data-text="${esc(t.shareText(d.name, d.kcal, d.p))}" data-img="${SITE}${hasPhoto(r.img) ? `/img/meals/${r.img}-1200.webp` : `/img/og/fitmeplan-${lang}.jpg`}" data-copied="${esc(t.copied)}" data-ig="${esc(t.igCopied)}" data-ig-open="${esc(t.igOpen)}" data-manual="${esc(t.manual)}" data-recipe="${esc(r[lang].slug)}">
 <h2>${t.share}</h2>
 <div class="sh-row">${btn('native', t.shareNative, ' hidden')}${btn('whatsapp', 'WhatsApp')}${btn('instagram', 'Instagram')}${btn('facebook', 'Facebook')}${btn('pinterest', 'Pinterest')}${btn('x', 'X')}${btn('telegram', 'Telegram')}${btn('email', t.email)}${btn('copy', t.copy)}</div>
 <p class="sh-toast" role="status" aria-live="polite" hidden></p>
@@ -254,7 +254,7 @@ ${guideLinks ? `<section class="guides-links"><h2>${READ[lang]}</h2><ul>${guideL
     ],
   }];
   if (x) jsonld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: x.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
-  return page({ lang, title: c.title, description: c.description, canonical: url(lang, c.slug), alternates, ogImage: hasPhoto(r.img) ? `/img/meals/${r.img}-1200.webp` : `/img/og/fitme-${lang}.jpg`, body, jsonld, ogType: 'article' });
+  return page({ lang, title: c.title, description: c.description, canonical: url(lang, c.slug), alternates, ogImage: hasPhoto(r.img) ? `/img/meals/${r.img}-1200.webp` : `/img/og/fitmeplan-${lang}.jpg`, body, jsonld, ogType: 'article' });
 }
 
 function hubPage(lang) {
@@ -275,7 +275,7 @@ ${start}<div class="cta"><p>${esc(h.cta)}</p><a class="btn" href="${h.ctaHref}">
 </main>`;
   const jsonld = { '@context': 'https://schema.org', '@type': 'ItemList', name: h.h1,
     itemListElement: inLang(lang).map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + url(lang, r[lang].slug) })) };
-  return page({ lang, title: h.title, description: h.description, canonical: h.path, alternates, ogImage: `/img/og/fitme-${lang}.jpg`, body, jsonld });
+  return page({ lang, title: h.title, description: h.description, canonical: h.path, alternates, ogImage: `/img/og/fitmeplan-${lang}.jpg`, body, jsonld });
 }
 
 // ---------- Guides (pillar articles) and About ----------
@@ -345,7 +345,7 @@ ${related}
   const link = SITE + guideUrl(lang, c.slug);
   const jsonld = [{
     '@context': 'https://schema.org', '@type': 'Article', headline: c.h1, description: c.description, inLanguage: HTML_LANG[lang],
-    datePublished: g.published, dateModified: c.updated || g.updated, mainEntityOfPage: link, image: [`${SITE}/img/og/fitme-${lang}.jpg`],
+    datePublished: g.published, dateModified: c.updated || g.updated, mainEntityOfPage: link, image: [`${SITE}/img/og/fitmeplan-${lang}.jpg`],
     author: { '@type': 'Organization', name: 'FitMe', url: SITE + ABOUT[lang].path }, publisher: { '@type': 'Organization', name: 'FitMe', url: SITE, logo: { '@type': 'ImageObject', url: `${SITE}/brand/fitme-icon-512.png` } },
   }, {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -355,7 +355,7 @@ ${related}
     ],
   }];
   if (faq.length) jsonld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
-  return page({ lang, title: c.title, description: c.description, canonical: guideUrl(lang, c.slug), alternates, ogImage: `/img/og/fitme-${lang}.jpg`, body, jsonld, ogType: 'article' });
+  return page({ lang, title: c.title, description: c.description, canonical: guideUrl(lang, c.slug), alternates, ogImage: `/img/og/fitmeplan-${lang}.jpg`, body, jsonld, ogType: 'article' });
 }
 
 function guideHubPage(lang) {
@@ -369,7 +369,7 @@ function guideHubPage(lang) {
 <div class="cta"><p>${esc(HUB[lang].cta)}</p><a class="btn" href="${HUB[lang].ctaHref}">${L[lang].cta}</a></div>
 </main>`;
   const jsonld = { '@context': 'https://schema.org', '@type': 'ItemList', name: t.hubH1, itemListElement: GUIDES.filter((g) => g[lang]).map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + guideUrl(lang, g[lang].slug) })) };
-  return page({ lang, title: t.hubTitle, description: t.hubDesc, canonical: GUIDE_HUB[lang].path, alternates, ogImage: `/img/og/fitme-${lang}.jpg`, body, jsonld });
+  return page({ lang, title: t.hubTitle, description: t.hubDesc, canonical: GUIDE_HUB[lang].path, alternates, ogImage: `/img/og/fitmeplan-${lang}.jpg`, body, jsonld });
 }
 
 function aboutPage(lang) {
@@ -384,7 +384,7 @@ ${html}
 </main>`;
   const jsonld = { '@context': 'https://schema.org', '@type': 'AboutPage', name: a.h1, inLanguage: HTML_LANG[lang], url: SITE + a.path,
     about: { '@type': 'Organization', name: 'FitMe', url: SITE, logo: `${SITE}/brand/fitme-icon-512.png` } };
-  return page({ lang, title: a.title, description: a.description, canonical: a.path, alternates, ogImage: `/img/og/fitme-${lang}.jpg`, body, jsonld });
+  return page({ lang, title: a.title, description: a.description, canonical: a.path, alternates, ogImage: `/img/og/fitmeplan-${lang}.jpg`, body, jsonld });
 }
 
 // ---------- Calorie deficit calculator pages ----------
@@ -403,7 +403,7 @@ function calcPage(lang) {
 <meta property="og:url" content="${SITE}${c.path}">
 <meta property="og:title" content="${esc(c.title.replace(/ \| FitMe$/, ''))}">
 <meta property="og:description" content="${esc(c.share)}">
-<meta property="og:image" content="${SITE}/img/og/fitme-${lang}.jpg">
+<meta property="og:image" content="${SITE}/img/og/fitmeplan-${lang}.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${esc(c.h1)}">

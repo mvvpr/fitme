@@ -56,7 +56,7 @@ export default async (req: Request, context: Context) => {
 <meta property="og:url" content="${SITE}${m.path}">
 <meta property="og:title" content="${esc(m.title)}">
 <meta property="og:description" content="${esc(m.share)}">
-<meta property="og:image" content="${SITE}/img/og/fitme-${lang}.jpg">
+<meta property="og:image" content="${SITE}/img/og/fitmeplan-${lang}.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${esc(m.title)}">
