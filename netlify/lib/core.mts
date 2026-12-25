@@ -78,15 +78,15 @@ export function cleanPlan(v: any): { plan?: Pick<Subscriber, "prots" | "diet">; 
 }
 
 const PLAN_NOTICE = {
-  en: { subject: "Your Fitmeplan was updated", title: "Your meal plan was updated",
+  en: { subject: "Your FitMePlan was updated", title: "Your meal plan was updated",
     lead: (k: string, p: string) => `It's now ${k} and ${p} of protein a day. Your next email uses the new portions.`,
-    notYou: (u: string) => `Wasn't you? <a href="${u}" style="color:#ffffff;">Log in</a> to check your plan, or recalculate on Fitmeplan to change it back.`, notYouText: "Wasn't you? Log in to check your plan" },
-  pt: { subject: "O teu Fitmeplan foi atualizado", title: "O teu plano de refeições foi atualizado",
+    notYou: (u: string) => `Wasn't you? <a href="${u}" style="color:#ffffff;">Log in</a> to check your plan, or recalculate on FitMePlan to change it back.`, notYouText: "Wasn't you? Log in to check your plan" },
+  pt: { subject: "O teu FitMePlan foi atualizado", title: "O teu plano de refeições foi atualizado",
     lead: (k: string, p: string) => `Tem agora ${k} e ${p} de proteína por dia. O próximo email já usa as novas porções.`,
-    notYou: (u: string) => `Não foste tu? <a href="${u}" style="color:#ffffff;">Entra na tua conta</a> para veres o teu plano, ou recalcula no Fitmeplan para o voltares a mudar.`, notYouText: "Não foste tu? Entra na tua conta para veres o teu plano" },
-  br: { subject: "Seu Fitmeplan foi atualizado", title: "Seu plano de refeições foi atualizado",
+    notYou: (u: string) => `Não foste tu? <a href="${u}" style="color:#ffffff;">Entra na tua conta</a> para veres o teu plano, ou recalcula no FitMePlan para o voltares a mudar.`, notYouText: "Não foste tu? Entra na tua conta para veres o teu plano" },
+  br: { subject: "Seu FitMePlan foi atualizado", title: "Seu plano de refeições foi atualizado",
     lead: (k: string, p: string) => `Agora são ${k} e ${p} de proteína por dia. O próximo e-mail já usa as novas porções.`,
-    notYou: (u: string) => `Não foi você? <a href="${u}" style="color:#ffffff;">Entre na sua conta</a> para ver seu plano, ou recalcule no Fitmeplan para mudar de volta.`, notYouText: "Não foi você? Entre na sua conta para ver seu plano" },
+    notYou: (u: string) => `Não foi você? <a href="${u}" style="color:#ffffff;">Entre na sua conta</a> para ver seu plano, ou recalcule no FitMePlan para mudar de volta.`, notYouText: "Não foi você? Entre na sua conta para ver seu plano" },
 };
 
 export function renderPlanUpdatedEmail(siteUrl: string, st: { intake: number; prot: number; lang?: Lang }) {
@@ -305,7 +305,7 @@ export function mailConfig() {
     apiKey,
     domain,
     base: region === "us" ? "https://api.mailgun.net" : "https://api.eu.mailgun.net",
-    from: (Netlify.env.get("MAIL_FROM") || `Fitmeplan <plan@${domain}>`).replace(/^\s*"?FitMe"?\s*</, "Fitmeplan <"), // the setting may still hold the old name
+    from: (Netlify.env.get("MAIL_FROM") || `FitMePlan <plan@${domain}>`).replace(/^\s*"?FitMe"?\s*</, "FitMePlan <"), // the setting may still hold the old name
   };
 }
 
@@ -414,7 +414,7 @@ export function pinConfig() {
 // _epik click id (set by the tag from ?epik= on Pinterest ad clicks).
 export const EPIK_RE = /^[A-Za-z0-9_\-.=]{10,600}$/;
 
-// Fitmeplan event name -> Pinterest standard event name (Conversions API). The tag uses the same events (see track.js).
+// FitMePlan event name -> Pinterest standard event name (Conversions API). The tag uses the same events (see track.js).
 // Step events are Meta/GTM only.
 export const PIN_EVENTS: Record<string, string> = {
   PageView: "page_visit",
@@ -426,7 +426,7 @@ export const PIN_EVENTS: Record<string, string> = {
 export type PinUser = { em?: string; external_id?: string; click_id?: string; client_ip_address?: string; client_user_agent?: string };
 export type PinEvent = { event_name: string; event_id: string; event_time?: number; event_source_url?: string; user_data: PinUser; custom_data?: Record<string, unknown> };
 
-// Sends events to Pinterest. Takes Fitmeplan event names; anything not in PIN_EVENTS is dropped. Never throws.
+// Sends events to Pinterest. Takes FitMePlan event names; anything not in PIN_EVENTS is dropped. Never throws.
 export async function sendPinterestEvents(events: PinEvent[]) {
   const cfg = pinConfig();
   if (!cfg) return;
@@ -487,15 +487,15 @@ export const T = {
     confirmLead: "Four high-protein meals sized to your calories, in your inbox every morning at 7:00. On Saturdays, your shopping list too.",
     updateLead: "You asked to change the calories behind your meal plan. Confirm to get the new portions.",
     confirmBtn: "Confirm my email", updateBtn: "Confirm update",
-    ignore: "If you didn't sign up, ignore this email and nothing will happen.", confirmFooter: "You're receiving this because this address was entered on Fitmeplan.",
+    ignore: "If you didn't sign up, ignore this email and nothing will happen.", confirmFooter: "You're receiving this because this address was entered on FitMePlan.",
     yourDayPlan: (d: string) => `Your ${d} meal plan`, calories: "Calories", protein: "Protein", carbs: "Carbs", fat: "Fat", macro: ["P", "C", "F"],
-    ingredients: "Ingredients", method: "Method", fullWeek: "See the full week and shopping list on Fitmeplan →",
+    ingredients: "Ingredients", method: "Method", fullWeek: "See the full week and shopping list on FitMePlan →",
     footer: (k: string, home: string, account: string, unsub: string) => `Portions are sized for ${k} a day. Nutrition is estimated, so check labels if you have allergies. Not medical advice.<br><br><a href="${account}" style="color:#4f5953;">Change proteins or details</a> · <a href="${home}" style="color:#4f5953;">Change calories</a> (use this same email) · <a href="${unsub}" style="color:#4f5953;">Unsubscribe</a>`,
     subject: (d: string, lunch: string) => `Your ${d} meal plan: ${lunch} & more`,
     textFull: "Full week", textAccount: "Your account", textUnsub: "Unsubscribe", textConfirm: "Confirm",
-    expiredTitle: "This link has expired", expiredBody: (u: string) => `It may have been used already or replaced by a newer email. You can <a href="${u}" style="color:#2e6b4f;">sign up again on Fitmeplan</a>.`,
-    notSubTitle: "You're not subscribed", notSubBody: "This address isn't on the Fitmeplan daily email list anymore.",
-    stopTitle: "Stop the daily meal plan?", stopBody: "You'll stop getting Fitmeplan emails and we'll delete your email address and settings.", stopBtn: "Unsubscribe",
+    expiredTitle: "This link has expired", expiredBody: (u: string) => `It may have been used already or replaced by a newer email. You can <a href="${u}" style="color:#2e6b4f;">sign up again on FitMePlan</a>.`,
+    notSubTitle: "You're not subscribed", notSubBody: "This address isn't on the FitMePlan daily email list anymore.",
+    stopTitle: "Stop the daily meal plan?", stopBody: "You'll stop getting FitMePlan emails and we'll delete your email address and settings.", stopBtn: "Unsubscribe",
     shopSubject: "Your shopping list for the week is ready", shopTitle: "Your shopping list is ready",
     shopIntro: (n: number, k: string) => `${n} items for the whole week, sized to ${k} a day.`,
     shopTip: "Tap items off as you shop. Your ticks are saved.", shopBtn: "Open my list",
@@ -511,15 +511,15 @@ export const T = {
     confirmLead: "Quatro refeições ricas em proteína, ajustadas às tuas calorias, no teu email todas as manhãs às 7:00. Ao sábado, também a lista de compras.",
     updateLead: "Pediste para mudar as calorias do teu plano de refeições. Confirma para receberes as novas porções.",
     confirmBtn: "Confirmar o meu email", updateBtn: "Confirmar atualização",
-    ignore: "Se não fizeste esta subscrição, ignora este email e nada acontecerá.", confirmFooter: "Recebes este email porque este endereço foi introduzido no Fitmeplan.",
+    ignore: "Se não fizeste esta subscrição, ignora este email e nada acontecerá.", confirmFooter: "Recebes este email porque este endereço foi introduzido no FitMePlan.",
     yourDayPlan: (d: string) => `O teu plano de ${d}`, calories: "Calorias", protein: "Proteína", carbs: "Hidratos", fat: "Gordura", macro: ["P", "H", "G"],
-    ingredients: "Ingredientes", method: "Preparação", fullWeek: "Vê a semana completa e a lista de compras no Fitmeplan →",
+    ingredients: "Ingredientes", method: "Preparação", fullWeek: "Vê a semana completa e a lista de compras no FitMePlan →",
     footer: (k: string, home: string, account: string, unsub: string) => `Porções ajustadas a ${k} por dia. Os valores nutricionais são estimados, por isso confirma os rótulos se tiveres alergias. Não é aconselhamento médico.<br><br><a href="${account}" style="color:#4f5953;">Mudar proteínas ou dados</a> · <a href="${home}" style="color:#4f5953;">Mudar calorias</a> (usa este mesmo email) · <a href="${unsub}" style="color:#4f5953;">Cancelar subscrição</a>`,
     subject: (d: string, lunch: string) => `O teu plano de ${d}: ${lunch} ao almoço`,
     textFull: "Semana completa", textAccount: "A tua conta", textUnsub: "Cancelar subscrição", textConfirm: "Confirmar",
-    expiredTitle: "Este link expirou", expiredBody: (u: string) => `Pode já ter sido usado ou substituído por um email mais recente. Podes <a href="${u}" style="color:#2e6b4f;">voltar a subscrever no Fitmeplan</a>.`,
-    notSubTitle: "Não tens subscrição ativa", notSubBody: "Este endereço já não está na lista do email diário do Fitmeplan.",
-    stopTitle: "Parar o plano de refeições diário?", stopBody: "Deixas de receber emails do Fitmeplan e apagamos o teu endereço de email e as tuas definições.", stopBtn: "Cancelar subscrição",
+    expiredTitle: "Este link expirou", expiredBody: (u: string) => `Pode já ter sido usado ou substituído por um email mais recente. Podes <a href="${u}" style="color:#2e6b4f;">voltar a subscrever no FitMePlan</a>.`,
+    notSubTitle: "Não tens subscrição ativa", notSubBody: "Este endereço já não está na lista do email diário do FitMePlan.",
+    stopTitle: "Parar o plano de refeições diário?", stopBody: "Deixas de receber emails do FitMePlan e apagamos o teu endereço de email e as tuas definições.", stopBtn: "Cancelar subscrição",
     shopSubject: "A tua lista de compras da semana está pronta", shopTitle: "A tua lista de compras está pronta",
     shopIntro: (n: number, k: string) => `${n} produtos para a semana toda, ajustados a ${k} por dia.`,
     shopTip: "Vai riscando os produtos no supermercado. O que riscas fica guardado.", shopBtn: "Abrir a minha lista",
@@ -535,15 +535,15 @@ export const T = {
     confirmLead: "Quatro refeições ricas em proteína, na medida das suas calorias, no seu e-mail toda manhã às 7h. Aos sábados, a lista de compras também.",
     updateLead: "Você pediu para mudar as calorias do seu plano de refeições. Confirme para receber as novas porções.",
     confirmBtn: "Confirmar meu e-mail", updateBtn: "Confirmar atualização",
-    ignore: "Se você não fez essa inscrição, ignore este e-mail e nada vai acontecer.", confirmFooter: "Você está recebendo este e-mail porque este endereço foi informado no Fitmeplan.",
+    ignore: "Se você não fez essa inscrição, ignore este e-mail e nada vai acontecer.", confirmFooter: "Você está recebendo este e-mail porque este endereço foi informado no FitMePlan.",
     yourDayPlan: (d: string) => `Seu plano de ${d}`, calories: "Calorias", protein: "Proteína", carbs: "Carboidratos", fat: "Gordura", macro: ["P", "C", "G"],
-    ingredients: "Ingredientes", method: "Modo de preparo", fullWeek: "Veja a semana completa e a lista de compras no Fitmeplan →",
+    ingredients: "Ingredientes", method: "Modo de preparo", fullWeek: "Veja a semana completa e a lista de compras no FitMePlan →",
     footer: (k: string, home: string, account: string, unsub: string) => `Porções na medida de ${k} por dia. Os valores nutricionais são estimados, então confira os rótulos se tiver alergias. Não é orientação médica.<br><br><a href="${account}" style="color:#4f5953;">Mudar proteínas ou dados</a> · <a href="${home}" style="color:#4f5953;">Mudar calorias</a> (use este mesmo e-mail) · <a href="${unsub}" style="color:#4f5953;">Cancelar inscrição</a>`,
     subject: (d: string, lunch: string) => `Seu plano de ${d}: ${lunch} no almoço`,
     textFull: "Semana completa", textAccount: "Sua conta", textUnsub: "Cancelar inscrição", textConfirm: "Confirmar",
-    expiredTitle: "Este link expirou", expiredBody: (u: string) => `Ele pode já ter sido usado ou substituído por um e-mail mais recente. Você pode <a href="${u}" style="color:#2e6b4f;">se inscrever de novo no Fitmeplan</a>.`,
-    notSubTitle: "Você não está inscrito", notSubBody: "Este endereço não está mais na lista do e-mail diário do Fitmeplan.",
-    stopTitle: "Parar o plano de refeições diário?", stopBody: "Você deixa de receber os e-mails do Fitmeplan e apagamos seu endereço de e-mail e suas configurações.", stopBtn: "Cancelar inscrição",
+    expiredTitle: "Este link expirou", expiredBody: (u: string) => `Ele pode já ter sido usado ou substituído por um e-mail mais recente. Você pode <a href="${u}" style="color:#2e6b4f;">se inscrever de novo no FitMePlan</a>.`,
+    notSubTitle: "Você não está inscrito", notSubBody: "Este endereço não está mais na lista do e-mail diário do FitMePlan.",
+    stopTitle: "Parar o plano de refeições diário?", stopBody: "Você deixa de receber os e-mails do FitMePlan e apagamos seu endereço de e-mail e suas configurações.", stopBtn: "Cancelar inscrição",
     shopSubject: "Sua lista de compras da semana está pronta", shopTitle: "Sua lista de compras está pronta",
     shopIntro: (n: number, k: string) => `${n} itens para a semana toda, na medida de ${k} por dia.`,
     shopTip: "Vá marcando os itens no mercado. O que você marca fica salvo.", shopBtn: "Abrir minha lista",
@@ -585,7 +585,7 @@ function pill(url: string, label: string, bg: string, ink: string) {
 function hero(siteUrl: string, lang: Lang, o: { title: string; lead: string; btn?: { url: string; label: string }; note?: string; plate?: boolean }) {
   const c = COLORS;
   return `<tr><td class="hero${o.plate ? " hp" : ""}" bgcolor="${c.accent}" style="background:${c.accent};padding:24px 20px ${o.plate ? 0 : 32}px;color:#ffffff;">
-<a href="${esc(sitePath(siteUrl, lang))}" style="text-decoration:none;color:#ffffff;"><img src="${esc(siteUrl)}/img/email/logo-green.png" width="143" height="48" alt="Fitmeplan" style="display:inline-block;vertical-align:middle;border:0;color:#ffffff;font-size:24px;font-weight:700;"></a>
+<a href="${esc(sitePath(siteUrl, lang))}" style="text-decoration:none;color:#ffffff;"><img src="${esc(siteUrl)}/img/email/logo-green.png" width="143" height="48" alt="FitMePlan" style="display:inline-block;vertical-align:middle;border:0;color:#ffffff;font-size:24px;font-weight:700;"></a>
 <div style="height:32px;line-height:32px;font-size:1px;">&nbsp;</div>
 <!--greet--><h1 class="h1" style="margin:0 0 12px;font-size:38px;line-height:1.06;font-weight:800;letter-spacing:-1.3px;color:#ffffff;">${o.title}</h1>
 ${o.lead ? `<p style="margin:0;font-size:18px;line-height:1.45;color:${c.onGreen};">${o.lead}</p>` : ""}
@@ -611,7 +611,7 @@ export const REMINDER = {
     2: { subject: "Last reminder: confirm to get your meal plan", title: "Last reminder",
       lead: "Confirm your email to get your meal plan every morning at 7:00. Changed your mind? Ignore this email and we won't write again." },
     btn: "Confirm my email",
-    footer: (unsub: string) => `You're receiving this because this address was entered on Fitmeplan and hasn't been confirmed. <a href="${unsub}" style="color:#4f5953;">Don't send me reminders</a>.`,
+    footer: (unsub: string) => `You're receiving this because this address was entered on FitMePlan and hasn't been confirmed. <a href="${unsub}" style="color:#4f5953;">Don't send me reminders</a>.`,
     textStop: "Don't send me reminders",
   },
   pt: {
@@ -620,7 +620,7 @@ export const REMINDER = {
     2: { subject: "Último lembrete: confirma para receberes o teu plano", title: "Último lembrete",
       lead: "Confirma o teu email para receberes o teu plano de refeições todas as manhãs às 7:00. Mudaste de ideias? Ignora este email e não voltamos a escrever." },
     btn: "Confirmar o meu email",
-    footer: (unsub: string) => `Recebes este email porque este endereço foi introduzido no Fitmeplan e ainda não foi confirmado. <a href="${unsub}" style="color:#4f5953;">Não quero receber lembretes</a>.`,
+    footer: (unsub: string) => `Recebes este email porque este endereço foi introduzido no FitMePlan e ainda não foi confirmado. <a href="${unsub}" style="color:#4f5953;">Não quero receber lembretes</a>.`,
     textStop: "Não quero receber lembretes",
   },
   br: {
@@ -629,7 +629,7 @@ export const REMINDER = {
     2: { subject: "Último lembrete: confirme pra receber seu plano", title: "Último lembrete",
       lead: "Confirme seu e-mail para receber seu plano de refeições toda manhã às 7h. Mudou de ideia? Ignore este e-mail e não escrevemos mais." },
     btn: "Confirmar meu e-mail",
-    footer: (unsub: string) => `Você está recebendo este e-mail porque este endereço foi informado no Fitmeplan e ainda não foi confirmado. <a href="${unsub}" style="color:#4f5953;">Não quero receber lembretes</a>.`,
+    footer: (unsub: string) => `Você está recebendo este e-mail porque este endereço foi informado no FitMePlan e ainda não foi confirmado. <a href="${unsub}" style="color:#4f5953;">Não quero receber lembretes</a>.`,
     textStop: "Não quero receber lembretes",
   },
 };
@@ -646,31 +646,31 @@ export function renderReminderEmail(siteUrl: string, confirmUrl: string, unsubUr
 // person in and opens the account. Shows a real day of meals at their own calories and proteins.
 export const INVITE = {
   en: {
-    subject: "Four meals a day, sized to your calories", pre: "Open your free Fitmeplan account in one tap.",
+    subject: "Four meals a day, sized to your calories", pre: "Open your free FitMePlan account in one tap.",
     title: "Your meals are ready",
     lead: "You're one step away from getting the ideal meals in your inbox. Sized to you, by you. Ready?",
     btn: "Open my free account",
     day: (k: string) => `A day at ${k}`,
     more: "Also in your account", items: ["A shopping list for the week that you tick off as you shop", "Your choice of proteins, so you only cook what you like"],
-    footer: (u: string) => `You're getting this because this address was entered on Fitmeplan and never confirmed. Opening your account confirms it and starts your daily recipe email. If you do nothing, we'll remind you once and then stop. <a href="${u}" style="color:#4f5953;">Delete my details now</a>.`, textStop: "Delete my details now",
+    footer: (u: string) => `You're getting this because this address was entered on FitMePlan and never confirmed. Opening your account confirms it and starts your daily recipe email. If you do nothing, we'll remind you once and then stop. <a href="${u}" style="color:#4f5953;">Delete my details now</a>.`, textStop: "Delete my details now",
   },
   pt: {
-    subject: "Quatro refeições por dia, à medida das tuas calorias", pre: "Abre a tua conta Fitmeplan grátis com um toque.",
+    subject: "Quatro refeições por dia, à medida das tuas calorias", pre: "Abre a tua conta FitMePlan grátis com um toque.",
     title: "As tuas refeições estão prontas",
     lead: "Estás a um passo de receber as refeições ideais no teu email. À tua medida, definidas por ti. Vamos a isso?",
     btn: "Abrir a minha conta grátis",
     day: (k: string) => `Um dia com ${k}`,
     more: "Também na tua conta", items: ["A lista de compras da semana, para riscares no supermercado", "As proteínas à tua escolha, para cozinhares só o que gostas"],
-    footer: (u: string) => `Recebes este email porque este endereço foi introduzido no Fitmeplan e nunca foi confirmado. Ao abrires a conta, confirmas o email e começas a receber as receitas diárias. Se não fizeres nada, lembramos-te só mais uma vez. <a href="${u}" style="color:#4f5953;">Apagar já os meus dados</a>.`, textStop: "Apagar já os meus dados",
+    footer: (u: string) => `Recebes este email porque este endereço foi introduzido no FitMePlan e nunca foi confirmado. Ao abrires a conta, confirmas o email e começas a receber as receitas diárias. Se não fizeres nada, lembramos-te só mais uma vez. <a href="${u}" style="color:#4f5953;">Apagar já os meus dados</a>.`, textStop: "Apagar já os meus dados",
   },
   br: {
-    subject: "Quatro refeições por dia, na medida das suas calorias", pre: "Abra sua conta Fitmeplan grátis com um toque.",
+    subject: "Quatro refeições por dia, na medida das suas calorias", pre: "Abra sua conta FitMePlan grátis com um toque.",
     title: "Suas refeições estão prontas",
     lead: "Você está a um passo de receber as refeições ideais no seu e-mail. Na sua medida, definidas por você. Vamos?",
     btn: "Abrir minha conta grátis",
     day: (k: string) => `Um dia com ${k}`,
     more: "Também na sua conta", items: ["A lista de compras da semana, para marcar no mercado", "As proteínas que você escolher, para cozinhar só o que gosta"],
-    footer: (u: string) => `Você está recebendo este e-mail porque este endereço foi informado no Fitmeplan e nunca foi confirmado. Ao abrir a conta, você confirma o e-mail e começa a receber as receitas diárias. Se não fizer nada, lembramos você só mais uma vez. <a href="${u}" style="color:#4f5953;">Apagar meus dados agora</a>.`, textStop: "Apagar meus dados agora",
+    footer: (u: string) => `Você está recebendo este e-mail porque este endereço foi informado no FitMePlan e nunca foi confirmado. Ao abrir a conta, você confirma o e-mail e começa a receber as receitas diárias. Se não fizer nada, lembramos você só mais uma vez. <a href="${u}" style="color:#4f5953;">Apagar meus dados agora</a>.`, textStop: "Apagar meus dados agora",
   },
 };
 
@@ -793,9 +793,9 @@ export function renderShoppingEmail(opts: { siteUrl: string; unsubUrl: string; c
 
 export function htmlPage(siteUrl: string, title: string, body: string, status = 200, lang: Lang = "en") {
   const c = COLORS;
-  return new Response(`<!doctype html><html lang="${T[lang].htmlLang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · Fitmeplan</title><link rel="icon" href="/favicon.svg"></head>
+  return new Response(`<!doctype html><html lang="${T[lang].htmlLang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · FitMePlan</title><link rel="icon" href="/favicon.svg"></head>
 <body style="margin:0;background:${c.bg};color:${c.ink};font-family:${FONT};font-size:17px;">
-<main style="max-width:480px;margin:0 auto;padding:28px 20px;"><a href="${esc(sitePath(siteUrl, lang))}" style="text-decoration:none;color:${c.ink};font-size:26px;font-weight:700;letter-spacing:-0.5px;"><img src="/brand/fitmeplan-logo-light.svg" width="137" height="46" alt="Fitmeplan" style="display:block;border:0;"></a>
+<main style="max-width:480px;margin:0 auto;padding:28px 20px;"><a href="${esc(sitePath(siteUrl, lang))}" style="text-decoration:none;color:${c.ink};font-size:26px;font-weight:700;letter-spacing:-0.5px;"><img src="/brand/fitmeplan-logo-light.svg" width="137" height="46" alt="FitMePlan" style="display:block;border:0;"></a>
 <h1 style="margin:48px 0 12px;font-size:36px;line-height:1.08;font-weight:800;letter-spacing:-1.2px;">${esc(title)}</h1>${body}</main></body></html>`,
     { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
 }
@@ -822,7 +822,7 @@ export const SWAP = {
   en: {
     emailLead: "Not in the mood for today's menu?", emailLink: "Swap it for another day's →", emailLinkText: "Swap it for another day's",
     pageTitle: "Swap today's menu", introTitle: "Want something different today?",
-    introBody: "We'll pick another day's menu at random from all Fitmeplan menus, sized to your calories and protein. A swap only changes today: tomorrow's email is back to your plan.",
+    introBody: "We'll pick another day's menu at random from all FitMePlan menus, sized to your calories and protein. A swap only changes today: tomorrow's email is back to your plan.",
     btn: "Swap today's menu", againBtn: "Swap again", resetBtn: "Back to today's original menu", newTitle: "Your new menu for today",
     notOnList: (l: string) => `Not on this week's shopping list: ${l}.`, allOnList: "Everything you need is already on this week's shopping list.",
     account: "Your account",
@@ -830,7 +830,7 @@ export const SWAP = {
   pt: {
     emailLead: "Não te apetece o menu de hoje?", emailLink: "Troca-o pelo de outro dia →", emailLinkText: "Troca-o pelo de outro dia",
     pageTitle: "Trocar o menu de hoje", introTitle: "Queres algo diferente hoje?",
-    introBody: "Escolhemos ao acaso o menu de outro dia, de entre todos os menus do Fitmeplan, ajustado às tuas calorias e proteína. A troca só vale para hoje: amanhã o email volta ao teu plano.",
+    introBody: "Escolhemos ao acaso o menu de outro dia, de entre todos os menus do FitMePlan, ajustado às tuas calorias e proteína. A troca só vale para hoje: amanhã o email volta ao teu plano.",
     btn: "Trocar o menu de hoje", againBtn: "Trocar outra vez", resetBtn: "Voltar ao menu original de hoje", newTitle: "O teu novo menu de hoje",
     notOnList: (l: string) => `Não está na lista de compras desta semana: ${l}.`, allOnList: "Tudo o que precisas já está na lista de compras desta semana.",
     account: "A tua conta",
@@ -838,7 +838,7 @@ export const SWAP = {
   br: {
     emailLead: "Não está a fim das receitas de hoje?", emailLink: "Troque pelas de outro dia →", emailLinkText: "Troque pelas de outro dia",
     pageTitle: "Trocar as receitas de hoje", introTitle: "Quer algo diferente hoje?",
-    introBody: "A gente sorteia as receitas de outro dia, entre todas as do Fitmeplan, na medida das suas calorias e proteína. A troca vale só para hoje: amanhã o e-mail volta ao seu plano.",
+    introBody: "A gente sorteia as receitas de outro dia, entre todas as do FitMePlan, na medida das suas calorias e proteína. A troca vale só para hoje: amanhã o e-mail volta ao seu plano.",
     btn: "Trocar as receitas de hoje", againBtn: "Trocar de novo", resetBtn: "Voltar às receitas originais de hoje", newTitle: "Suas novas receitas de hoje",
     notOnList: (l: string) => `Não está na lista de compras desta semana: ${l}.`, allOnList: "Tudo o que você precisa já está na lista de compras desta semana.",
     account: "Sua conta",
@@ -883,14 +883,14 @@ export function swapPage(siteUrl: string, lang: Lang, o: { token: string; dateLa
       + dayMenu(o.meals, siteUrl, lang) + dayRecipes(o.meals, o.sub.units === "imperial", lang);
   }
   const footer = `<a href="${esc(accountPath(siteUrl, lang))}" style="color:${c.muted};">${s.account}</a>`;
-  const html = shell(inner, footer, lang).replace("<head>", `<head><title>${esc(s.pageTitle)} · Fitmeplan</title><meta name="robots" content="noindex">`);
+  const html = shell(inner, footer, lang).replace("<head>", `<head><title>${esc(s.pageTitle)} · FitMePlan</title><meta name="robots" content="noindex">`);
   return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
 }
 
 // ---------- Accounts: log in by email link ----------
 // No passwords. POST /api/login emails a one-time link (15 min); opening it shows a button that POSTs to /api/auth
 // (so email link scanners can't use it up), which starts a 30-day session kept in an HttpOnly cookie.
-// Blobs: login/<token> = { hash, exp }, sess/<sid> = { hash, exp }. Only addresses already on Fitmeplan can log in.
+// Blobs: login/<token> = { hash, exp }, sess/<sid> = { hash, exp }. Only addresses already on FitMePlan can log in.
 export const LOGIN_TTL_MS = 15 * 60 * 1000;
 export const SESSION_TTL_MS = 30 * 864e5;
 export const SESSION_COOKIE = "fm_s";
@@ -935,27 +935,27 @@ export async function currentUser(req: Request) {
 
 export const AUTH = {
   en: {
-    mailSubject: "Your Fitmeplan log-in link", mailTitle: "Log in to Fitmeplan",
+    mailSubject: "Your FitMePlan log-in link", mailTitle: "Log in to FitMePlan",
     mailLead: "This link works once and expires in 15 minutes.",
     mailBtn: "Log in", mailIgnore: "If you didn't ask to log in, ignore this email. Nobody can log in without this link.",
-    mailFooter: "You're receiving this because someone asked to log in to Fitmeplan with this address.",
-    pageTitle: "Log in to Fitmeplan", pageBody: "Tap the button to finish logging in on this device.", pageBtn: "Log in",
+    mailFooter: "You're receiving this because someone asked to log in to FitMePlan with this address.",
+    pageTitle: "Log in to FitMePlan", pageBody: "Tap the button to finish logging in on this device.", pageBtn: "Log in",
     expiredTitle: "This log-in link has expired", expiredBody: (u: string) => `Links work once and for 15 minutes. <a href="${u}" style="color:#2e6b4f;">Get a new link</a>.`,
   },
   pt: {
-    mailSubject: "O teu link de acesso ao Fitmeplan", mailTitle: "Entrar no Fitmeplan",
+    mailSubject: "O teu link de acesso ao FitMePlan", mailTitle: "Entrar no FitMePlan",
     mailLead: "Este link só funciona uma vez e expira em 15 minutos.",
     mailBtn: "Entrar", mailIgnore: "Se não pediste para entrar, ignora este email. Ninguém consegue entrar sem este link.",
-    mailFooter: "Recebes este email porque alguém pediu para entrar no Fitmeplan com este endereço.",
-    pageTitle: "Entrar no Fitmeplan", pageBody: "Carrega no botão para terminares a entrada neste dispositivo.", pageBtn: "Entrar",
+    mailFooter: "Recebes este email porque alguém pediu para entrar no FitMePlan com este endereço.",
+    pageTitle: "Entrar no FitMePlan", pageBody: "Carrega no botão para terminares a entrada neste dispositivo.", pageBtn: "Entrar",
     expiredTitle: "Este link de acesso expirou", expiredBody: (u: string) => `Os links funcionam uma vez e durante 15 minutos. <a href="${u}" style="color:#2e6b4f;">Pede um novo link</a>.`,
   },
   br: {
-    mailSubject: "Seu link de acesso ao Fitmeplan", mailTitle: "Entrar no Fitmeplan",
+    mailSubject: "Seu link de acesso ao FitMePlan", mailTitle: "Entrar no FitMePlan",
     mailLead: "Este link funciona uma vez só e expira em 15 minutos.",
     mailBtn: "Entrar", mailIgnore: "Se você não pediu para entrar, ignore este e-mail. Ninguém consegue entrar sem este link.",
-    mailFooter: "Você está recebendo este e-mail porque alguém pediu para entrar no Fitmeplan com este endereço.",
-    pageTitle: "Entrar no Fitmeplan", pageBody: "Toque no botão para terminar de entrar neste dispositivo.", pageBtn: "Entrar",
+    mailFooter: "Você está recebendo este e-mail porque alguém pediu para entrar no FitMePlan com este endereço.",
+    pageTitle: "Entrar no FitMePlan", pageBody: "Toque no botão para terminar de entrar neste dispositivo.", pageBtn: "Entrar",
     expiredTitle: "Este link de acesso expirou", expiredBody: (u: string) => `Os links funcionam uma vez só e por 15 minutos. <a href="${u}" style="color:#2e6b4f;">Peça um novo link</a>.`,
   },
 };
@@ -996,7 +996,7 @@ export async function purgeApplications(now = Date.now()) {
 // To the applicant: we got it, and what happens next.
 export function renderApplicationReply(siteUrl: string) {
   const title = "Recebi sua candidatura";
-  const lead = "Obrigado por querer melhorar o conteúdo do Fitmeplan. Vou ler com calma e, se fizer sentido para nós dois, falo com você por WhatsApp ou e-mail.";
+  const lead = "Obrigado por querer melhorar o conteúdo do FitMePlan. Vou ler com calma e, se fizer sentido para nós dois, falo com você por WhatsApp ou e-mail.";
   const c = COLORS;
   const inner = hero(siteUrl, "br", { title, lead })
     + `<tr><td class="b" style="padding:28px 20px 0;font-size:17px;line-height:1.55;color:${c.ink};">Enquanto isso, dê uma olhada no que já está no site: <a href="${esc(siteUrl)}/br/guias/" style="color:${c.accent};">os guias</a> e <a href="${esc(siteUrl)}/br/receitas/" style="color:${c.accent};">as receitas</a>. Se quiser mandar um texto seu ou contar mais alguma coisa, é só responder este e-mail. Ele chega direto para mim.<br><br>Moreno</td></tr>`;
@@ -1004,7 +1004,7 @@ export function renderApplicationReply(siteUrl: string) {
   return { subject: title, html: shell(inner, footer, "br", lead), text: `${title}\n\n${lead}\n\nGuias: ${siteUrl}/br/guias/\nReceitas: ${siteUrl}/br/receitas/\n\nMoreno\n\n${footer}` };
 }
 
-// To Fitmeplan: everything the applicant wrote. Reply-To is the applicant.
+// To FitMePlan: everything the applicant wrote. Reply-To is the applicant.
 export function renderApplicationNotice(siteUrl: string, a: Application) {
   const c = COLORS, name = `${a.firstName} ${a.lastName}`;
   const wa = a.phone.replace(/\D/g, "");
