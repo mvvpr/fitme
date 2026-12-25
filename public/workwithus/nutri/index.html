@@ -42,6 +42,9 @@ form { flex:1; display:flex; flex-direction:column; }
 h1 { font-size:clamp(46px, 13.4vw, 68px); line-height:.95; letter-spacing:-.045em; }
 h2 { font-size:clamp(33px, 9vw, 44px); line-height:1.03; letter-spacing:-.038em; }
 .hello { justify-content:center; padding-bottom:12px; } .hello p { font-size:20px; line-height:1.42; color:#dcebe2; } .hello p b { color:#fff; font-weight:600; }
+.intro { display:flex; align-items:center; gap:clamp(14px, 4.6vw, 24px); } .intro h1 { font-size:clamp(33px, 11vw, 62px); }
+.me { flex:none; width:clamp(108px, 35vw, 176px); height:auto; aspect-ratio:1; border-radius:50%; object-fit:cover; }
+.done .from { display:flex; align-items:center; gap:14px; color:var(--ink); font-weight:600; } .from img { width:60px; height:60px; border-radius:50%; }
 .sub { color:var(--muted); margin-top:-10px; }
 
 label.f { display:block; font-weight:600; font-size:16px; margin-bottom:7px; } .opt { font-weight:400; color:var(--muted); }
@@ -70,7 +73,8 @@ label.f { display:block; font-weight:600; font-size:16px; margin-bottom:7px; } .
   <div class="bar" id="top1" hidden><button class="back" type="button" id="back" aria-label="Voltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="track" id="track" role="progressbar" aria-label="Progresso" aria-valuemin="1" aria-valuemax="7"><i></i></div></div>
   <form id="f" novalidate>
     <section class="step hello" data-step="start">
-      <h1>Oi, eu sou o Moreno</h1>
+      <div class="intro"><img class="me" src="/img/people/moreno-480.webp" width="480" height="480" alt="Foto do Moreno" fetchpriority="high">
+      <h1>Oi, eu sou o&nbsp;Moreno</h1></div>
       <p>Criei o FitMePlan para ajudar pessoas a perder peso de forma sustentável e saudável. Mas eu não sou nutricionista.</p>
       <p><b>Procuro alguém que seja, para melhorar o nosso conteúdo.</b></p>
       <button class="btn" type="submit">Sou nutricionista</button>
@@ -131,7 +135,7 @@ label.f { display:block; font-weight:600; font-size:16px; margin-bottom:7px; } .
     <section class="step done" data-step="done" hidden>
       <h2 tabindex="-1">Obrigado, <span data-name></span>!</h2>
       <p>Recebi tudo. Vou ler com calma e, se fizer sentido para nós dois, falo com você por WhatsApp ou e-mail.</p>
-      <p>Moreno</p>
+      <p class="from"><img src="/img/people/moreno-160.webp" width="160" height="160" alt="" loading="lazy">Moreno</p>
     </section>
   </form>
 </div>
