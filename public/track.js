@@ -279,9 +279,5 @@
     new MutationObserver(relabel).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   }
 
-  // Optional box on the sign-up form, shown only to visitors who haven't answered the banner. Ticking it is the same
-  // choice as "Accept" on the banner (never asked again of someone who declined).
-  function grantFromForm() { if (undecided()) choose('granted', 'form'); }
-
-  window.FITME_TRACK = { init: init, track: track, trackOnce: trackOnce, leadContext: leadContext, leadDone: leadDone, granted: granted, undecided: undecided, grantFromForm: grantFromForm, showSettings: showBar };
+  window.FITME_TRACK = { init: init, track: track, trackOnce: trackOnce, leadContext: leadContext, leadDone: leadDone, granted: granted, undecided: undecided, showSettings: showBar };
 })();
