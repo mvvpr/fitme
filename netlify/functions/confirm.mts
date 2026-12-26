@@ -12,6 +12,19 @@ export default async (req: Request, context: Context) => {
   const hash = /^[a-f0-9]{48}$/.test(token) ? ((await store.get(tokKey(token))) as string | null) : null;
   const sub = hash ? ((await store.get(subKey(hash), { type: "json" })) as Subscriber | null) : null;
 
+  const openAccount = async (lang: ReturnType<typeof asLang>, query = "") => {
+    const sid = newToken();
+    await store.setJSON(sessKey(sid), { hash: hash!, exp: Date.now() + SESSION_TTL_MS });
+    return new Response(null, { status: 303, headers: sessionHeaders({ Location: `${accountPath(siteUrl, lang)}${query}`, "cache-control": "no-store" }, sid, lang) });
+  };
+
+  // Tapped again after confirming: open the account instead of an "expired" page. For a day it still logs them in;
+  // after that it goes to the account page without a login, which asks for one if this browser has none.
+  if (sub && sub.status === "active" && sub.usedToken === token) {
+    if (Date.now() - Date.parse(sub.usedAt || "") < 864e5) return openAccount(asLang(sub.lang));
+    return new Response(null, { status: 303, headers: { Location: accountPath(siteUrl, asLang(sub.lang)), "cache-control": "no-store" } });
+  }
+
   if (!sub || sub.confirmToken !== token) {
     const lang = asLang(new URL(req.url).searchParams.get("l"));
     return htmlPage(siteUrl, T[lang].expiredTitle, `<p style="line-height:1.55;color:#4f5953;">${T[lang].expiredBody(sitePath(siteUrl, lang) + "#meals")}</p>`, 410, lang);
@@ -23,12 +36,14 @@ export default async (req: Request, context: Context) => {
     status: "active",
     pending: null,
     confirmToken: null,
+    usedToken: token,
+    usedAt: new Date().toISOString(),
     confirmedAt: sub.confirmedAt || new Date().toISOString(),
     ...(sub.confirmedAt ? {} : { confirmedVia: via as Subscriber["confirmedVia"] }),
     meta: null, // measurement ids are only kept until the confirmation is reported
   };
   await store.setJSON(subKey(hash!), updated);
-  await store.delete(tokKey(token));
+  if (sub.usedToken) await store.delete(tokKey(sub.usedToken)); // only the latest link is kept
 
   // CompleteRegistration: first confirmation only, and only if the visitor accepted Meta cookies at sign-up.
   if (sub.meta && !sub.confirmedAt) {
@@ -42,9 +57,7 @@ export default async (req: Request, context: Context) => {
     if (typeof (context as any).waitUntil === "function") (context as any).waitUntil(send); else await send;
   }
 
-  const sid = newToken();
-  await store.setJSON(sessKey(sid), { hash: hash!, exp: Date.now() + SESSION_TTL_MS });
-  return new Response(null, { status: 303, headers: sessionHeaders({ Location: `${accountPath(siteUrl, asLang(updated.lang))}?welcome=1`, "cache-control": "no-store" }, sid, asLang(updated.lang)) });
+  return openAccount(asLang(updated.lang), "?welcome=1");
 };
 
 export const config: Config = { path: "/api/confirm", method: "GET" };

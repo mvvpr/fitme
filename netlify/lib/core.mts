@@ -25,6 +25,8 @@ export type Subscriber = {
   prots?: string[];
   pending?: { tz: string; intake: number; prot: number; units: "metric" | "imperial"; lang?: "en" | "pt" | "br"; diet?: "all" | "veg"; prots?: string[] } | null;
   confirmToken: string | null;
+  usedToken?: string; // the link they confirmed with, so tapping it again opens the account
+  usedAt?: string;
   unsubToken: string;
   createdAt: string;
   consentAt: string;
