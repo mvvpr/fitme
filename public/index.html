@@ -747,6 +747,19 @@ body:has(#step-plan:not([hidden])) .topbar .logo { color: #fff; --logo-me: #c6e2
 .sub-box.done .sub-form > :not(.sub-msg) { display: none; }
 .sub-box .consent { color: rgba(255,255,255,.88); font-size: 13.5px; } .sub-box .consent a { color: #fff; } .consent input { width: 20px; height: 20px; flex: none; margin-top: 0; }
 .sub-box .sub-msg { min-height: 0; } .sub-box .sub-msg:not(:empty) { font-size: 15px; } .sub-box .sub-msg.ok { color: #c6e27a; } .sub-box .sub-msg.err { color: #ffd2c4; } .sub-box .sub-msg.fix { color: #fff; }
+/* Recipes locked until the email is confirmed: Monday's breakfast stays open, the other dishes show photo, name and numbers. */
+#step-meals:not(.locked) .when-locked, #step-meals.locked .when-open { display: none; }
+.meal.is-locked { cursor: pointer; } .meal.is-locked .meal-img { filter: saturate(.55) brightness(.82); }
+.meal-lock { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; font-size: 15px; font-weight: 600; color: var(--accent); cursor: pointer; text-align: left; }
+.meal-lock svg { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.shop-lock { width: 100%; padding: 18px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 18px; color: var(--ink); } #step-meals.locked .shop, #step-meals:not(.locked) .shop-lock { display: none; }
+.sub-box.waiting .when-new, .sub-box.waiting .sub-form { display: none; } .sub-box.waiting { grid-template-columns: minmax(0, 1fr); }
+.wait { overflow-wrap: anywhere; } .wait h3:focus { outline: none; } .wait b { color: #fff; }
+.sub-box .wait-open { display: flex; align-items: center; justify-content: center; min-height: 54px; margin: 18px 0 0; border-radius: 999px; background: #c6e27a; color: #15291f; font-size: 16px; font-weight: 600; text-decoration: none; }
+.sub-box .wait-tip { font-size: 15px; margin: 16px 0 0; } .wait-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.wait-btns button { flex: 1 1 auto; min-height: 48px; padding: 0 18px; font: inherit; font-size: 15px; font-weight: 600; border: 1px solid rgba(255,255,255,.6); border-radius: 999px; background: transparent; color: #fff; cursor: pointer; } .wait-btns button:disabled { opacity: .65; cursor: default; }
+.sub-box .wait-msg:not(:empty) { font-size: 15px; font-weight: 600; margin: 12px 0 0; color: #c6e27a; } .wait-open:focus-visible, .wait-btns button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+#sub-banner a { color: inherit; font-weight: 700; white-space: nowrap; }
 .sub-go .sub-btn { flex: 1; } .sub-box.known .sub-row:not(.sub-go) { display: none; }
 .sub-box .consent { padding: 8px 10px; margin: 0 -10px; border: 2px solid transparent; border-radius: 12px; } .sub-box .consent[hidden], .consent-err[hidden] { display: none; }
 .sub-box .consent.missed { border-color: #ffd2c4; background: rgba(255,210,196,.16); color: #fff; }
@@ -759,7 +772,7 @@ body:has(#step-plan:not([hidden])) .topbar .logo { color: #fff; --logo-me: #c6e2
 @media (max-width: 640px) { #step-meals { gap: 14px; } }
 @media (prefers-reduced-motion: reduce) { .track.anim .tp-line, .track.anim .tp-end, .track.anim .tp-b { animation: none !important; } }
 </style>
-<script>try { var fs0 = JSON.parse(localStorage.getItem('deficit-horizon') || 'null'); if (fs0 && fs0.done && !/^#start$/.test(location.hash)) document.documentElement.className = 'returning'; } catch (e) {}</script>
+<script>try { var fs0 = JSON.parse(localStorage.getItem('deficit-horizon') || 'null'); if ((fs0 && fs0.done && !/^#start$/.test(location.hash)) || /[?&]open=1\b/.test(location.search)) document.documentElement.className = 'returning'; } catch (e) {}</script>
 </head>
 <body>
 <div class="building" id="building" hidden role="status" aria-live="polite">
@@ -955,8 +968,8 @@ body:has(#step-plan:not([hidden])) .topbar .logo { color: #fff; --logo-me: #c6e2
           <p>Save these calories and proteins to your plan. Your next email uses them. <span class="sub-as">Logged in as <span class="sub-me"></span></span></p>
         </div>
         <div class="when-new">
-          <h3>Get these meals in your inbox at 7:00</h3>
-          <p>Free, with your shopping list every Saturday.</p>
+          <h3><span class="when-open">Get these meals in your inbox at 7:00</span><span class="when-locked">Your recipes are ready</span></h3>
+          <p><span class="when-open">Free, with your shopping list every Saturday.</span><span class="when-locked">Enter your email to open all 7 days. You also get each day's recipes by email at 7:00. It's free, and you can stop anytime.</span></p>
         </div>
         <form class="sub-form" novalidate>
           <div class="g-wrap when-new" hidden><div class="g-slot"></div><p class="g-or"><span>or use your email</span></p></div>
@@ -967,20 +980,29 @@ body:has(#step-plan:not([hidden])) .topbar .logo { color: #fff; --logo-me: #c6e2
           <label class="consent"><input type="checkbox" class="sub-consent" aria-describedby="consent-err"> <span>I agree to receive a daily meal-plan email from FitMe. I can unsubscribe at any time. <a class="privacy-link" href="/privacy.html" data-href-en="/privacy.html" data-href-pt="/pt/privacy.html" data-href-br="/br/privacy.html" target="_blank" rel="noopener">Privacy policy</a></span></label>
           <p class="consent-err" id="consent-err" role="alert" hidden></p>
           <div class="sub-row sub-go">
-            <button type="submit" class="sub-btn"><span class="when-new">Subscribe</span><span class="when-known">Update my plan</span></button>
+            <button type="submit" class="sub-btn"><span class="when-new"><span class="when-open">Subscribe</span><span class="when-locked">Open my recipes</span></span><span class="when-known">Update my plan</span></button>
           </div>
           <div class="sub-msg" role="status" aria-live="polite"></div>
         </form>
+        <div class="wait" id="wait" hidden>
+          <h3 id="wait-h" tabindex="-1">Check your email</h3>
+          <p id="wait-p"></p>
+          <a class="wait-open" id="wait-open" target="_blank" rel="noopener" hidden></a>
+          <p class="wait-tip">Can't find it? Look in spam or promotions.</p>
+          <div class="wait-btns"><button type="button" id="wait-again"></button><button type="button" id="wait-change">Change email</button></div>
+          <p class="wait-msg" id="wait-msg" role="status" aria-live="polite"></p>
+        </div>
       </div>
     <div class="meal-grid" id="meal-grid"></div>
     <p class="daytot" id="daytot"></p>
     <div class="next-day"><button type="button" class="btn ghost" id="next-day"></button></div>
+    <button type="button" class="meal-lock shop-lock" data-unlock><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Shopping list for the week</span></button>
     <details class="shop">
       <summary>Shopping list for the week <span id="shop-note"></span></summary>
       <div class="shop-body" id="shop-body"></div>
     </details>
     <p class="foot"><a href="#proteins" class="edit-link">Change proteins</a> · <a href="#about" class="edit-link">Edit details</a> · <span>Meal plan nutrition is estimated from standard ingredient values; portions are rounded for real kitchens, so daily totals land near, not exactly on, your target. Check labels if you have allergies. Not medical advice.</span></p>
-    <div class="mail-bar" id="mail-bar" hidden><button type="button" class="btn primary"><span class="when-new">Email me this plan</span><span class="when-known">Update my plan</span></button></div>
+    <div class="mail-bar" id="mail-bar" hidden><button type="button" class="btn primary"><span class="when-new"><span class="when-open">Email me this plan</span><span class="when-locked">Open my recipes</span></span><span class="when-known">Update my plan</span></button></div>
   </section>
 </div>
 
@@ -1325,6 +1347,19 @@ body:has(#step-plan:not([hidden])) .topbar .logo { color: #fff; --logo-me: #c6e2
         '<span class="t">' + c.t + '</span><span class="n">' + prefix + nf0.format(c.v) + '</span><span class="p">' + c.p + '</span></button>';
     }).join('');
   }
+  // ---- Recipes lock ----
+  // The plan is open to everyone; the recipes open once an email is confirmed. It is a nudge, not security: the flag sits in
+  // this browser and is set by a confirmed login (/api/me), a confirmed address typed again, or ?open=1 from our own emails.
+  var OPEN_KEY = 'fitme-open', openArg = /[?&]open=1\b/.test(location.search), welcomeArg = /[?&]new=1\b/.test(location.search), unlocked = openArg;
+  try { unlocked = unlocked || localStorage.getItem(OPEN_KEY) === '1'; } catch (e) {}
+  if (openArg) {
+    try { localStorage.setItem(OPEN_KEY, '1'); } catch (e) {}
+    var q0 = new URLSearchParams(location.search); q0.delete('open'); q0.delete('new'); q0 = q0.toString();
+    history.replaceState(null, '', location.pathname + (q0 ? '?' + q0 : '') + location.hash);
+  }
+  // Logged in on a browser that never ran the calculator (the email link often opens in another one): show the saved plan.
+  function onAccount() { return !state.done && !!savedPlan; }
+  var LOCK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
   // ---- Meal plan ----
   var subState = null;
   var M = globalThis.FITME_MEALS;
@@ -1338,11 +1373,14 @@ body:has(#step-plan:not([hidden])) .topbar .logo { color: #fff; --logo-me: #c6e2
     $('next-day').textContent = L.nextDay(DAY_NAMES[(day + 1) % 7]);
     $('days').innerHTML = DAYS.map(function (d, i) { return '<button type="button" data-d="' + i + '" aria-pressed="' + (i === day) + '" aria-label="' + DAY_NAMES[i] + '">' + d + '</button>'; }).join('');
     var protTarget = M.proteinTarget(s.goal);
+    if (onAccount()) { T = savedPlan.intake; protTarget = savedPlan.prot; }
+    $('step-meals').classList.toggle('locked', !unlocked);
     $('meals-sub').textContent = L.mealsLine(kcal(T), protTarget);
     var meals = buildDay(day, T, protTarget, LANG, prefs());
     var tot = M.dayTotals(meals);
     $('daytot').innerHTML = L.dayLine(DAY_NAMES[day], '<b>' + kcal(tot.k) + '</b>', '<b>' + Math.round(tot.p) + ' g</b>', Math.round(tot.c), Math.round(tot.f));
     var cards = meals.map(function (m, mi) {
+      var shut = !unlocked && !(day === 0 && mi === 0);
       var ing = m.lines.map(function (l) {
         if (l[0] === '~') return '<li class="x"><span class="q"></span><span>' + esc(l[1]) + '</span></li>';
         var a = amountText(l);
@@ -1350,15 +1388,16 @@ body:has(#step-plan:not([hidden])) .topbar .logo { color: #fff; --logo-me: #c6e2
       }).join('');
       var steps = m.rec.steps.map(function (st) { return '<li>' + esc(M.stepText(st, imp())) + '</li>'; }).join('');
       var img = m.rec.img ? '<img class="meal-img" src="/img/meals/' + m.rec.img + '-480.webp" width="480" height="300"' + (mi ? ' loading="lazy"' : '') + ' decoding="async" alt="">' : '<span class="meal-img"></span>';
-      return '<article class="meal">' + img + '<div><span class="slot">' + m.slot.label.split(' · ')[0] + ', ' + m.rec.time + '</span>' +
+      return '<article class="meal' + (shut ? ' is-locked" data-unlock>' : '">') + img + '<div><span class="slot">' + m.slot.label.split(' · ')[0] + ', ' + m.rec.time + '</span>' +
         '<h3>' + esc(m.rec.name) + '</h3><p class="nums"><b>' + kcal(m.n.k) + '</b>, ' + L.protLine(Math.round(m.n.p)) + '</p></div>' +
+        (shut ? '<button type="button" class="meal-lock">' + LOCK_SVG + '<span>' + L.lock.card + '</span></button></article>' :
         '<details class="meal-more"><summary>' + L.ingMethod + '</summary><div class="meal-more-body">' +
         '<div><h4>' + L.ingredients + '</h4><ul class="ing">' + ing + '</ul></div>' +
-        '<div><h4>' + L.method + '</h4><ol>' + steps + '</ol></div></div></details></article>';
+        '<div><h4>' + L.method + '</h4><ol>' + steps + '</ol></div></div></details></article>');
     });
     $('meal-first').innerHTML = cards[0];
     $('meal-grid').innerHTML = cards.slice(1).join('');
-    renderShop(T, protTarget);
+    if (unlocked) renderShop(T, protTarget); else $('shop-body').innerHTML = '';
     subState = { intake: Math.round(T), prot: protTarget, units: imp() ? 'imperial' : 'metric', lang: LANG, diet: state.diet };
     var pp = prefs(); document.querySelectorAll('.prot-chips [data-prot]').forEach(function (b) { if (!b.disabled) b.setAttribute('aria-pressed', String(pp.indexOf(b.dataset.prot) >= 0)); });
     syncSaved();
@@ -1439,7 +1478,7 @@ body:has(#step-plan:not([hidden])) .topbar .logo { color: #fff; --logo-me: #c6e2
     return out;
   }
   // Logged in and already confirmed: fill in their email and hide the consent box (they agreed once already).
-  fetch('/api/me', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (me) {
+  var meReady = fetch('/api/me', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (me) {
     if (!me || !me.ok || me.status !== 'active') return;
     document.querySelectorAll('.sub-form').forEach(function (form) {
       form.dataset.known = '1'; form.dataset.email = me.email;
@@ -1447,8 +1486,68 @@ body:has(#step-plan:not([hidden])) .topbar .logo { color: #fff; --logo-me: #c6e2
       var e = form.querySelector('.sub-email'); if (e) e.value = me.email;
       var c = form.querySelector('.sub-consent'); if (c) c.closest('label').hidden = true;
     });
-    if (me.plan) { savedPlan = me.plan; syncSaved(); }
+    if (me.plan) {
+      savedPlan = me.plan;
+      if (!state.done) { if (Array.isArray(me.plan.prots) && me.plan.prots.length) state.prots = me.plan.prots.slice(); state.diet = me.plan.diet || 'all'; state.units = me.plan.units === 'imperial' ? 'imperial' : 'metric'; }
+    }
+    unlock();
+    // They asked for the meals but this browser had no plan yet: show them now that it's here.
+    if (current && current !== 'meals' && wantMeals && onAccount()) showStep('meals', { focus: true });
   }).catch(function () {});
+  function unlock() {
+    unlocked = true;
+    try { localStorage.setItem(OPEN_KEY, '1'); sessionStorage.removeItem('fitme-wait'); } catch (e) {}
+    stopWaiting();
+    if (current) { render(); syncMailBar(); }
+  }
+  // ---- Waiting for the click on the confirmation link ----
+  var waitFor = '', waitTimer = 0, waitChecked = 0, waitLater = 0, RESEND_S = 120;
+  var INBOX = [[/^(gmail|googlemail)\.com$/, 'Gmail', 'https://mail.google.com/mail/'], [/^(hotmail|outlook|live|msn)\./, 'Outlook', 'https://outlook.live.com/mail/'], [/^(yahoo|ymail)\./, 'Yahoo', 'https://mail.yahoo.com/'], [/^(icloud|me|mac)\.com$/, 'iCloud', 'https://www.icloud.com/mail'], [/^uol\.com\.br$/, 'UOL', 'https://email.uol.com.br/'], [/^bol\.com\.br$/, 'BOL', 'https://email.bol.uol.com.br/'], [/^sapo\.pt$/, 'SAPO', 'https://mail.sapo.pt/']];
+  function startWaiting(email, sentAt, quiet) {
+    waitFor = email;
+    try { sessionStorage.setItem('fitme-wait', JSON.stringify({ email: email, at: sentAt })); } catch (e) {}
+    var parts = L.lock.sent.split('{email}'), b = document.createElement('b'), pEl = $('wait-p'); b.textContent = email; pEl.textContent = ''; pEl.append(parts[0], b, parts[1] || '');
+    var dom = email.split('@')[1] || '', hit = INBOX.filter(function (x) { return x[0].test(dom); })[0], a = $('wait-open');
+    a.hidden = !hit; if (hit) { a.href = hit[2]; a.textContent = L.lock.inbox.replace('{app}', hit[1]); }
+    $('wait-msg').textContent = '';
+    $('sub-box').classList.add('waiting'); $('wait').hidden = false;
+    clearInterval(waitTimer);
+    // The server sends at most one email every 2 minutes to an address, so the button counts down to that.
+    function tick() {
+      var left = Math.ceil(RESEND_S - (Date.now() - sentAt) / 1000), r = $('wait-again');
+      r.disabled = left > 0; r.textContent = left > 0 ? L.lock.againIn.replace('{t}', Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0')) : L.lock.again;
+      if (left <= 0) clearInterval(waitTimer);
+    }
+    waitTimer = setInterval(tick, 1000); tick();
+    syncMailBar();
+    if (!quiet) { $('sub-box').scrollIntoView({ block: 'center', behavior: reduced() ? 'auto' : 'smooth' }); $('wait-h').focus({ preventScroll: true }); }
+  }
+  function stopWaiting() { waitFor = ''; clearInterval(waitTimer); $('sub-box').classList.remove('waiting'); $('wait').hidden = true; }
+  $('wait-change').addEventListener('click', function () {
+    var was = waitFor; stopWaiting(); try { sessionStorage.removeItem('fitme-wait'); } catch (e) {}
+    var f = document.querySelector('.sub-form'), i = f.querySelector('.sub-email'); i.value = was; f.querySelector('.sub-msg').textContent = ''; f.querySelector('.sub-msg').className = 'sub-msg'; i.focus(); syncMailBar();
+  });
+  // Back from their inbox: if the address is confirmed by now (even in another browser), open the recipes here too.
+  function checkWaiting() {
+    if (!waitFor || document.hidden) return;
+    var soon = 5000 - (Date.now() - waitChecked);
+    if (soon > 0) { clearTimeout(waitLater); waitLater = setTimeout(checkWaiting, soon); return; }
+    waitChecked = Date.now(); var asked = waitFor;
+    fetch('/api/confirmed', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: asked }) })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d && d.confirmed && waitFor === asked) { unlock(); showWelcome(); window.scrollTo(0, 0); } }).catch(function () {});
+  }
+  document.addEventListener('visibilitychange', checkWaiting); window.addEventListener('focus', checkWaiting); window.addEventListener('pageshow', checkWaiting);
+  // Confirmed in another tab of this browser: open at once.
+  window.addEventListener('storage', function (e) { if (e.key === OPEN_KEY && e.newValue === '1' && !unlocked) { var w = waitFor; unlock(); if (w) showWelcome(); } });
+  function showWelcome() {
+    var b = $('sub-banner'), a = document.createElement('a');
+    a.href = (LANG === 'en' ? '' : '/' + LANG) + '/account/'; a.textContent = L.lock.account;
+    b.textContent = L.lock.welcome + ' '; b.append(a); b.hidden = false;
+  }
+  // Tapping a locked dish or the locked shopping list goes to the email box.
+  $('step-meals').addEventListener('click', function (e) { if (e.target.closest('[data-unlock]')) toBox(); });
+  var resend = null;
   document.querySelectorAll('.sub-form').forEach(function (form) {
     var q = function (c) { return form.querySelector(c); };
     function subMsg(text, kind) { var el = q('.sub-msg'); el.textContent = text; el.className = 'sub-msg' + (kind ? ' ' + kind : ''); }
@@ -1487,6 +1586,17 @@ body:has(#step-plan:not([hidden])) .topbar .logo { color: #fff; --logo-me: #c6e2
     if (gWrap && 'IntersectionObserver' in window) { var gObs = new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting) { gObs.disconnect(); drawGoogle(); } }, { rootMargin: '300px' }); gObs.observe(gBox); }
     q('.sub-consent').addEventListener('change', function () { if (!this.checked) return; clearConsent(); if (waiting) send(waiting); });
     form.addEventListener('submit', function (e) { e.preventDefault(); waiting = null; send(null); });
+    resend = function () {
+      var r = $('wait-again'), to = waitFor; r.disabled = true; $('wait-msg').textContent = MSG.sending;
+      fetch('/api/subscribe', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: to, consent: true, website: '', tz: tzNow(), intake: subState.intake, prot: subState.prot, units: subState.units, lang: LANG, diet: state.diet, prots: prefs(), meta: window.FITME_TRACK ? FITME_TRACK.leadContext() : null, src: adSource(), typoOk: true }) })
+        .then(function (res) { return res.json().catch(function () { return { ok: false, error: res.status === 429 ? 'rate' : 'unknown' }; }); })
+        .then(function (d) {
+          if (waitFor !== to) return;
+          if (d.ok && d.applied) { unlock(); showWelcome(); window.scrollTo(0, 0); return; }
+          if (d.ok) { startWaiting(to, Date.now(), true); $('wait-msg').textContent = L.lock.resent; return; }
+          r.disabled = false; $('wait-msg').textContent = d.error === 'rate' ? MSG.rate : MSG[d.error] || MSG.error;
+        }).catch(function () { r.disabled = false; $('wait-msg').textContent = MSG.error; });
+    };
     function send(credential) {
       waiting = null;
       var email = credential ? '' : q('.sub-email').value.trim();
@@ -1494,8 +1604,7 @@ body:has(#step-plan:not([hidden])) .topbar .logo { color: #fff; --logo-me: #c6e2
       if (sug) { askFix(email, sug); return; }
       if (!credential && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { subMsg(MSG.invalid_email, 'err'); q('.sub-email').focus(); return; }
       // The consent box is only needed the first time: the server asks for it (consent_required) if this address hasn't confirmed before.
-      var tz = 'Europe/Lisbon';
-      try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || tz; } catch (err) {}
+      var tz = tzNow();
       var meta = window.FITME_TRACK ? FITME_TRACK.leadContext() : null;
       var box = form.closest('.sub-box'); if (meta && box) meta.placement = box.getAttribute('data-box');
       var payload = { email: email, consent: q('.sub-consent').checked, website: q('.sub-web').value, tz: tz, intake: subState ? subState.intake : 0, prot: subState ? subState.prot : 0, units: imp() ? 'imperial' : 'metric', lang: LANG, diet: state.diet, prots: prefs(), meta: meta, src: adSource(), typoOk: form.dataset.keep === email };
@@ -1504,7 +1613,11 @@ body:has(#step-plan:not([hidden])) .topbar .logo { color: #fff; --logo-me: #c6e2
       fetch('/api/subscribe', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
         .then(function (res) { return res.json().catch(function () { return { ok: false, error: res.status === 429 ? 'rate' : 'unknown' }; }); })
         .then(function (data) {
-          if (data && data.ok) { subMsg(data.active ? L.subscribed : data.applied ? (form.dataset.known ? MSG.updated : MSG.applied) : MSG.ok, 'ok'); if (data.active) gBox.classList.add('done'); form.reset(); if (form.dataset.email) q('.sub-email').value = form.dataset.email; if (window.FITME_TRACK && data.lead) FITME_TRACK.leadDone(meta);
+          if (data && data.ok && !data.active && !data.applied) {
+            if (window.FITME_TRACK && data.lead) FITME_TRACK.leadDone(meta);
+            subMsg(''); clearConsent(); delete form.dataset.keep; startWaiting(email.toLowerCase(), Date.now());
+          }
+          else if (data && data.ok) { unlock(); subMsg(data.active ? L.subscribed : data.applied ? (form.dataset.known ? MSG.updated : MSG.applied) : MSG.ok, 'ok'); if (data.active) gBox.classList.add('done'); form.reset(); if (form.dataset.email) q('.sub-email').value = form.dataset.email; if (window.FITME_TRACK && data.lead) FITME_TRACK.leadDone(meta);
             // A logged-in update is saved at once: remember it, so the boxes hide once the "Done" message has been seen.
             if (form.dataset.known && data.applied) { savedPlan = { intake: payload.intake, prot: payload.prot, units: payload.units, prots: payload.prots, diet: payload.diet }; document.querySelectorAll('.sub-box.known').forEach(function (b) { b.classList.add('just-saved'); }); }
           }
@@ -1517,6 +1630,8 @@ body:has(#step-plan:not([hidden])) .topbar .logo { color: #fff; --logo-me: #c6e2
         .then(function () { q('.sub-btn').disabled = false; });
     }
   });
+  $('wait-again').addEventListener('click', function () { if (resend && waitFor) resend(); });
+  function tzNow() { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/Lisbon'; } catch (e) { return 'Europe/Lisbon'; } }
   // ---- Question steps (about, body, goal, day) ----
   function reduced() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
   function rawNum(id) { var v = parseFloat($(id).value); return Number.isFinite(v) ? v : NaN; }
@@ -1583,14 +1698,16 @@ body:has(#step-plan:not([hidden])) .topbar .logo { color: #fff; --logo-me: #c6e2
   function syncMailBar() {
     var box = $('sub-box'), msg = box.querySelector('.sub-msg');
     $('mail-bar').classList.toggle('known', box.classList.contains('known'));
-    $('mail-bar').hidden = current !== 'meals' || boxSeen || msg.classList.contains('ok') || box.classList.contains('same');
+    $('mail-bar').hidden = current !== 'meals' || boxSeen || box.classList.contains('waiting') || msg.classList.contains('ok') || box.classList.contains('same');
   }
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { boxSeen = es[es.length - 1].isIntersecting; syncMailBar(); }, { threshold: 0.15 }).observe($('sub-box'));
   $('mail-bar').addEventListener('click', function (e) {
-    if (!e.target.closest('button')) return;
-    var box = $('sub-box'), f = box.querySelector(box.classList.contains('known') ? '.sub-btn' : '.sub-email');
-    box.scrollIntoView({ block: 'center', behavior: reduced() ? 'auto' : 'smooth' }); f.focus({ preventScroll: true });
+    if (e.target.closest('button')) toBox();
   });
+  function toBox() {
+    var box = $('sub-box'), f = box.classList.contains('waiting') ? $('wait-h') : box.querySelector(box.classList.contains('known') ? '.sub-btn' : '.sub-email');
+    box.scrollIntoView({ block: 'center', behavior: reduced() ? 'auto' : 'smooth' }); f.focus({ preventScroll: true });
+  }
 
   // ---- Steps / router ----
   var STEPS = ['start', 'about', 'body', 'goal', 'day', 'proteins', 'plan', 'meals'];
@@ -1600,7 +1717,8 @@ body:has(#step-plan:not([hidden])) .topbar .logo { color: #fff; --logo-me: #c6e2
     opts = opts || {};
     if (STEPS.indexOf(name) < 0) name = 'start';
     var deep = name === 'plan' || name === 'meals';
-    if (deep && !state.done) name = 'about';
+    if (deep && !state.done && !(name === 'meals' && onAccount())) name = 'about';
+    if (onAccount() && QNUM[name] && !bodyOk() && name !== 'body') name = 'about'; // saved plan only: the questions start at the first one
     if (deep) { readInputs(); if (state.goal >= state.w0) { name = 'goal'; } }
     if ((name === 'day' || name === 'proteins') && !goalOk()) name = 'goal';
     // Opened from the meals page, the protein question goes back there instead of on to the plan.
@@ -1694,7 +1812,16 @@ body:has(#step-plan:not([hidden])) .topbar .logo { color: #fff; --logo-me: #c6e2
   $('next-day').addEventListener('click', function () { showDay(((state.day | 0) + 1) % 7); });
 
   if (window.FITME_TRACK) FITME_TRACK.init({ onGranted: function () { trackStep(current); } });
-  route();
+  var wantMeals = /^#(meals|meal-plan)$/.test(location.hash);
+  function firstRoute() {
+    route();
+    if (welcomeArg && current === 'meals') showWelcome();
+    var w = null; try { w = JSON.parse(sessionStorage.getItem('fitme-wait') || 'null'); } catch (e) {}
+    if (w && w.email && !unlocked) { startWaiting(w.email, w.at, true); checkWaiting(); }
+  }
+  // From the confirmation email in a browser without the plan: wait for the saved one (3 s at most) instead of showing the first question.
+  if (openArg && wantMeals && !state.done) { var routed = false, onceRoute = function () { if (!routed) { routed = true; firstRoute(); } }; meReady.then(onceRoute); setTimeout(onceRoute, 3000); }
+  else firstRoute();
 
   // Start screen: a new dish every 1.5 s in the same spot. The other photos load after the page, so the first one shows at
   // once. It stops for reduced motion, in a background tab, on the other steps, and when the plate is tapped (tap to go on).

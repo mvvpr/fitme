@@ -23,6 +23,7 @@ export default async (req: Request, context: Context) => {
 
   if (hash) {
     if (sub?.confirmToken) await store.delete(tokKey(sub.confirmToken));
+    if (sub?.usedToken) await store.delete(tokKey(sub.usedToken));
     if (sub?.clickToken) await store.delete(clkKey(sub.clickToken));
     await store.delete(actKey(hash)); // email click history goes with the rest
     await store.delete(swpKey(hash)); // today's menu swap, if any

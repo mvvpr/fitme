@@ -25,6 +25,7 @@ export type Subscriber = {
   prots?: string[];
   pending?: { tz: string; intake: number; prot: number; units: "metric" | "imperial"; lang?: "en" | "pt" | "br"; diet?: "all" | "veg"; prots?: string[] } | null;
   confirmToken: string | null;
+  usedToken?: string; // the link they confirmed with, so tapping it again opens the recipes
   unsubToken: string;
   createdAt: string;
   consentAt: string;
@@ -483,10 +484,10 @@ export const T = {
   en: {
     htmlLang: "en", locale: "en-GB",
     dayTitle: (d: string) => `Your ${d} meals`, dayLine: (k: string, p: string) => `${k} and ${p} of protein`, mealProt: (p: string) => `${p} protein`, dayRest: (cb: string, f: string) => `The day also has ${cb} of carbs and ${f} of fat.`, recipes: "Today's recipes", weekBtn: "See the full week",
-    confirmTitle: "Confirm your daily meal plan", updateTitle: "Confirm your updated meal plan",
-    confirmLead: "Four high-protein meals sized to your calories, in your inbox every morning at 7:00. On Saturdays, your shopping list too.",
+    confirmTitle: "Your recipes are ready", updateTitle: "Confirm your updated meal plan",
+    confirmLead: "Tap the button to confirm your email and open 7 days of recipes sized to your calories. From tomorrow, each day's recipes arrive at 7:00.",
     updateLead: "You asked to change the calories behind your meal plan. Confirm to get the new portions.",
-    confirmBtn: "Confirm my email", updateBtn: "Confirm update",
+    confirmBtn: "Open my recipes", updateBtn: "Confirm update",
     ignore: "If you didn't sign up, ignore this email and nothing will happen.", confirmFooter: "You're receiving this because this address was entered on FitMePlan.",
     yourDayPlan: (d: string) => `Your ${d} meal plan`, calories: "Calories", protein: "Protein", carbs: "Carbs", fat: "Fat", macro: ["P", "C", "F"],
     ingredients: "Ingredients", method: "Method", fullWeek: "See the full week and shopping list on FitMePlan →",
@@ -507,10 +508,10 @@ export const T = {
   pt: {
     htmlLang: "pt-PT", locale: "pt-PT",
     dayTitle: (d: string) => `As tuas refeições de ${d}`, dayLine: (k: string, p: string) => `${k} e ${p} de proteína`, mealProt: (p: string) => `${p} de proteína`, dayRest: (cb: string, f: string) => `O dia tem ainda ${cb} de hidratos e ${f} de gordura.`, recipes: "As receitas de hoje", weekBtn: "Ver a semana completa",
-    confirmTitle: "Confirma o teu plano de refeições diário", updateTitle: "Confirma o teu plano de refeições atualizado",
-    confirmLead: "Quatro refeições ricas em proteína, ajustadas às tuas calorias, no teu email todas as manhãs às 7:00. Ao sábado, também a lista de compras.",
+    confirmTitle: "As tuas receitas estão prontas", updateTitle: "Confirma o teu plano de refeições atualizado",
+    confirmLead: "Carrega no botão para confirmares o teu email e abrires 7 dias de receitas à medida das tuas calorias. A partir de amanhã, as receitas de cada dia chegam às 7:00.",
     updateLead: "Pediste para mudar as calorias do teu plano de refeições. Confirma para receberes as novas porções.",
-    confirmBtn: "Confirmar o meu email", updateBtn: "Confirmar atualização",
+    confirmBtn: "Abrir as minhas receitas", updateBtn: "Confirmar atualização",
     ignore: "Se não fizeste esta subscrição, ignora este email e nada acontecerá.", confirmFooter: "Recebes este email porque este endereço foi introduzido no FitMePlan.",
     yourDayPlan: (d: string) => `O teu plano de ${d}`, calories: "Calorias", protein: "Proteína", carbs: "Hidratos", fat: "Gordura", macro: ["P", "H", "G"],
     ingredients: "Ingredientes", method: "Preparação", fullWeek: "Vê a semana completa e a lista de compras no FitMePlan →",
@@ -531,10 +532,10 @@ export const T = {
   br: {
     htmlLang: "pt-BR", locale: "pt-BR",
     dayTitle: (d: string) => `Suas refeições de ${d}`, dayLine: (k: string, p: string) => `${k} e ${p} de proteína`, mealProt: (p: string) => `${p} de proteína`, dayRest: (cb: string, f: string) => `O dia tem ainda ${cb} de carboidratos e ${f} de gordura.`, recipes: "As receitas de hoje", weekBtn: "Ver a semana completa",
-    confirmTitle: "Confirme seu plano de refeições diário", updateTitle: "Confirme seu plano de refeições atualizado",
-    confirmLead: "Quatro refeições ricas em proteína, na medida das suas calorias, no seu e-mail toda manhã às 7h. Aos sábados, a lista de compras também.",
+    confirmTitle: "Suas receitas estão prontas", updateTitle: "Confirme seu plano de refeições atualizado",
+    confirmLead: "Toque no botão para confirmar seu e-mail e abrir 7 dias de receitas na medida das suas calorias. A partir de amanhã, as receitas de cada dia chegam às 7h.",
     updateLead: "Você pediu para mudar as calorias do seu plano de refeições. Confirme para receber as novas porções.",
-    confirmBtn: "Confirmar meu e-mail", updateBtn: "Confirmar atualização",
+    confirmBtn: "Abrir minhas receitas", updateBtn: "Confirmar atualização",
     ignore: "Se você não fez essa inscrição, ignore este e-mail e nada vai acontecer.", confirmFooter: "Você está recebendo este e-mail porque este endereço foi informado no FitMePlan.",
     yourDayPlan: (d: string) => `Seu plano de ${d}`, calories: "Calorias", protein: "Proteína", carbs: "Carboidratos", fat: "Gordura", macro: ["P", "C", "G"],
     ingredients: "Ingredientes", method: "Modo de preparo", fullWeek: "Veja a semana completa e a lista de compras no FitMePlan →",
@@ -606,29 +607,29 @@ export function renderConfirmEmail(siteUrl: string, confirmUrl: string, isUpdate
 // Sent only to sign-ups that never confirmed: 1 at 24h, 2 (the last) at 72h. They only ask to confirm, with no recipes or promotion.
 export const REMINDER = {
   en: {
-    1: { subject: "Your meal plan is one click away", title: "Your meal plan is one click away",
-      lead: "Confirm your email and your first high-protein meal plan arrives tomorrow at 7:00." },
-    2: { subject: "Last reminder: confirm to get your meal plan", title: "Last reminder",
-      lead: "Confirm your email to get your meal plan every morning at 7:00. Changed your mind? Ignore this email and we won't write again." },
-    btn: "Confirm my email",
+    1: { subject: "Your recipes are waiting for you", title: "Your recipes are waiting for you",
+      lead: "Confirm your email to open all 7 days. Tomorrow's recipes then arrive at 7:00." },
+    2: { subject: "Last reminder: your recipes are still waiting", title: "Last reminder",
+      lead: "Confirm your email to open your recipes and get each day's meals at 7:00. Changed your mind? Ignore this email and we won't write again." },
+    btn: "Open my recipes",
     footer: (unsub: string) => `You're receiving this because this address was entered on FitMePlan and hasn't been confirmed. <a href="${unsub}" style="color:#4f5953;">Don't send me reminders</a>.`,
     textStop: "Don't send me reminders",
   },
   pt: {
-    1: { subject: "O teu plano de refeições está a um clique", title: "O teu plano de refeições está a um clique",
-      lead: "Confirma o teu email e o teu primeiro plano de refeições rico em proteína chega amanhã às 7:00." },
-    2: { subject: "Último lembrete: confirma para receberes o teu plano", title: "Último lembrete",
-      lead: "Confirma o teu email para receberes o teu plano de refeições todas as manhãs às 7:00. Mudaste de ideias? Ignora este email e não voltamos a escrever." },
-    btn: "Confirmar o meu email",
+    1: { subject: "As tuas receitas estão à tua espera", title: "As tuas receitas estão à tua espera",
+      lead: "Confirma o teu email para abrires os 7 dias. As receitas de amanhã chegam às 7:00." },
+    2: { subject: "Último lembrete: as tuas receitas continuam à espera", title: "Último lembrete",
+      lead: "Confirma o teu email para abrires as tuas receitas e receberes as de cada dia às 7:00. Mudaste de ideias? Ignora este email e não voltamos a escrever." },
+    btn: "Abrir as minhas receitas",
     footer: (unsub: string) => `Recebes este email porque este endereço foi introduzido no FitMePlan e ainda não foi confirmado. <a href="${unsub}" style="color:#4f5953;">Não quero receber lembretes</a>.`,
     textStop: "Não quero receber lembretes",
   },
   br: {
-    1: { subject: "Falta só 1 clique pro seu plano de refeições", title: "Falta só 1 clique pro seu plano de refeições",
-      lead: "Confirme seu e-mail e seu primeiro plano de refeições rico em proteína chega amanhã às 7h." },
-    2: { subject: "Último lembrete: confirme pra receber seu plano", title: "Último lembrete",
-      lead: "Confirme seu e-mail para receber seu plano de refeições toda manhã às 7h. Mudou de ideia? Ignore este e-mail e não escrevemos mais." },
-    btn: "Confirmar meu e-mail",
+    1: { subject: "Suas receitas estão esperando por você", title: "Suas receitas estão esperando por você",
+      lead: "Confirme seu e-mail para abrir os 7 dias. As receitas de amanhã chegam às 7h." },
+    2: { subject: "Último lembrete: suas receitas ainda estão aqui", title: "Último lembrete",
+      lead: "Confirme seu e-mail para abrir suas receitas e receber as de cada dia às 7h. Mudou de ideia? Ignore este e-mail e não escrevemos mais." },
+    btn: "Abrir minhas receitas",
     footer: (unsub: string) => `Você está recebendo este e-mail porque este endereço foi informado no FitMePlan e ainda não foi confirmado. <a href="${unsub}" style="color:#4f5953;">Não quero receber lembretes</a>.`,
     textStop: "Não quero receber lembretes",
   },
