@@ -745,6 +745,10 @@ body:has(#step-plan:not([hidden])) .topbar .logo { color: #fff; --logo-me: #c6e2
 .sub-box.done .sub-form > :not(.sub-msg) { display: none; }
 .sub-box .consent { color: rgba(255,255,255,.88); font-size: 13.5px; } .sub-box .consent a { color: #fff; } .consent input { width: 20px; height: 20px; flex: none; margin-top: 0; }
 .sub-box .sub-msg { min-height: 0; } .sub-box .sub-msg:not(:empty) { font-size: 15px; } .sub-box .sub-msg.ok { color: #c6e27a; } .sub-box .sub-msg.err { color: #ffd2c4; } .sub-box .sub-msg.fix { color: #fff; }
+.sub-go .sub-btn { flex: 1; } .sub-box.known .sub-row:not(.sub-go) { display: none; }
+.sub-box .consent { padding: 8px 10px; margin: 0 -10px; border: 2px solid transparent; border-radius: 12px; } .sub-box .consent[hidden], .consent-err[hidden] { display: none; }
+.sub-box .consent.missed { border-color: #ffd2c4; background: rgba(255,210,196,.16); color: #fff; }
+.sub-box .consent-err { margin: 0; font-size: 15px; font-weight: 600; color: #ffd2c4; }
 .sub-box .sub-msg .fix-btns button { border-color: #fff; color: #fff; } .sub-box .sub-msg .fix-btns button.fix-yes { background: #fff; color: #1e1c1a; }
 .shop { margin: 0; background: none; border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); border-radius: 0; } .shop summary { padding: 18px 0; font-size: 18px; } .shop-body { padding: 0 0 18px; } .shop-body h4 { text-transform: none; letter-spacing: 0; font-size: 16px; } .shop-body ul { font-size: 15.5px; } .shop-body li { padding: 5px 0; } .shop-body li .q { font-size: 15px; }
 .mail-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; display: flex; justify-content: center; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--start-bg); border-top: 1px solid var(--line); }
@@ -996,11 +1000,13 @@ body:has(#step-plan:not([hidden])) .topbar .logo { color: #fff; --logo-me: #c6e2
           <div class="g-wrap when-new" hidden><div class="g-slot"></div><p class="g-or"><span>or use your email</span></p></div>
           <div class="sub-row">
             <label class="box"><input class="sub-email" type="email" autocomplete="email" placeholder="you@example.com" aria-label="Email address" required></label>
-            <button type="submit" class="sub-btn"><span class="when-new">Subscribe</span><span class="when-known">Update my plan</span></button>
           </div>
           <label class="hp" aria-hidden="true">Website <input class="sub-web" tabindex="-1" autocomplete="off"></label>
-          <label class="consent"><input type="checkbox" class="sub-consent"> <span>I agree to receive a daily meal-plan email from FitMe. We store your email, time zone and calorie settings to send it, and you can unsubscribe at any time. <a class="privacy-link" href="/privacy.html" data-href-en="/privacy.html" data-href-pt="/pt/privacy.html" data-href-br="/br/privacy.html" target="_blank" rel="noopener">Privacy policy</a></span></label>
-          <label class="consent sub-measure" hidden><input type="checkbox" class="sub-ads"> <span>Optional: allow cookies that measure our ads. Same as accepting the cookie banner; you can change it anytime in Cookie settings.</span></label>
+          <label class="consent"><input type="checkbox" class="sub-consent" aria-describedby="consent-err"> <span>I agree to receive a daily meal-plan email from FitMe. I can unsubscribe at any time. <a class="privacy-link" href="/privacy.html" data-href-en="/privacy.html" data-href-pt="/pt/privacy.html" data-href-br="/br/privacy.html" target="_blank" rel="noopener">Privacy policy</a></span></label>
+          <p class="consent-err" id="consent-err" role="alert" hidden></p>
+          <div class="sub-row sub-go">
+            <button type="submit" class="sub-btn"><span class="when-new">Subscribe</span><span class="when-known">Update my plan</span></button>
+          </div>
           <div class="sub-msg" role="status" aria-live="polite"></div>
         </form>
       </div>
@@ -1459,15 +1465,9 @@ body:has(#step-plan:not([hidden])) .topbar .logo { color: #fff; --logo-me: #c6e2
     DAYS = L.daysShort; MSG = L.msg;
     DAY_NAMES = LANG === 'en' ? DAY_NAMES_EN : (LANG === 'br' ? globalThis.FITME_MEALS_BR : globalThis.FITME_MEALS_PT).days;
     document.querySelectorAll('.sub-msg').forEach(function (el) { el.textContent = ''; el.className = 'sub-msg'; });
+    document.querySelectorAll('.consent-err').forEach(function (el) { el.hidden = true; }); document.querySelectorAll('.consent.missed').forEach(function (el) { el.classList.remove('missed'); });
     var b = $('sub-banner'); if (b && !b.hidden) b.hidden = true;
   };
-  // Optional measurement box: only for visitors who haven't answered the cookie banner yet.
-  function syncMeasure() {
-    var show = !!(window.FITME_TRACK && FITME_TRACK.undecided && FITME_TRACK.undecided());
-    document.querySelectorAll('.sub-measure').forEach(function (l) { l.hidden = !show; if (!show) l.querySelector('input').checked = false; });
-  }
-  syncMeasure();
-  window.addEventListener('fitme-consent', syncMeasure);
   // Which ad link brought the visitor (utm_* labels in the URL, kept with the subscription; no cookie, no Meta id),
   // the page they signed up on (homepage or a calculator page) and the site that sent them there (e.g. www.google.com).
   var refHost = (function () { try { var h = document.referrer ? new URL(document.referrer).hostname : ''; return h && h !== location.hostname ? h : ''; } catch (e) { return ''; } })();
@@ -1491,6 +1491,15 @@ body:has(#step-plan:not([hidden])) .topbar .logo { color: #fff; --logo-me: #c6e2
   document.querySelectorAll('.sub-form').forEach(function (form) {
     var q = function (c) { return form.querySelector(c); };
     function subMsg(text, kind) { var el = q('.sub-msg'); el.textContent = text; el.className = 'sub-msg' + (kind ? ' ' + kind : ''); }
+    // Missed consent box: highlight it, say so right under it and bring it into view (the cookie banner can cover the bottom of the screen).
+    function askConsent(text) {
+      var c = q('.sub-consent'), er = q('.consent-err');
+      subMsg(''); er.textContent = text; er.hidden = false;
+      c.closest('label').classList.add('missed'); c.setAttribute('aria-invalid', 'true');
+      c.focus({ preventScroll: true });
+      c.closest('label').scrollIntoView({ block: 'center', behavior: reduced() ? 'auto' : 'smooth' });
+    }
+    function clearConsent() { var c = q('.sub-consent'), er = q('.consent-err'); er.hidden = true; er.textContent = ''; c.closest('label').classList.remove('missed'); c.removeAttribute('aria-invalid'); }
     // Probable email typo (missing @, gmial.com, mail.com, .comi…): ask "Did you mean …?" with fix / keep buttons.
     var CHECK = window.FITME_EMAIL_CHECK;
     function typoFor(email) { return CHECK && form.dataset.keep !== email ? CHECK.suggest(email) : null; }
@@ -1515,7 +1524,7 @@ body:has(#step-plan:not([hidden])) .topbar .logo { color: #fff; --logo-me: #c6e2
     var waiting = null, gWrap = q('.g-wrap'), gBox = form.closest('.sub-box');
     function drawGoogle() { if (window.FITME_GOOGLE && !gBox.classList.contains('known')) FITME_GOOGLE.button({ wrap: gWrap, slot: q('.g-slot'), lang: LANG, onCredential: function (c) { send(c); } }); }
     if (gWrap && 'IntersectionObserver' in window) { var gObs = new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting) { gObs.disconnect(); drawGoogle(); } }, { rootMargin: '300px' }); gObs.observe(gBox); }
-    q('.sub-consent').addEventListener('change', function () { if (this.checked && waiting) send(waiting); });
+    q('.sub-consent').addEventListener('change', function () { if (!this.checked) return; clearConsent(); if (waiting) send(waiting); });
     form.addEventListener('submit', function (e) { e.preventDefault(); waiting = null; send(null); });
     function send(credential) {
       waiting = null;
@@ -1526,12 +1535,11 @@ body:has(#step-plan:not([hidden])) .topbar .logo { color: #fff; --logo-me: #c6e2
       // The consent box is only needed the first time: the server asks for it (consent_required) if this address hasn't confirmed before.
       var tz = 'Europe/Lisbon';
       try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || tz; } catch (err) {}
-      if (window.FITME_TRACK && q('.sub-ads') && q('.sub-ads').checked) FITME_TRACK.grantFromForm();
       var meta = window.FITME_TRACK ? FITME_TRACK.leadContext() : null;
       var box = form.closest('.sub-box'); if (meta && box) meta.placement = box.getAttribute('data-box');
       var payload = { email: email, consent: q('.sub-consent').checked, website: q('.sub-web').value, tz: tz, intake: subState ? subState.intake : 0, prot: subState ? subState.prot : 0, units: imp() ? 'imperial' : 'metric', lang: LANG, diet: state.diet, prots: prefs(), meta: meta, src: adSource(), typoOk: form.dataset.keep === email };
       if (credential) payload.credential = credential;
-      q('.sub-btn').disabled = true; subMsg(MSG.sending);
+      q('.sub-btn').disabled = true; clearConsent(); subMsg(MSG.sending);
       fetch('/api/subscribe', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
         .then(function (res) { return res.json().catch(function () { return { ok: false, error: res.status === 429 ? 'rate' : 'unknown' }; }); })
         .then(function (data) {
@@ -1539,7 +1547,8 @@ body:has(#step-plan:not([hidden])) .topbar .logo { color: #fff; --logo-me: #c6e2
             // A logged-in update is saved at once: remember it, so the boxes hide once the "Done" message has been seen.
             if (form.dataset.known && data.applied) { savedPlan = { intake: payload.intake, prot: payload.prot, units: payload.units, prots: payload.prots, diet: payload.diet }; document.querySelectorAll('.sub-box.known').forEach(function (b) { b.classList.add('just-saved'); }); }
           }
-          else if (credential && data && data.error === 'consent_required') { waiting = credential; subMsg(MSG.consent_google, 'err'); q('.sub-consent').focus(); }
+          else if (credential && data && data.error === 'consent_required') { waiting = credential; askConsent(MSG.consent_google); }
+          else if (data && data.error === 'consent_required') askConsent(MSG.consent_required);
           else if (data && data.error === 'typo' && data.suggest) askFix(email, data.suggest);
           else subMsg(data && data.error === 'rate' ? MSG.rate : (MSG[data && data.error] || MSG.error), 'err');
         })

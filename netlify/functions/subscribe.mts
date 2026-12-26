@@ -6,16 +6,22 @@ import "../../public/email-check.js";
 import { subscribers, sha256, subKey, tokKey, unsKey, newToken, validTimeZone, mailConfig, sendMail, renderConfirmEmail, sendMetaEvents, sendPinterestEvents, requestUser, FBP_RE, FBC_RE, EPIK_RE, EVENT_ID_RE, asLang, cleanProts, cleanSrc, countryOf, currentUser, renderPlanUpdatedEmail, sitePath, sessKey, sessionHeaders, SESSION_TTL_MS, type Subscriber } from "../lib/core.mts";
 import { verifyGoogle, isJson, type GoogleUser } from "../lib/google.mts";
 
-const CONSENT_TEXT = "I agree to receive a daily meal-plan email from FitMe. We store your email, time zone and calorie settings to send it, and you can unsubscribe at any time. (privacy policy version 2026-11-13)";
+const CONSENT_TEXT = "I agree to receive a daily meal-plan email from FitMe. I can unsubscribe at any time. (privacy policy version 2026-11-13; form text 2026-12-26)";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+// Why a sign-up was turned away, for the function log. The reason and page language only: never the email.
+const reject = (error: string, lang?: unknown, extra: Record<string, unknown> = {}) => {
+  console.log(`signup_rejected reason=${error} lang=${asLang(lang)}`);
+  return Response.json({ ok: false, error, ...extra }, { status: 400 });
+};
 
 export default async (req: Request, context: Context) => {
   let input: any;
-  try { input = await req.json(); } catch { return Response.json({ ok: false, error: "bad_request" }, { status: 400 }); }
+  try { input = await req.json(); } catch { return reject("bad_request"); }
 
   let google: GoogleUser | null = null;
   if (input?.credential) {
-    if (!isJson(req)) return Response.json({ ok: false, error: "bad_request" }, { status: 400 });
+    if (!isJson(req)) return reject("bad_request");
     try { google = await verifyGoogle(input.credential); } catch (err) { console.error("google keys failed", err); }
     if (!google) return Response.json({ ok: false, error: "google_failed" }, { status: 401 });
   }
@@ -24,13 +30,13 @@ export default async (req: Request, context: Context) => {
   const email = google ? google.email : String(input?.email || "").trim().toLowerCase();
   // Probable typo (gmial.com, .comi, mail.com…): send the suggestion back unless the visitor chose to keep what they typed.
   const suggestion = google || input?.typoOk === true ? null : (globalThis as any).FITME_EMAIL_CHECK?.suggest(email);
-  if (suggestion) return Response.json({ ok: false, error: "typo", suggest: suggestion }, { status: 400 });
-  if (!EMAIL_RE.test(email) || email.length > 254) return Response.json({ ok: false, error: "invalid_email" }, { status: 400 });
+  if (suggestion) return reject("typo", input?.lang, { suggest: suggestion });
+  if (!EMAIL_RE.test(email) || email.length > 254) return reject("invalid_email", input?.lang);
   if (typeof input?.website === "string" && input.website) return Response.json({ ok: true }); // honeypot
 
   const intake = Math.round(Number(input?.intake));
   const prot = Math.round(Number(input?.prot));
-  if (!(intake >= 1000 && intake <= 6000)) return Response.json({ ok: false, error: "invalid_intake" }, { status: 400 });
+  if (!(intake >= 1000 && intake <= 6000)) return reject("invalid_intake", input?.lang);
   const settings = {
     tz: validTimeZone(input?.tz) ? input.tz : "Europe/Lisbon",
     intake,
@@ -63,7 +69,7 @@ export default async (req: Request, context: Context) => {
   const now = new Date().toISOString();
 
   // Agreeing is needed once: a new address (or one that never confirmed) must tick the box.
-  if (input?.consent !== true && existing?.status !== "active") return Response.json({ ok: false, error: "consent_required" }, { status: 400 });
+  if (input?.consent !== true && existing?.status !== "active") return reject("consent_required", input?.lang);
 
   // Logs the person in along with the answer; only for an address Google has proven.
   const respond = async (body: Record<string, unknown>, lang: Subscriber["lang"]) => {
