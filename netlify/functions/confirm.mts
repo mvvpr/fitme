@@ -21,7 +21,7 @@ export default async (req: Request, context: Context) => {
   // Tapped again after confirming: open the recipes instead of an "expired" page. For a day it still logs them in;
   // after that it only opens the recipes page, without a login.
   if (sub && sub.status === "active" && sub.usedToken === token) {
-    if (Date.now() - Date.parse(sub.confirmedAt || "") < 864e5) return open(asLang(sub.lang), false);
+    if (Date.now() - Date.parse(sub.usedAt || "") < 864e5) return open(asLang(sub.lang), false);
     return new Response(null, { status: 303, headers: { Location: `${sitePath(siteUrl, asLang(sub.lang))}?open=1#meals`, "cache-control": "no-store" } });
   }
 
@@ -37,11 +37,13 @@ export default async (req: Request, context: Context) => {
     pending: null,
     confirmToken: null,
     usedToken: token,
+    usedAt: new Date().toISOString(),
     confirmedAt: sub.confirmedAt || new Date().toISOString(),
     ...(sub.confirmedAt ? {} : { confirmedVia: via as Subscriber["confirmedVia"] }),
     meta: null, // measurement ids are only kept until the confirmation is reported
   };
   await store.setJSON(subKey(hash!), updated);
+  if (sub.usedToken) await store.delete(tokKey(sub.usedToken)); // only the latest link is kept
 
   // CompleteRegistration: first confirmation only, and only if the visitor accepted Meta cookies at sign-up.
   if (sub.meta && !sub.confirmedAt) {

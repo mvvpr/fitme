@@ -26,6 +26,7 @@ export type Subscriber = {
   pending?: { tz: string; intake: number; prot: number; units: "metric" | "imperial"; lang?: "en" | "pt" | "br"; diet?: "all" | "veg"; prots?: string[] } | null;
   confirmToken: string | null;
   usedToken?: string; // the link they confirmed with, so tapping it again opens the recipes
+  usedAt?: string;
   unsubToken: string;
   createdAt: string;
   consentAt: string;
