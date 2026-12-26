@@ -101,8 +101,9 @@ export default async (req: Request, context: Context) => {
     return Response.json({ ok: true });
   }
 
-  if (existing?.confirmToken) await store.delete(tokKey(existing.confirmToken));
-  const confirmToken = proven ? null : newToken();
+  // A repeat sign-up keeps its link, so every confirmation email they have works.
+  if (proven && existing?.confirmToken) await store.delete(tokKey(existing.confirmToken));
+  const confirmToken = proven ? null : existing?.confirmToken || newToken();
 
   const metaKeep = meta ? { fbp: meta.fbp, fbc: meta.fbc, epik: meta.epik, url: meta.url } : null;
   const record: Subscriber = {

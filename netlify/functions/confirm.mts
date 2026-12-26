@@ -1,5 +1,5 @@
 // GET /api/confirm?t=TOKEN — activate a subscription (or apply an update) from the opt-in email.
-// Clicking the link proves the address, so it also logs the person in and opens their account page with a welcome.
+// Clicking the link proves the address, so it also logs the person in and opens their recipes (?open=1 unlocks the meals page; the plan comes from /api/me).
 import type { Config, Context } from "@netlify/functions";
 import { subscribers, subKey, tokKey, htmlPage, sitePath, T, asLang, sendMetaEvents, sendPinterestEvents, requestUser, newToken, sessKey, sessionHeaders, sessionCookie, SESSION_TTL_MS, accountPath, type Subscriber } from "../lib/core.mts";
 
@@ -12,17 +12,17 @@ export default async (req: Request, context: Context) => {
   const hash = /^[a-f0-9]{48}$/.test(token) ? ((await store.get(tokKey(token))) as string | null) : null;
   const sub = hash ? ((await store.get(subKey(hash), { type: "json" })) as Subscriber | null) : null;
 
-  const openAccount = async (lang: ReturnType<typeof asLang>, query = "") => {
+  const open = async (lang: ReturnType<typeof asLang>, first: boolean) => {
     const sid = newToken();
     await store.setJSON(sessKey(sid), { hash: hash!, exp: Date.now() + SESSION_TTL_MS });
-    return new Response(null, { status: 303, headers: sessionHeaders({ Location: `${accountPath(siteUrl, lang)}${query}`, "cache-control": "no-store" }, sid, lang) });
+    return new Response(null, { status: 303, headers: sessionHeaders({ Location: `${sitePath(siteUrl, lang)}?open=1${first ? "&new=1" : ""}#meals`, "cache-control": "no-store" }, sid, lang) });
   };
 
-  // Tapped again after confirming: open the account instead of an "expired" page. For a day it still logs them in;
-  // after that it goes to the account page without a login, which asks for one if this browser has none.
+  // Tapped again after confirming: open the recipes instead of an "expired" page. For a day it still logs them in;
+  // after that it only opens the recipes page, without a login.
   if (sub && sub.status === "active" && sub.usedToken === token) {
-    if (Date.now() - Date.parse(sub.usedAt || "") < 864e5) return openAccount(asLang(sub.lang));
-    return new Response(null, { status: 303, headers: { Location: accountPath(siteUrl, asLang(sub.lang)), "cache-control": "no-store" } });
+    if (Date.now() - Date.parse(sub.usedAt || "") < 864e5) return open(asLang(sub.lang), false);
+    return new Response(null, { status: 303, headers: { Location: `${sitePath(siteUrl, asLang(sub.lang))}?open=1#meals`, "cache-control": "no-store" } });
   }
 
   if (!sub || sub.confirmToken !== token) {
@@ -57,7 +57,7 @@ export default async (req: Request, context: Context) => {
     if (typeof (context as any).waitUntil === "function") (context as any).waitUntil(send); else await send;
   }
 
-  return openAccount(asLang(updated.lang), "?welcome=1");
+  return open(asLang(updated.lang), true);
 };
 
 export const config: Config = { path: "/api/confirm", method: "GET" };
